@@ -211,6 +211,7 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
   <a href="#cargas" data-v="cargas">Cargas</a>
   <a href="#campo" data-v="campo">Campo (celular)</a>
   <a href="#mapa" data-v="mapa">Mapa logístico ↗</a>
+  <a href="#intel" data-v="intel">Inteligência ↗</a>
   <a href="#logistica" data-v="logistica">Logística</a>
   <a href="#cot" data-v="cot">Cotações</a>
   <a href="#contratos" data-v="contratos">Contratos</a>
@@ -370,13 +371,13 @@ const allCargasF=()=>NGS().flatMap(n=>n.cargas.map(g=>({...g,neg:n})));
 const filOk=()=>{if(S.filial==='todas'){toast('Escolha uma filial no topo para lançar.');return false}return true};
 const minhasFiliais=()=>curU()?.papel==='Gestão'?S.filiais:S.filiais.filter(f=>(curU()?.filiais||[]).includes(f.id));
 /* ---------- acessos ---------- */
-const MODS=[['painel','Painel'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['contratos','Contratos'],['cot','Cotações'],['mercado','Mercado (preços)'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
-const ACESSOS0=()=>({Comercial:{painel:2,negocios:2,cargas:1,mapa:0,logistica:1,contratos:2,cot:2,mercado:2,calc:2,aprov:2,fin:1,dre:1,fluxo:0,rel:1,hist:0,campo:1,imp:1,config:2,cadastros:2,backup:0,valores:true},
-  Financeiro:{painel:1,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:0,aprov:0,fin:2,dre:1,fluxo:2,rel:1,hist:0,campo:0,imp:2,config:2,cadastros:1,backup:0,valores:true},
-  Logística:{painel:1,negocios:1,cargas:2,mapa:0,logistica:2,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
-  Operacional:{painel:1,negocios:0,cargas:2,mapa:0,logistica:1,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
-  Servidor:{painel:1,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:1,aprov:0,fin:1,fluxo:1,dre:0,rel:1,hist:1,campo:0,imp:1,config:1,cadastros:1,backup:1,valores:true},
-  Diretoria:{painel:1,negocios:1,cargas:1,logistica:1,mapa:1,contratos:1,cot:1,mercado:1,calc:1,aprov:0,fin:1,fluxo:1,dre:1,rel:1,hist:1,campo:0,imp:1,config:0,cadastros:1,backup:0,valores:true}});
+const MODS=[['painel','Painel'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['intel','Inteligência'],['contratos','Contratos'],['cot','Cotações'],['mercado','Mercado (preços)'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
+const ACESSOS0=()=>({Comercial:{painel:2,intel:1,negocios:2,cargas:1,mapa:0,logistica:1,contratos:2,cot:2,mercado:2,calc:2,aprov:2,fin:1,dre:1,fluxo:0,rel:1,hist:0,campo:1,imp:1,config:2,cadastros:2,backup:0,valores:true},
+  Financeiro:{painel:1,intel:0,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:0,aprov:0,fin:2,dre:1,fluxo:2,rel:1,hist:0,campo:0,imp:2,config:2,cadastros:1,backup:0,valores:true},
+  Logística:{painel:1,intel:0,negocios:1,cargas:2,mapa:0,logistica:2,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
+  Operacional:{painel:1,intel:0,negocios:0,cargas:2,mapa:0,logistica:1,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
+  Servidor:{painel:1,intel:0,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:1,aprov:0,fin:1,fluxo:1,dre:0,rel:1,hist:1,campo:0,imp:1,config:1,cadastros:1,backup:1,valores:true},
+  Diretoria:{painel:1,intel:1,negocios:1,cargas:1,logistica:1,mapa:1,contratos:1,cot:1,mercado:1,calc:1,aprov:0,fin:1,fluxo:1,dre:1,rel:1,hist:1,campo:0,imp:1,config:0,cadastros:1,backup:0,valores:true}});
 if(!S.acessos)S.acessos=ACESSOS0();
 {const A0=ACESSOS0();Object.keys(A0).forEach(p=>{S.acessos[p]??={};Object.entries(A0[p]).forEach(([k,v])=>{if(!(k in S.acessos[p]))S.acessos[p][k]=v})})}
 const gestao=()=>curU()?.papel==='Gestão';
@@ -515,7 +516,7 @@ usr.addEventListener('change',()=>{S.user=usr.value;save();render();checkFirst()
 if(FB){const b=document.createElement('button');b.type='button';b.className='pdfb';b.textContent='Sair';b.onclick=()=>ask('Sair do sistema? Os dados guardados neste aparelho são apagados.',()=>FB.logout());usr.after(b)}
 function render(){
   document.querySelectorAll('#nav a').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.v));
-  const V={painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
+  const V={painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},intel:()=>{setTimeout(()=>{location.href='inteligencia/?v=1'},50);return'<h1>Inteligência</h1><p class="mut">Abrindo o módulo…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
   if(nivel(ui.v)<1){const f=MODS.find(([k])=>nivel(k)>=1);ui.v=f?f[0]:'painel'}
   document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.toggle('on',b.dataset.v===ui.v)});
   const B=document.body.classList;B.toggle('pn-neg',nivel('negocios')<2);B.toggle('pn-ctr',nivel('contratos')<2);B.toggle('pn-cg',!criaCarga());B.toggle('pn-cge',nivel('cargas')<2);B.toggle('pn-cad',!podeCad());B.toggle('pn-bk',nivel('backup')<2);
@@ -802,6 +803,14 @@ function calcSim(x){
   const res=rec-comp-frete-fix-comC-comV-imp-trib-desc,custo=rec-res;
   return{kg,t,sc,rec,comp,fImp,fT,frete,fix,comC,comV,imps,imp,tris,trib,prazo,ant,desc,res,custo,custoSc:sc?custo/sc:0,porSc:sc?res/sc:0,porT:t?res/t:0,marg:rec?res/rec*100:0}
 }
+/* rascunhos enviados pelo módulo Inteligência (/inteligencia/): chegam em intel_rascunhos; aqui viram uma simulação para conferir */
+let IL=[];
+const intelCard=()=>{if(!window.__intel)return'';setTimeout(intelCarrega,0);return`<div class="card" id="intelBox" style="margin-top:18px"><h2>Vindas da Inteligência</h2><div class="mut">Carregando…</div></div>`};
+async function intelCarrega(){const el=document.getElementById('intelBox');if(!el||!window.__intel)return;
+  try{IL=await window.__intel.lista()}catch(e){el.innerHTML='<h2>Vindas da Inteligência</h2><div class="empty">Não foi possível carregar: '+h(e.code||e.message||e)+'</div>';return}
+  el.innerHTML='<h2>Vindas da Inteligência</h2>'+(IL.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Rascunho</th><th class="n">Volume</th><th class="n">Compra</th><th class="n">Venda</th><th class="n">Frete</th><th>Margem prevista</th><th></th></tr></thead><tbody>`+IL.map(r=>`<tr><td><b>${h(r.produto||'')}</b><br><span class="mut">${h(r.por||'')} · ${dt((r.em||'').slice(0,10))}</span></td><td class="n">${num(+r.volT||0,0)} t</td><td class="n">${brl(+r.pcKg||0)}/kg</td><td class="n">${brl(+r.pvKg||0)}/kg</td><td class="n">${brl(+r.freteRt||0)}/t<br><span class="mut">${h(r.freteNome||'')}</span></td><td>${h(r.margem||'')}<br><span class="mut">${r.regime==='2027'?'CBS/IBS':'regime atual'}</span></td><td><div class="acts"><button class="b sm p" data-iopen="${r.id}">Abrir na calculadora</button><button class="b sm d" data-idel="${r.id}">Descartar</button></div></td></tr>`).join('')+'</tbody></table></div>':'<div class="empty">Nenhum rascunho. Na Inteligência, use "Lançar no ERP" na calculadora de viabilidade.</div>')}
+const intelSim=r=>{const pn=String(r.produto||'').toLowerCase(),pr=S.produtos.find(p=>(p.nome||'').toLowerCase()===pn)||S.produtos.find(p=>pn&&(p.nome||'').toLowerCase().includes(pn.split(' ')[0]));
+  return{...SIM0(),nome:'Inteligência · '+(r.produto||'')+' · '+(r.em||'').slice(0,10),prod:pr?.id||'',volKg:Math.round((+r.volT||0)*1000),pcSc:(+r.pcKg||0)*60,pvSc:(+r.pvKg||0)*60,frete:{base:+r.freteRt||0,impModo:'R$/t',imp:0,fixo:0}}};
 function vCalc(){
   const x=sim();
   const rows=x.impostos.map((c,ix)=>`<div class="ln f">
@@ -836,6 +845,7 @@ function vCalc(){
       ${x.antecipa?fld('Taxa de juros da antecipação (% ao mês)',I('s:taxaAnt',x.taxaAnt||'',{num:1,d:4})):''}`:''}</div>
     <button class="b p btncalc" data-a="simCalc">Calcular</button>
   </div><aside class="res calcres" id="res" aria-live="polite"></aside></div>
+  ${intelCard()}
   <div class="card" style="margin-top:18px"><h2>Simulações salvas</h2>${S.simulacoes.filter(naF).length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Simulação</th><th>Produto</th><th class="n">Volume</th><th class="n">Compra</th><th class="n">Venda</th><th class="n">Frete</th><th class="n">Sobra</th><th></th></tr></thead><tbody>
   ${S.simulacoes.filter(naF).slice().reverse().map(y=>{const q=calcSim(y);return `<tr><td><b>${h(y.nome||'Sem nome')}</b><br><span class="mut">${dt(y.data)}</span></td><td>${h(nm(S.produtos,y.prod))}</td><td class="n">${num(q.sc)} sc<br><span class="mut">${t_(q.kg)}</span></td><td class="n">${brl(y.pcSc)}/sc</td><td class="n">${brl(y.pvSc)}/sc</td><td class="n">${brl(q.fT)}/t</td>
   <td class="n ${q.res<0?'neg':''}"><b>${brl(q.porSc)}/sc</b><br>${brl(q.res)}</td><td><div class="acts"><button class="b sm" data-sopen="${y.id}">Abrir</button><button class="b sm d" data-sdelsav="${y.id}">Excluir</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Nenhuma simulação salva</div>'}</div>`;
@@ -2044,7 +2054,7 @@ function vCargaCampo(){const g=ui.carga,n=ui.neg,up=(cat,lab)=>`<label class="b 
 const nextSeq=p=>Math.max(0,...[...S.contratos,...S.negocios].map(o=>{const m=new RegExp('^'+p+'-(?:[A-Z]+-)?(\\d+)$').exec(o.cod||'');return m?+m[1]:0}))+1;
 const nextNum=(arr,pre)=>arr.reduce((m,x)=>Math.max(m,parseInt(String(x.cod).replace(/\D/g,''))||0),0)+1;
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-openg],[data-rdel],[data-aprova],[data-recusa],[data-tadd],[data-tdel],[data-sdel],[data-sopen],[data-sdelsav],[data-openp],[data-msgl],[data-delloc],[data-a],[data-open],[data-openn],[data-add],[data-del],[data-dell],[data-cad],[data-ce],[data-cd],[data-ct],[data-msg],[data-unlink],[data-editg],[data-viewdoc],[data-deldoc],[data-tkok],[data-tkno],[data-bx],[data-estorno],[data-comp],[data-titedit],[data-titdel],[data-fint],[data-relt],[data-ratl],[data-qdel],[data-comall],[data-compay],[data-cft2],[data-tabed],[data-tabcp],[data-tabdel],[data-ctaed],[data-conf],[data-impdel],[data-goto],[data-fxv],[data-fxk],[data-adv],[data-cst],[data-cott],[data-cotpdf],[data-cotok],[data-cotno],[data-precodel],[data-cobr],[data-mksub],[data-fretedel],[data-geofil]');if(!t)return;
+  const t=e.target.closest('[data-iopen],[data-idel],[data-openg],[data-rdel],[data-aprova],[data-recusa],[data-tadd],[data-tdel],[data-sdel],[data-sopen],[data-sdelsav],[data-openp],[data-msgl],[data-delloc],[data-a],[data-open],[data-openn],[data-add],[data-del],[data-dell],[data-cad],[data-ce],[data-cd],[data-ct],[data-msg],[data-unlink],[data-editg],[data-viewdoc],[data-deldoc],[data-tkok],[data-tkno],[data-bx],[data-estorno],[data-comp],[data-titedit],[data-titdel],[data-fint],[data-relt],[data-ratl],[data-qdel],[data-comall],[data-compay],[data-cft2],[data-tabed],[data-tabcp],[data-tabdel],[data-ctaed],[data-conf],[data-impdel],[data-goto],[data-fxv],[data-fxk],[data-adv],[data-cst],[data-cott],[data-cotpdf],[data-cotok],[data-cotno],[data-precodel],[data-cobr],[data-mksub],[data-fretedel],[data-geofil]');if(!t)return;
   const a=t.dataset.a,d=CADS[ui.cad],ds=t.dataset;
   if(ds.openg){const[nid,gid]=ds.openg.split('|');if(!(ui.v==='negocios'&&ui.neg?.id===nid))ui.neg=structuredClone(by(S.negocios,nid));ui.carga=structuredClone(ui.neg.cargas.find(g=>g.id===gid));render();return}
   if(ds.cft){cf.tab=ds.cft;render();return}
@@ -2077,6 +2087,8 @@ document.addEventListener('click',e=>{
   if(ds.tadd!==undefined){const n=ds.tadd;(sim().tributos??=[]).push({id:uid(),nome:n,ent:0,sai:0,usaAcum:false});render();return}
   if(ds.tdel){sim().tributos.splice(+ds.tdel,1);render();return}
   if(ds.sdel){sim().impostos.splice(+ds.sdel,1);render();return}
+  if(ds.iopen){const r=IL.find(x=>x.id===ds.iopen);if(r){SIM=intelSim(r);calcSnap=null;render();scrollTo(0,0);aviso('Rascunho aberto. Compra, venda, volume e frete vieram da Inteligência'+(SIM.prod?'':'; escolha o produto')+'. Lance os impostos aqui e salve a simulação.')}return}
+  if(ds.idel){ask('Descartar este rascunho da Inteligência?',async()=>{try{await window.__intel.apaga(ds.idel)}catch(e){aviso('Não foi possível descartar: '+(e.code||e.message))}intelCarrega()});return}
   if(ds.sopen){SIM=structuredClone(by(S.simulacoes,ds.sopen));calcSnap=JSON.stringify(SIM);render();scrollTo(0,0);return}
   if(ds.sdelsav){ask('Excluir esta simulação?',()=>{S.simulacoes=S.simulacoes.filter(y=>y.id!==ds.sdelsav);save();render()});return}
   if(ds.openp){const p=by(S.parceiros,ds.openp);if(!p)return;ui.cad=p.forn?'fornecedores':p.cli?'clientes':'transportadoras';ui.cadEdit={...structuredClone(p),_locs:structuredClone(S.locais.filter(l=>l.parc===p.id))};render();scrollTo(0,0);return}
@@ -2267,7 +2279,7 @@ window.__toast=toast;
 window.__remote=(k,v)=>{if(k==='config'){['filiais','acessos','cfg','saldoIni'].forEach(x=>{if(v[x]!==undefined)S[x]=v[x]})}else S[k]=v;pendR=true;tryR()};
 let pendR=false;const editando=()=>!!(M.innerHTML||ui.carga||ui.draft||ui.cadEdit||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&document.activeElement.id!=='fil'));
 const tryR=()=>{if(pendR&&!editando()){pendR=false;render()}};setInterval(tryR,1500);
-render();checkFirst();if(FB&&nivel('config')>=2)setTimeout(()=>S.filiais.forEach(f=>{if(!temCoord(f)&&f.cidade)geoPreencher('filiais',f.id)}),4000);if(FB){try{if(new URLSearchParams(location.search).get('voltar')==='mapa'&&nivel('mapa')>=1){location.replace('mapa/?v=3');}}catch(e){}}if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();checkFirst();if(FB&&nivel('config')>=2)setTimeout(()=>S.filiais.forEach(f=>{if(!temCoord(f)&&f.cidade)geoPreencher('filiais',f.id)}),4000);if(FB){try{const vb=new URLSearchParams(location.search).get('voltar');if(vb==='mapa'&&nivel('mapa')>=1){location.replace('mapa/?v=3');}else if(vb==='inteligencia'&&nivel('intel')>=1){location.replace('inteligencia/?v=1');}}catch(e){}}if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 };
 </script>
 <script>
@@ -2321,6 +2333,7 @@ async function iniciar(em,me,cfg,novo){
   const VCAMPOS=['preco','impostos','custos','lanc','credLib'],semV=o=>{const c={...o};VCAMPOS.forEach(k=>delete c[k]);return c},soV=o=>{const c={id:o.id};VCAMPOS.forEach(k=>{if(o[k]!==undefined)c[k]=o[k]});return c};
   const COLS=[['contratos'],['contratosV',()=>vv],['cobr',finR],['negocios'],['cargas'],['parceiros'],['locais'],['motoristas'],['corretores'],['produtos'],['usuarios'],['tabDesc'],['config'],
     ['simulacoes',()=>lvl('calc')>=1],['precos',()=>lvl('mercado')>=1],['fretes',()=>lvl('mercado')>=1||lvl('logistica')>=1],['titulos',finR],['contas',finR],['confs',finR],['comPg',finR],['impAj',()=>lvl('imp')>=1||finR()],['log',()=>lvl('hist')>=1]].filter(([,f])=>!f||f()).map(([k])=>k);
+  window.__intel=lvl('calc')>=1?{lista:async()=>(await F.getDocs(cref('intel_rascunhos'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.em||'').localeCompare(String(a.em||''))),apaga:id=>F.deleteDoc(dref('intel_rascunhos',id))}:null;
   const cfgDe=o=>({filiais:o.filiais,acessos:o.acessos,cfg:o.cfg,saldoIni:o.saldoIni||0});
   const RAW={},SH={};const dec=(k,d)=>{const x=d.data();return k==='usuarios'||k==='config'?x:JSON.parse(x.j)};
   const montar=k=>{const m=RAW[k]||new Map();

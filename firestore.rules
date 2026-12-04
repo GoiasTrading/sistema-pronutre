@@ -90,10 +90,16 @@ service cloud.firestore {
       match /mapa_pontos/{id} { allow read: if mapaLe(); allow write: if member() && (gestao() || lvl('cadastros') >= 2 || lvl('cargas') >= 2 || lvl('logistica') >= 2 || lvl('campo') >= 2 || lvl('negocios') >= 2); }
       match /mapa_cargas/{id} { allow read: if mapaLe(); allow write: if member() && (gestao() || lvl('cargas') >= 2 || lvl('logistica') >= 2 || lvl('campo') >= 2 || lvl('negocios') >= 2); }
 
+      // rascunhos de contrato enviados pelo módulo Inteligência (/inteligencia/): quem tem o módulo cria; quem usa a Calculadora lê, abre e descarta
+      match /intel_rascunhos/{id} {
+        allow create: if member() && (gestao() || lvl('intel') >= 1);
+        allow read, update, delete: if member() && (gestao() || lvl('calc') >= 1);
+      }
+
       // demais coleções
       match /{col}/{id} {
-        allow read: if !(col in ['config','usuarios','log','arquivos','servidor','mapa_unidades','mapa_parceiros','mapa_pontos','mapa_cargas']) && member() && canRead(col);
-        allow write: if !(col in ['config','usuarios','log','arquivos','servidor','mapa_unidades','mapa_parceiros','mapa_pontos','mapa_cargas']) && member() && canWrite(col);
+        allow read: if !(col in ['config','usuarios','log','arquivos','servidor','mapa_unidades','mapa_parceiros','mapa_pontos','mapa_cargas','intel_rascunhos']) && member() && canRead(col);
+        allow write: if !(col in ['config','usuarios','log','arquivos','servidor','mapa_unidades','mapa_parceiros','mapa_pontos','mapa_cargas','intel_rascunhos']) && member() && canWrite(col);
       }
     }
   }
