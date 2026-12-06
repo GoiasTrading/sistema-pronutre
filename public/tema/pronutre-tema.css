@@ -1,0 +1,121 @@
+/* ============================================================
+   PRONUTRE · TEMA UNIFICADO v1 — ERP · Mapa logístico · Inteligência
+   Manual da marca v1 (nov/2026): Inter · Verde Pasto #1E4A2E · Creme Palha #F5F1E6
+   · Dourado Grão #D4A443 · Preto Ferro #1B1F1A.
+   Estado em <html>: data-tema="claro|escuro" · data-cab="verde|claro" · data-app="erp|mapa|intel"
+   (definido por pronutre-tema.js; a escolha vale para os 3 sistemas).
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+:root{--pn-font:"Inter",Arial,system-ui,sans-serif}
+/* ---------- tokens · claro ---------- */
+:root,:root[data-tema="claro"]{
+  --pn-bg:#F5F1E6; --pn-surf:#FCFBF7; --pn-sunk:#ECE7D8; --pn-line:#DDD7C4; --pn-line2:#E8E3D3;
+  --pn-fg:#1B1F1A; --pn-mu:#5E655A;
+  --pn-onpri:#fff; --pn-pri:#1E4A2E; --pn-pri-fg:#F5F1E6; --pn-pri-soft:#DFE9DB; --pn-pri-hover:#163A23; --pn-link:#1E4A2E;
+  --pn-gold:#D4A443; --pn-gold-soft:#F5E8C6; --pn-gold-fg:#1B1F1A;
+  --pn-ok:#2C7A4B; --pn-ok-soft:#DCEEDF; --pn-wa:#9A6200; --pn-wa-soft:#F8E6BF; --pn-er:#B1362B; --pn-er-soft:#F6DAD6; --pn-info:#2F6A8F; --pn-info-soft:#DCE9F2;
+  --pn-side:#1E4A2E; --pn-cab-bg:#1E4A2E; --pn-cab-fg:#F5F1E6; --pn-cab-mu:rgba(245,241,230,.75);
+  --pn-shadow:0 1px 2px rgba(27,31,26,.06),0 6px 20px rgba(27,31,26,.06);
+}
+/* ---------- tokens · escuro ---------- */
+:root[data-tema="escuro"]{
+  --pn-onpri:#1B1200;
+  --pn-bg:#111511; --pn-surf:#1A201B; --pn-sunk:#222923; --pn-line:#2D372E; --pn-line2:#242C25;
+  --pn-fg:#ECEADF; --pn-mu:#A0A89B;
+  --pn-pri:#D4A443; --pn-pri-fg:#1B1F1A; --pn-pri-soft:#2A3A2C; --pn-pri-hover:#E2B558; --pn-link:#8FCBA2;
+  --pn-gold:#D4A443; --pn-gold-soft:#3A3018; --pn-gold-fg:#1B1F1A;
+  --pn-ok:#69C48B; --pn-ok-soft:#1D3526; --pn-wa:#E8B24E; --pn-wa-soft:#3A2D12; --pn-er:#EE7D70; --pn-er-soft:#3E1F1B; --pn-info:#7FB6DA; --pn-info-soft:#1B2E3B;
+  --pn-side:#14301F; --pn-cab-bg:#14301F; --pn-cab-fg:#F5F1E6; --pn-cab-mu:rgba(245,241,230,.72);
+  --pn-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+}
+/* ---------- cabeçalho claro (opção) ---------- */
+:root[data-cab="claro"]{--pn-cab-bg:var(--pn-surf);--pn-cab-fg:var(--pn-fg);--pn-cab-mu:var(--pn-mu)}
+
+/* ---------- logos: creme no cabeçalho verde, verde no cabeçalho claro ---------- */
+.pn-l-verde,.pn-s-verde{display:none}
+:root[data-cab="claro"]:not([data-tema="escuro"]) .pn-l-creme{display:none}
+:root[data-cab="claro"]:not([data-tema="escuro"]) img.pn-l-verde,:root[data-cab="claro"]:not([data-tema="escuro"]) img.pn-s-verde{display:block}
+:root[data-cab="claro"]:not([data-tema="escuro"]) .pn-s-creme{display:none}
+
+/* ---------- componentes comuns: seta de voltar e menu "Aparência" ---------- */
+.pn-back{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 13px 0 9px;border-radius:8px;color:var(--pn-cab-fg);text-decoration:none;background:transparent;border:1px solid color-mix(in srgb,var(--pn-cab-fg) 38%,transparent);font:700 13px/1 var(--pn-font);letter-spacing:.02em;cursor:pointer;white-space:nowrap}
+.pn-back:hover{background:color-mix(in srgb,var(--pn-cab-fg) 12%,transparent)}
+.pn-back svg{width:17px;height:17px}
+.pn-apbtn{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 12px;border-radius:8px;color:var(--pn-cab-fg);background:transparent;border:1px solid color-mix(in srgb,var(--pn-cab-fg) 38%,transparent);font:600 13px/1 var(--pn-font);cursor:pointer;white-space:nowrap}
+.pn-apbtn:hover,.pn-apbtn[aria-expanded="true"]{background:color-mix(in srgb,var(--pn-cab-fg) 14%,transparent)}
+.pn-apbtn svg{width:16px;height:16px}
+@media (max-width:700px){.pn-apbtn span{display:none}.pn-apbtn{padding:0 9px}.pn-back span{display:none}.pn-back{padding:0 9px}}
+.pn-ap{position:fixed;top:64px;right:12px;z-index:9999;width:260px;background:var(--pn-surf);color:var(--pn-fg);border:1px solid var(--pn-line);border-radius:12px;box-shadow:var(--pn-shadow);padding:14px;font:400 14px/1.4 var(--pn-font);display:none}
+.pn-ap.on{display:block}
+.pn-ap h4{margin:0 0 6px;font:700 10.5px/1 var(--pn-font);letter-spacing:.16em;text-transform:uppercase;color:var(--pn-mu)}
+.pn-ap .seg{display:flex;background:var(--pn-sunk);border-radius:8px;padding:3px;gap:2px;margin-bottom:14px}
+.pn-ap .seg:last-child{margin-bottom:0}
+.pn-ap .seg button{flex:1;border:0;background:transparent;color:var(--pn-mu);font:700 12.5px var(--pn-font);padding:7px 8px;border-radius:6px;cursor:pointer}
+.pn-ap .seg button[aria-pressed="true"]{background:var(--pn-surf);color:var(--pn-fg);box-shadow:0 0 0 1px var(--pn-line)}
+
+/* ============================================================
+   ERP (public/index.html)  — religa as variáveis existentes
+   ============================================================ */
+:root[data-app="erp"][data-tema]{
+  --bg:var(--pn-bg); --surface:var(--pn-surf); --sunk:var(--pn-sunk); --line:var(--pn-line); --line2:var(--pn-line2);
+  --fg:var(--pn-fg); --muted:var(--pn-mu);
+  --accent:var(--pn-pri); --accent-fg:var(--pn-pri-fg); --accent-soft:var(--pn-pri-soft); --accent-hover:var(--pn-pri-hover);
+  --ink:var(--pn-side); --ink-fg:#F5F1E6; --brand2:var(--pn-gold); --brand2-fg:#1B1F1A; --olive:#E6D9A8;
+  --ok:var(--pn-ok); --ok-soft:var(--pn-ok-soft); --warn:var(--pn-wa); --warn-soft:var(--pn-wa-soft); --bad:var(--pn-er); --bad-soft:var(--pn-er-soft);
+  --display:var(--pn-font); --body:var(--pn-font); --num:var(--pn-font);
+}
+:root[data-app="erp"] body{font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:0}
+:root[data-app="erp"] h1{font-weight:900;letter-spacing:-.02em}
+:root[data-app="erp"] h2,:root[data-app="erp"] h3{font-weight:800;letter-spacing:-.01em}
+:root[data-app="erp"] header.top{background:var(--pn-cab-bg);color:var(--pn-cab-fg);border-bottom:3px solid var(--pn-gold)}
+:root[data-app="erp"][data-cab="claro"] header.top{box-shadow:inset 0 -1px 0 var(--pn-line)}
+:root[data-app="erp"] header.top .pdfb,:root[data-app="erp"] header.top #usr,:root[data-app="erp"] header.top #fil,:root[data-app="erp"] header.top .menub{color:var(--pn-cab-fg);border-color:color-mix(in srgb,var(--pn-cab-fg) 38%,transparent)}
+:root[data-app="erp"] header.top .menub span{background:var(--pn-cab-fg)}
+:root[data-app="erp"] header.top .pdfb:hover{border-color:var(--pn-cab-fg)}
+:root[data-app="erp"] header.top select option{color:#1B1F1A;background:#FCFBF7}
+:root[data-app="erp"] .brand .bn{font-family:var(--pn-font);font-weight:900;letter-spacing:-.02em}
+:root[data-app="erp"] nav.mods a{font-weight:600;letter-spacing:0}
+:root[data-app="erp"] nav.mods .grp{font-weight:700;letter-spacing:.16em}
+.lgf.pn-l-creme,.lgf.pn-l-verde{height:40px;width:auto}
+.lgs.pn-s-creme,.lgs.pn-s-verde{height:38px;width:38px}
+.lgf.pn-l-verde,.lgs.pn-s-verde{display:none}
+:root[data-cab="claro"]:not([data-tema="escuro"]) .lgf.pn-l-verde{display:block}
+@media (max-width:700px){.lgf.pn-l-creme,.lgf.pn-l-verde{display:none!important}.lgs.pn-s-creme{display:block}.lgs.pn-s-verde{display:none}:root[data-cab="claro"]:not([data-tema="escuro"]) .lgs.pn-s-verde{display:block}:root[data-cab="claro"]:not([data-tema="escuro"]) .lgs.pn-s-creme{display:none}}
+@media (min-width:701px){.lgs.pn-s-creme,.lgs.pn-s-verde{display:none!important}}
+
+/* ============================================================
+   MAPA LOGÍSTICO (public/mapa/index.html)
+   ============================================================ */
+:root[data-app="mapa"][data-tema]{--bg:var(--pn-bg);--brand:var(--pn-pri);--gold:var(--pn-gold);--ink:var(--pn-fg);--mute:var(--pn-mu);--panel:var(--pn-surf);--card:var(--pn-sunk);--line:var(--pn-line)}
+:root[data-app="mapa"][data-tema] .panel,:root[data-app="mapa"][data-tema] .card,:root[data-app="mapa"][data-tema] .legend,:root[data-app="mapa"][data-tema] .ctl,:root[data-app="mapa"][data-tema] .toast,:root[data-app="mapa"][data-tema] .hero{
+  --panel:var(--pn-surf);--card:var(--pn-sunk);--line:var(--pn-line);--ink:var(--pn-fg);--mute:var(--pn-mu);--brand:var(--pn-pri);color:var(--pn-fg)}
+:root[data-app="mapa"] body{font-family:var(--pn-font)}
+:root[data-app="mapa"] .top,:root[data-app="mapa"] .night .top{background:var(--pn-cab-bg);color:var(--pn-cab-fg);border-bottom:3px solid var(--pn-gold);height:61px}
+:root[data-app="mapa"] .top .brand small{color:var(--pn-gold);opacity:1;font-weight:600;letter-spacing:.04em}
+:root[data-app="mapa"] .top .blogo{height:36px;width:auto}
+:root[data-app="mapa"] .top .tb{color:var(--pn-cab-fg);border-color:color-mix(in srgb,var(--pn-cab-fg) 38%,transparent);background:transparent}
+:root[data-app="mapa"] .top .tb:hover{background:color-mix(in srgb,var(--pn-cab-fg) 14%,transparent)}
+:root[data-app="mapa"] .top .tb.on{background:var(--pn-gold);color:#1B1F1A;border-color:var(--pn-gold)}
+:root[data-app="mapa"] .top .clock{color:var(--pn-cab-fg)}
+:root[data-app="mapa"] .btn.p{background:var(--pn-pri);border-color:var(--pn-pri);color:var(--pn-pri-fg)}
+:root[data-app="mapa"] .panel{top:61px}
+:root[data-app="mapa"] .grid{height:calc(100% - 61px)}
+:root[data-app="mapa"] h3{color:var(--pn-mu);letter-spacing:.16em;font-weight:700}
+
+/* ============================================================
+   INTELIGÊNCIA (public/inteligencia/index.html)
+   as cores fixas do arquivo foram trocadas por var(--pn-*) (mesmos tokens)
+   ============================================================ */
+:root[data-app="intel"][data-tema]{--g:var(--pn-pri);--g2:var(--pn-pri-hover);--gold:var(--pn-gold);--bg:var(--pn-bg);--card:var(--pn-surf);--ink:var(--pn-fg);--mut:var(--pn-mu);--line:var(--pn-line);--up:var(--pn-ok);--dn:var(--pn-er);--am:var(--pn-wa)}
+:root[data-app="intel"] body{background:var(--pn-bg);color:var(--pn-fg)}
+:root[data-app="intel"] .top{background:var(--pn-cab-bg);color:var(--pn-cab-fg);border-bottom:3px solid var(--pn-gold)}
+:root[data-app="intel"] .top .brand span{color:var(--pn-cab-mu);border-left-color:color-mix(in srgb,var(--pn-cab-fg) 30%,transparent)}
+:root[data-app="intel"] .burger{color:var(--pn-cab-fg);border-color:color-mix(in srgb,var(--pn-cab-fg) 38%,transparent)}
+:root[data-app="intel"] .rule,:root[data-app="intel"] .side{background:var(--pn-surf);color:var(--pn-fg)}
+:root[data-app="mapa"] .hero span{color:var(--pn-mu)}
+:root[data-app="mapa"] .hero{border-color:var(--pn-gold)}
+/* intel/mapa: .brand img{display:block} local vence .pn-l-*; reforça */
+:root[data-app] .brand img.pn-l-verde,:root[data-app] img.blogo.pn-l-verde{display:none}
+:root[data-app][data-cab="claro"]:not([data-tema="escuro"]) .brand img.pn-l-verde,:root[data-app][data-cab="claro"]:not([data-tema="escuro"]) img.blogo.pn-l-verde{display:block}
+:root[data-app][data-cab="claro"]:not([data-tema="escuro"]) .brand img.pn-l-creme,:root[data-app][data-cab="claro"]:not([data-tema="escuro"]) img.blogo.pn-l-creme{display:none}
