@@ -55,6 +55,9 @@ nav.mods .grp{font-family:var(--body);font-size:11.5px;letter-spacing:.08em;text
 main{padding-block:22px 60px}
 @media (min-width:1100px){header.top .brand{display:none!important}nav.mods{transform:none;visibility:visible;width:250px;transition:none;box-shadow:none}.menub,.nav-x,.nav-scrim{display:none!important}header.top .brand{visibility:hidden}header.top,main{margin-left:250px}nav.mods a{font-size:15.5px;padding:9px 18px}nav.mods .grp{padding:14px 18px 4px}}
 
+.nav-rec{display:none;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;width:32px;height:32px;font-size:18px;line-height:1;cursor:pointer;flex:none}.nav-rec:hover{background:rgba(255,255,255,.12)}
+@media (min-width:1100px){.nav-rec{display:block}header.top,main{transition:margin-left .2s ease}nav.mods{transition:transform .2s ease,visibility .2s}
+body.nav-fechada nav.mods{transform:translateX(-100%);visibility:hidden}body.nav-fechada header.top,body.nav-fechada main{margin-left:auto}body.nav-fechada .menub{display:inline-flex!important}body.nav-fechada header.top .brand{display:flex!important;visibility:visible}}
 .lgf{height:36px;width:auto;display:block}.lgs{display:none;height:36px;width:36px}
 @media (max-width:700px){.lgf{display:none}.lgs{display:block;flex:none}#hbrand{flex:none;min-width:38px}header.top .wrap{gap:7px}header.top #usr{max-width:78px}header.top #fil{max-width:104px}header.top .pdfb{padding:6px 8px}}
 .nav-h{flex-wrap:nowrap;gap:8px}.nav-h .nb{flex:1;min-width:0}.nav-h .nb img{max-width:100%}
@@ -206,7 +209,7 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
   <button class="pdfb" id="sigBtn" type="button"><span class="lg">Minha assinatura</span><span class="sm">✍</span></button>
 </div></header>
 <nav class="mods" id="nav" aria-label="Telas do sistema">
-  <div class="nav-h"><div class="brand nb" style="visibility:visible"><img src="tema/logo-creme.png" alt="Pronutre" style="width:184px;height:auto"></div><button type="button" class="nav-x" id="navX" aria-label="Fechar o menu">×</button></div>
+  <div class="nav-h"><div class="brand nb" style="visibility:visible"><img src="tema/logo-creme.png" alt="Pronutre" style="width:184px;height:auto"></div><button type="button" class="nav-x" id="navX" aria-label="Fechar o menu">×</button><button type="button" class="nav-rec" id="navRec" aria-label="Recolher o menu" title="Recolher o menu">«</button></div>
   <a href="#painel" data-v="painel">Painel</a>
   <div class="grp">Operação</div>
   <a href="#negocios" data-v="negocios">Negócios</a>
@@ -469,6 +472,10 @@ const app=document.getElementById('app');
 function go(v){try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('a[data-v]');if(!b)return;e.preventDefault();document.body.classList.remove('menu-aberto');document.getElementById('navScrim').hidden=true;go(b.dataset.v)});
 const abreMenu=on=>{document.body.classList.toggle('menu-aberto',on);document.getElementById('navScrim').hidden=!on};
+(function(){const K='pn-nav',b=document.body,d=()=>innerWidth>=1100;try{if(localStorage.getItem(K)==='1')b.classList.add('nav-fechada')}catch(e){}
+const t=()=>{b.classList.toggle('nav-fechada');try{localStorage.setItem(K,b.classList.contains('nav-fechada')?'1':'0')}catch(e){}};
+document.getElementById('navRec').onclick=t;
+document.addEventListener('click',e=>{if(d()&&e.target.closest('#menuBtn')){e.stopImmediatePropagation();t()}},true)})();
 document.getElementById('menuBtn').onclick=()=>abreMenu(true);document.getElementById('navX').onclick=()=>abreMenu(false);document.getElementById('navScrim').onclick=()=>abreMenu(false);
 {const hv=location.hash.slice(1);if(['painel','negocios','cargas','logistica','contratos','cot','mercado','dre','calc','aprov','fluxo','cadastros','backup'].includes(hv))ui.v=hv}
 const usr=document.getElementById('usr');
