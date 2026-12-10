@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&family=Great+Vibes&family=Dancing+Script:wght@600&family=Allura&family=Sacramento&family=Homemade+Apple&display=swap" rel="stylesheet">
 <script src="tema/pronutre-tema.js?v=1"></script>
+<script src="rtc-base.js?v=1"></script>
+<script src="motor-tributario.js?v=2"></script>
 <style>
 /* Base visual: ERP Gestão Goiás Trading (barra escura, menu lateral, régua de indicadores, listas com carimbo, gaveta lateral), nas cores Pronutre */
 :root{
@@ -69,6 +71,8 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .b.p,button.b.p{background:var(--accent);border-color:var(--accent);color:#fff}
 .b.p:hover,button.b.p:hover{background:var(--accent-hover)}
 .kpi b{letter-spacing:-.01em}
+.ibar{height:5px;border-radius:3px;background:rgba(190,60,40,.35);margin:2px 0 6px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--brand2,#4a9)}
+.kpi span:last-child{overflow-wrap:anywhere}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e4a2e 0%,#245a38 60%,#1e4a2e 100%);color:#f4f0e6;border-radius:14px;padding:22px 24px;margin-bottom:16px;box-shadow:0 8px 24px rgba(30,74,46,.18)}
 .hero h1{margin:0;font-family:var(--display);font-size:28px;color:#fff}.hero h1::after{display:none!important}
 .hero p{margin:6px 0 0;color:#e8e1cf;opacity:.9}.hero .gold{color:#d4a443;font-weight:700}
@@ -85,6 +89,18 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .lgerr{background:#fbe9e7;color:#8b1d12;border-radius:8px;padding:8px 10px;font-size:14px}.lgmsg{color:#5f675b;font-size:14px}
 /* cabeçalho de tela, abas, barra de busca */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.tv{color:#eaf3ec;font-family:var(--body);min-height:100vh}
+body.tv{background:#0f2418!important}body.tv header.top,body.tv nav.mods,body.tv .subtabs,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2vh 2.2vw}
+.tvh{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2.2vw,44px);margin-bottom:2vh}.tvh #tvClock{font-family:var(--num);font-size:1.4em;margin-right:1vw}
+.tvg4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-bottom:2vh}
+.tvk{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;border-left:6px solid #6cc68a}.tvk.bad{border-color:#e0705a;background:#3a2018}.tvk.warn{border-color:#e6b84a}
+.tvk span{font-size:clamp(14px,1.3vw,26px);color:#9fb3a5}.tvk b{display:block;font-family:var(--num);font-size:clamp(24px,2.7vw,56px);line-height:1.1;margin:.6vh 0;white-space:nowrap}.tvk b small{font-size:.4em;color:#9fb3a5}.tvk>small{font-size:clamp(13px,1.15vw,22px);color:#b9cdbf}
+.tv2{display:grid;grid-template-columns:1fr 1.2fr;gap:1.2vw;margin-bottom:2vh}.tvp{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;margin-bottom:0}.tv2+.tvp{margin-bottom:1.5vh}
+.tvp h2{font-size:clamp(16px,1.5vw,30px);color:#cfe3d4;margin:0 0 1vh}.tvp table{width:100%;font-size:clamp(14px,1.25vw,26px);border-collapse:collapse}.tvp td{padding:.7vh .5vw;border-bottom:1px solid #ffffff14}.tvp td.n{text-align:right;font-family:var(--num)}.tvp tr.bad{color:#ff9a86}.tvg{width:100%;height:auto}.tvf{text-align:center;color:#6f8a78;font-size:clamp(12px,1vw,18px)}
+.subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
+.subtabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 16px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.subtabs button:hover{color:var(--fg)}.subtabs button.on{color:var(--fg);border-color:var(--accent)}
+nav.mods a.gsub{display:none}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
 .tabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button.on{color:var(--fg);border-color:var(--accent)}.tabs .n{font-family:var(--num);font-size:13px;margin-left:5px;color:var(--muted)}
@@ -211,7 +227,8 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
 <nav class="mods" id="nav" aria-label="Telas do sistema">
   <div class="nav-h"><div class="brand nb" style="visibility:visible"><img src="tema/logo-creme.png" alt="Pronutre" style="width:184px;height:auto"></div><button type="button" class="nav-x" id="navX" aria-label="Fechar o menu">×</button><button type="button" class="nav-rec" id="navRec" aria-label="Recolher o menu" title="Recolher o menu">«</button></div>
   <a href="#painel" data-v="painel">Painel</a>
-  <div class="grp">Operação</div>
+  <a href="#tv" data-v="tv">Painel TV ↗</a>
+  <div class="grp">Trabalho</div>
   <a href="#negocios" data-v="negocios">Negócios</a>
   <a href="#cargas" data-v="cargas">Cargas</a>
   <a href="#campo" data-v="campo">Campo (celular)</a>
@@ -220,7 +237,7 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
   <a href="#logistica" data-v="logistica">Logística</a>
   <a href="#cot" data-v="cot">Cotações</a>
   <a href="#contratos" data-v="contratos">Contratos</a>
-  <a href="#mercado" data-v="mercado">Mercado (preços)</a>
+  <a href="#mercado" data-v="mercado">Ofertas recebidas</a>
   <a href="#calc" data-v="calc">Calculadora</a>
   <div class="grp">Gestão</div>
   <a href="#aprov" data-v="aprov">Aprovações <span id="aprCnt"></span></a>
@@ -251,6 +268,10 @@ window.OWNER='sistemas@pronutre.com.br'; /* e-mail do primeiro usuário (Gestão
 window.__startApp=function(FB){
 const KEY='pronutre-erp-v5';
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const docOk=s=>{const d=String(s||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d))return false;
+  if(d.length===11){const f=n=>{let t=0;for(let i=0;i<n;i++)t+=+d[i]*(n+1-i);const r=t*10%11;return r===10?0:r};return f(9)===+d[9]&&f(10)===+d[10]}
+  if(d.length===14){const f=n=>{let t=0,p=n-7;for(let i=0;i<n;i++){t+=+d[i]*p--;if(p<2)p=9}const r=t%11;return r<2?0:11-r};return f(12)===+d[12]&&f(13)===+d[13]}
+  return false};
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=(v,d=0)=>(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -376,7 +397,10 @@ const allCargasF=()=>NGS().flatMap(n=>n.cargas.map(g=>({...g,neg:n})));
 const filOk=()=>{if(S.filial==='todas'){toast('Escolha uma filial no topo para lançar.');return false}return true};
 const minhasFiliais=()=>curU()?.papel==='Gestão'?S.filiais:S.filiais.filter(f=>(curU()?.filiais||[]).includes(f.id));
 /* ---------- acessos ---------- */
-const MODS=[['painel','Painel'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['intel','Inteligência'],['contratos','Contratos'],['cot','Cotações'],['mercado','Mercado (preços)'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
+const GRUPOS={op:['Operação',[['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['campo','Campo (celular)']]],com:['Comercial',[['cot','Cotações'],['contratos','Contratos'],['mercado','Ofertas recebidas'],['calc','Calculadora']]],fin:['Financeiro',[['fin','Contas'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos']]],ctl:['Controle',[['aprov','Aprovações'],['rel','Relatórios'],['hist','Histórico']]],sis:['Sistema',[['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']]]};
+const grpDe=v=>Object.keys(GRUPOS).find(g=>GRUPOS[g][1].some(x=>x[0]===v));
+const tabsBar=v=>{const g=grpDe(v);if(!g)return'';const t=GRUPOS[g][1].filter(x=>nivel(x[0])>=1);return t.length<2?'':`<div class="subtabs" role="tablist">${t.map(x=>`<button type="button" role="tab" data-sv="${x[0]}" class="${x[0]===v?'on':''}">${x[1]}</button>`).join('')}</div>`};
+const MODS=[['painel','Painel'],['tv','Painel TV'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['intel','Inteligência'],['contratos','Contratos'],['cot','Cotações'],['mercado','Ofertas recebidas'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
 const ACESSOS0=()=>({Comercial:{painel:2,intel:1,negocios:2,cargas:1,mapa:0,logistica:1,contratos:2,cot:2,mercado:2,calc:2,aprov:2,fin:1,dre:1,fluxo:0,rel:1,hist:0,campo:1,imp:1,config:2,cadastros:2,backup:0,valores:true},
   Financeiro:{painel:1,intel:0,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:0,aprov:0,fin:2,dre:1,fluxo:2,rel:1,hist:0,campo:0,imp:2,config:2,cadastros:1,backup:0,valores:true},
   Logística:{painel:1,intel:0,negocios:1,cargas:2,mapa:0,logistica:2,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
@@ -386,7 +410,7 @@ const ACESSOS0=()=>({Comercial:{painel:2,intel:1,negocios:2,cargas:1,mapa:0,logi
 if(!S.acessos)S.acessos=ACESSOS0();
 {const A0=ACESSOS0();Object.keys(A0).forEach(p=>{S.acessos[p]??={};Object.entries(A0[p]).forEach(([k,v])=>{if(!(k in S.acessos[p]))S.acessos[p][k]=v})})}
 const gestao=()=>curU()?.papel==='Gestão';
-const nivel=m=>gestao()?2:(S.acessos[curU()?.papel]?.[m]??0);
+const nivel=m=>gestao()?2:(S.acessos[curU()?.papel]?.[m==='tv'?'painel':m]??0);
 const verValores=()=>gestao()||!!S.acessos[curU()?.papel]?.valores;
 const criaCarga=()=>(gestao()||curU()?.papel==='Logística')&&nivel('cargas')>=2;
 const podeCad=()=>nivel('cadastros')>=2||(curU()?.papel==='Logística'&&['motoristas','transportadoras'].includes(ui.cad));
@@ -394,12 +418,12 @@ const pn=id=>{const p=by(S.parceiros,id);return p?(p.fantasia||p.nome):'—'};
 const cod=id=>by(S.contratos,id)?.cod||'—';
 
 /* ---------- cálculos ---------- */
-const REC=['icms','pis','cof'];
+const REC=['icms','cbs'];
 function txKg(c,t){const kg=+c.volKg||0,pr=+c.preco||0;return(c.impostos||[]).filter(x=>txTipo(x.nome||'')===t).reduce((a,x)=>{const v=+x.valor||0;return a+(x.modo==='%'?pr*v/100:x.modo==='R$/t'?v/1000:x.modo==='R$/sc'?v/60:x.modo==='R$'?(kg?v/kg:0):0)},0)}
-function impLiq(vend,comp,frete){const al={icms:0,pis:+S.cfg?.pisAl||0,cof:+S.cfg?.cofAl||0},d={};let tot=0;REC.forEach(t=>{const deb=vend.reduce((a,[c,k])=>a+k*txKg(c,t),0),cred=comp.reduce((a,[c,k])=>a+k*txKg(c,t),0)+(S.cfg?.frCred?frete*al[t]/100:0);d[t]={deb,cred,liq:Math.max(0,deb-cred)};tot+=d[t].liq});return{tot,d}}
+function impLiq(vend,comp,frete){const al={icms:0,cbs:+S.cfg?.cbsAl||0},d={};let tot=0;REC.forEach(t=>{const deb=vend.reduce((a,[c,k])=>a+k*txKg(c,t),0),cred=comp.reduce((a,[c,k])=>a+k*txKg(c,t),0)+(S.cfg?.frCred?frete*al[t]/100:0);d[t]={deb,cred,liq:Math.max(0,deb-cred)};tot+=d[t].liq});return{tot,d}}
 function extraKg(c){const kg=+c.volKg||0,pr=+c.preco||0;
   const u=x=>{const v=+x.valor||0;return x.modo==='%'?pr*v/100:x.modo==='R$/t'?v/1000:x.modo==='R$/sc'?v/60:x.modo==='R$'?(kg?v/kg:0):0};
-  return [...(c.impostos||[]).filter(x=>!REC.includes(txTipo(x.nome||''))),...(c.custos||[])].reduce((a,x)=>a+u(x),0)}
+  return [...(c.impostos||[]).filter(x=>{const t=txTipo(x.nome||'');return!REC.includes(t)&&t!=='leg'}),...(c.custos||[])].reduce((a,x)=>a+u(x),0)}
 const ocV=g=>(g.ocorr||[]).reduce((a,o)=>{const v=+o.valor||0,kg=+g.pesoOrig||0;return a+(o.modo==='R$/sc'?v*kg/60:o.modo==='R$/t'?v*kg/1000:v)},0)-(+g.qbFr||0);
 function excesso(g){const c=by(S.motoristas,g.mot)?.cam,cap=+c?.liq||0;if(!cap)return null;const po=+g.pesoOrig||0,exc=po-cap,tolKg=(+c.pbtc||0)*TOL/100;
   return{cap,po,exc,pct:exc/cap*100,tolKg,lvl:exc<=0?'ok':exc<=tolKg?'tol':'over'}}
@@ -470,6 +494,7 @@ function fluxo(fil){
 /* ---------- navegação ---------- */
 const app=document.getElementById('app');
 function go(v){try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)go(b.dataset.sv)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('a[data-v]');if(!b)return;e.preventDefault();document.body.classList.remove('menu-aberto');document.getElementById('navScrim').hidden=true;go(b.dataset.v)});
 const abreMenu=on=>{document.body.classList.toggle('menu-aberto',on);document.getElementById('navScrim').hidden=!on};
 (function(){const K='pn-nav',b=document.body,d=()=>innerWidth>=1100;try{if(localStorage.getItem(K)==='1')b.classList.add('nav-fechada')}catch(e){}
@@ -477,7 +502,7 @@ const t=()=>{b.classList.toggle('nav-fechada');try{localStorage.setItem(K,b.clas
 document.getElementById('navRec').onclick=t;
 document.addEventListener('click',e=>{if(d()&&e.target.closest('#menuBtn')){e.stopImmediatePropagation();t()}},true)})();
 document.getElementById('menuBtn').onclick=()=>abreMenu(true);document.getElementById('navX').onclick=()=>abreMenu(false);document.getElementById('navScrim').onclick=()=>abreMenu(false);
-{const hv=location.hash.slice(1);if(['painel','negocios','cargas','logistica','contratos','cot','mercado','dre','calc','aprov','fluxo','cadastros','backup'].includes(hv))ui.v=hv}
+{const hv=location.hash.slice(1);if(['tv','painel','negocios','cargas','logistica','contratos','cot','mercado','dre','calc','aprov','fluxo','cadastros','backup'].includes(hv))ui.v=hv}
 const usr=document.getElementById('usr');
 /* ---------- assinatura ---------- */
 const SIGF=['Great Vibes','Dancing Script','Allura','Sacramento','Homemade Apple'];
@@ -525,11 +550,12 @@ usr.addEventListener('change',()=>{S.user=usr.value;save();render();checkFirst()
 if(FB){const b=document.createElement('button');b.type='button';b.className='pdfb';b.textContent='Sair';b.onclick=()=>ask('Sair do sistema? Os dados guardados neste aparelho são apagados.',()=>FB.logout());usr.after(b)}
 function render(){
   document.querySelectorAll('#nav a').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.v));
-  const V={painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},intel:()=>{setTimeout(()=>{location.href='inteligencia/?v=1'},50);return'<h1>Inteligência</h1><p class="mut">Abrindo o módulo…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
+  const V={tv:vTv,painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},intel:()=>{setTimeout(()=>{location.href='inteligencia/?v=1'},50);return'<h1>Inteligência</h1><p class="mut">Abrindo o módulo…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
   if(nivel(ui.v)<1){const f=MODS.find(([k])=>nivel(k)>=1);ui.v=f?f[0]:'painel'}
-  document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.toggle('on',b.dataset.v===ui.v)});
+  document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.remove('gsub');b.classList.toggle('on',b.dataset.v===ui.v);if(b.dataset.v){if(b.dataset.o===undefined)b.dataset.o=b.firstChild.textContent;b.firstChild.textContent=b.dataset.o}});
+  Object.keys(GRUPOS).forEach(g=>{const ms=GRUPOS[g][1].map(x=>document.querySelector('#nav a[data-v="'+x[0]+'"]')).filter(Boolean);const vis=ms.filter(a=>!a.hidden);vis.forEach((a,i)=>{if(i){a.classList.add('gsub')}else{a.firstChild.textContent=GRUPOS[g][0]+(a.querySelector('#aprCnt')?' ':'');}});if(vis[0]&&grpDe(ui.v)===g)vis[0].classList.add('on')});
   const B=document.body.classList;B.toggle('pn-neg',nivel('negocios')<2);B.toggle('pn-ctr',nivel('contratos')<2);B.toggle('pn-cg',!criaCarga());B.toggle('pn-cge',nivel('cargas')<2);B.toggle('pn-cad',!podeCad());B.toggle('pn-bk',nivel('backup')<2);
-  fillUsr();fillFil();app.innerHTML=(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
+  tvLigar();fillUsr();fillFil();app.innerHTML=tabsBar(ui.v)+(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
 }
 const upd=()=>{if(ui.draft)updC();if(ui.neg)updN();if(ui.v==='calc')updS()};
 const exemploNote=()=>S.exemplo?`<div class="note">Dados de exemplo para teste. <button class="b sm" data-a="limpar">Apagar exemplos e começar do zero</button></div>`:'';
@@ -547,6 +573,45 @@ const lin=(tgt,arr,kind,modes,bases)=>`<div class="lines">${arr.map((i,ix)=>`<di
   <button class="b sm d" data-del="${tgt}:${kind}:${ix}" aria-label="Remover">✕</button></div>`).join('')}</div>
   <button class="b sm" data-add="${tgt}:${kind}:${modes[0]}">+ ${kind==='impostos'?'Imposto':kind==='ocorr'?'Custo / comissão':'Custo / comissão'}</button>`;
 const tgtObj=t=>({d:ui.draft,n:ui.neg,g:ui.carga,c:ui.cadEdit,s:sim()}[t]);
+
+/* ---------- painel TV ---------- */
+function vTv(){
+  const vv=verValores(),M=x=>vv?brl(x):'••••',mes=TODAY.slice(0,7),fil=curFil();
+  const gs=allCargasF().filter(g=>!fil||g.neg.filial===fil),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const hoje=gs.filter(g=>g.data===TODAY&&g.status!=='Cancelado'),tr=gs.filter(g=>TRANS.includes(g.status)),
+    ent=gs.filter(g=>g.status==='Entregue'&&(g.dataEnt||g.data||'').startsWith(mes)),
+    car=gs.filter(g=>CARREG.includes(g.status)&&(g.data||'').startsWith(mes));
+  const atras=tr.filter(g=>(g.chegada||prevChegada(g,g.neg))<TODAY);
+  const ns=NGS().filter(n=>ATIVOS.includes(n.status)&&(!fil||n.filial===fil)).map(n=>calcNeg(n));
+  const fx=fluxo(fil).filter(x=>!x.est),ini=contasAt().filter(k=>!fil||k.filial===fil).reduce((a,k)=>a+saldoConta(k.id),0);
+  const pg=t=>fx.filter(x=>x.tipo===t&&x.d<TODAY),pr=t=>fx.filter(x=>x.tipo===t&&x.d>=TODAY&&x.d<=addD(TODAY,7));
+  const serie=[];let ac=ini;for(let i=0;i<=14;i++){const d=addD(TODAY,i);fx.filter(x=>(i?x.d===d:x.d<=d)).forEach(x=>ac+=x.tipo==='e'?x.v:-x.v);serie.push({d,v:ac})}
+  const mx=Math.max(...serie.map(s=>Math.abs(s.v)),1),W=560,Hh=150,bw=W/serie.length;
+  const graf=`<svg viewBox="0 0 ${W} ${Hh+22}" class="tvg" aria-label="Saldo projetado 15 dias">${serie.map((s,i)=>{const h=Math.abs(s.v)/mx*(Hh/2-6),y=s.v>=0?Hh/2-h:Hh/2;return`<rect x="${i*bw+3}" y="${y}" width="${bw-6}" height="${Math.max(h,1)}" rx="3" fill="${s.v>=0?'#6cc68a':'#e0705a'}"/>${i%2?'':`<text x="${i*bw+bw/2}" y="${Hh+16}" text-anchor="middle" fill="#9fb3a5" font-size="12">${dt(s.d).slice(0,5)}</text>`}`}).join('')}<line x1="0" x2="${W}" y1="${Hh/2}" y2="${Hh/2}" stroke="#ffffff33"/></svg>`;
+  const pend=pendentes().length+tkLista().length;
+  const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||''}</small></div>`;
+  const ofs=[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,5);
+  const lst=tr.sort((a,b)=>(a.chegada||prevChegada(a,a.neg)).localeCompare(b.chegada||prevChegada(b,b.neg))).slice(0,8);
+  return `<div class="tv"><div class="tvh"><div><b>${h(window.EMPRESA?'Pronutre':'Pronutre')}</b> · Painel da operação</div><div><span id="tvClock"></span> <button class="b sm" data-a="tvSair">Sair da TV</button></div></div>
+  <div class="tvg4">
+   ${k('Carregados hoje',hoje.length+' <small>cam.</small>',t_(sum(hoje,g=>+g.pesoOrig||0)))}
+   ${k('Em trânsito',tr.length+' <small>cam.</small>',atras.length?atras.length+' atrasado(s)':'no prazo',atras.length?'bad':'')}
+   ${k('Carregado no mês',t_(sum(car,g=>+g.pesoOrig||0)),car.length+' cargas · '+ent.length+' entregues')}
+   ${k('Saldo em conta',M(ini),'caixa atual',ini<0?'bad':'')}
+   ${k('Resultado projetado',M(sum(ns,r=>r.res)),'realizado '+M(sum(ns,r=>r.rRes)))}
+   ${k('A pagar',M(sum(pr('s'),x=>x.v)),'7 dias · vencido '+M(sum(pg('s'),x=>x.v)),pg('s').length?'bad':'')}
+   ${k('A receber',M(sum(pr('e'),x=>x.v)),'7 dias · vencido '+M(sum(pg('e'),x=>x.v)),pg('e').length?'warn':'')}
+   ${k('Pendências',pend,pend?'aguardando aprovação':'tudo em dia',pend?'warn':'')}
+  </div>
+  <div class="tv2"><div class="tvp"><h2>Saldo projetado · 15 dias</h2>${vv?graf:'<div class="empty">Sem permissão de valores</div>'}</div>
+  <div class="tvp"><h2>Em trânsito</h2>${lst.length?`<table>${lst.map(g=>{const ch=g.chegada||prevChegada(g,g.neg),at=ch<TODAY;return`<tr class="${at?'bad':''}"><td><b>${h(g.neg.cod)}</b> · carga ${h(g.num)}</td><td>${h(respTxt(g))}</td><td class="n">${t_(+g.pesoOrig||0)}</td><td class="n">${at?'atrasado ':'chega '}${dt(ch).slice(0,5)}</td></tr>`}).join('')}</table>`:'<div class="empty">Nenhum caminhão em trânsito</div>'}</div></div>
+  <div class="tvp"><h2>Últimas ofertas e preços recebidos</h2>${ofs.length?`<table>${ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td>${x.tipo==='venda'?'Compra de':'Oferta de'} ${h(nm(S.produtos,x.prod))}</td><td>${h(x.parte||nm(S.parceiros||[],x.parteId)||'')}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td><td>${h(x.praca||[x.cidade,x.uf].filter(Boolean).join('/'))}</td></tr>`).join('')}</table>`:'<div class="empty">Sem ofertas registradas</div>'}</div>
+  <div class="tvf">Atualiza sozinho a cada minuto · ${dt(TODAY)}</div></div>`;
+}
+let tvT=null;
+function tvLigar(){clearInterval(tvT);if(ui.v!=='tv'){document.body.classList.remove('tv');return}document.body.classList.add('tv');
+  const tick=()=>{const c=document.getElementById('tvClock');if(c)c.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};tick();
+  let n=0;tvT=setInterval(()=>{if(ui.v!=='tv')return clearInterval(tvT);tick();if(++n%60===0){if(new Date().toLocaleDateString('sv')!==TODAY)return location.reload();if(!editando())render()}},1000)}
 
 /* ---------- painel ---------- */
 function painelTransito(){const vv=verValores(),L=allCargasF().filter(g=>TRANS.includes(g.status)).sort((a,b)=>(a.chegada||prevChegada(a,a.neg)).localeCompare(b.chegada||prevChegada(b,b.neg)));
@@ -763,9 +828,9 @@ function updN(){
   const L=(l,v,neg,b)=>`<tr><td>${b?'<b>'+l+'</b>':l}</td><td class="n ${neg&&v?'negr':''}">${neg&&v?'− ':''}${b?'<b>'+brl(v)+'</b>':brl(v)}</td></tr>`;
   el.innerHTML=`<div class="lab">Resultado projetado do negócio</div><div class="big ${r.res<0?'negr':''}">${brl(r.res)}</div><div class="lab">${num(r.marg,2)}% sobre a venda · ${t_(r.kgV)} · ${sc_(r.kgV)}</div>
   <div class="u3"><div><span class="lab">por tonelada</span><b>${brl(r.porT)}</b></div><div><span class="lab">por saca</span><b>${brl(r.porSc)}</b></div><div><span class="lab">por kg</span><b>${num(r.porT/1000,4)}</b></div></div>
-  <table>${L('Venda',r.rec)}${L('Custos da venda (comissão, Funrural etc.)',r.vendX,1)}${L('Compra',r.compra,1)}${L('Custos da compra (Funrural, comissão etc.)',r.compraX,1)}${L(`Frete (${brl(r.fT)}/t)`,r.frete,1)}${L('Outros custos',r.custos,1)}${L('ICMS/PIS/COFINS líquidos (débito − crédito)',r.impL,1)}${L('Resultado',r.res,0,1)}</table>
+  <table>${L('Venda',r.rec)}${L('Custos da venda (comissão, Funrural etc.)',r.vendX,1)}${L('Compra',r.compra,1)}${L('Custos da compra (Funrural, comissão etc.)',r.compraX,1)}${L(`Frete (${brl(r.fT)}/t)`,r.frete,1)}${L('Outros custos',r.custos,1)}${L('ICMS/CBS líquidos (débito − crédito)',r.impL,1)}${L('Resultado',r.res,0,1)}</table>
   <h4>Frete</h4><table>${L('Projetado',r.frete)}${L(`Gasto (${t_(r.kgCar)} carregadas)`,r.freteGasto)}${L(`Saldo para ${t_(r.aCar)}`,r.freteSaldo,0,1)}</table>
-  <h4>Realizado (cargas entregues)</h4><table>${L(`Venda entregue (${t_(r.kgEnt)})`,r.rRec)}${L('Compra correspondente',r.rComp,1)}${L('Frete + ocorrências',r.rFr,1)}${L('ICMS/PIS/COFINS líquidos',r.rImpL,1)}${L('Outros custos',r.rCus,1)}${L('Resultado realizado',r.rRes,0,1)}</table>
+  <h4>Realizado (cargas entregues)</h4><table>${L(`Venda entregue (${t_(r.kgEnt)})`,r.rRec)}${L('Compra correspondente',r.rComp,1)}${L('Frete + ocorrências',r.rFr,1)}${L('ICMS/CBS líquidos',r.rImpL,1)}${L('Outros custos',r.rCus,1)}${L('Resultado realizado',r.rRes,0,1)}</table>
   <div class="lab" style="margin-top:8px">${brl(r.rPorT)}/t realizado · quebra ${num(r.quebra)} kg${r.kgEnt?` (${num(r.quebra/(r.kgEnt+r.quebra)*100,2)}%)`:''}</div>`;
   const fi=document.getElementById('freteInfo');
   if(fi)fi.innerHTML=`Frete médio planejado <b>${brl(r.fT)}/t</b> · <b>${brl(r.fT*0.06)}/saca</b> · total projetado <b>${brl(r.frete)}</b> · planejado ${t_(r.kgPl)} de ${t_(r.kgV)}${r.kgSem>1?` · <b class="neg">${t_(r.kgSem)} sem rota (calculado pelo frete médio)</b>`:''}`;
@@ -846,7 +911,7 @@ function vCalc(){
     ${(x.tributos||[]).map((tb,ix)=>`<div class="subcard"><div class="row"><b>${h(tb.nome||'Imposto')}</b><span class="sp"></span><button class="b sm d" data-tdel="${ix}" aria-label="Remover">✕</button></div><div class="grid" style="margin-top:6px">
       ${fld('Imposto',I(`s:tributos.${ix}.nome`,tb.nome))}${fld('Entrada: crédito na compra (%)',I(`s:tributos.${ix}.ent`,tb.ent||'',{num:1,d:4}),'0 = compra sem crédito')}${fld('Saída: débito na venda (%)',I(`s:tributos.${ix}.sai`,tb.sai||'',{num:1,d:4}),'0 = venda diferida / isenta')}
       <div class="f"><label>Se o crédito for maior que o débito</label><div class="chk"><label><input type="checkbox" data-b="s:tributos.${ix}.usaAcum" ${tb.usaAcum?'checked':''}> Contar o crédito acumulado como ganho nesta conta</label></div></div></div></div>`).join('')}
-    <div class="row">${['ICMS','PIS','COFINS'].map(n=>`<button class="b sm" data-tadd="${n}">+ ${n}</button>`).join('')}<button class="b sm" data-tadd="">+ Outro</button></div>
+    <div class="row">${['ICMS','CBS'].map(n=>`<button class="b sm" data-tadd="${n}">+ ${n}</button>`).join('')}<button class="b sm" data-tadd="">+ Outro</button></div>
     <h3>Outros impostos e encargos (Funrural etc.)</h3><div class="lines">${rows}</div><button class="b sm" data-a="simAdd">+ Encargo</button>
     <h3>Recebimento do comprador</h3>
     <div class="grid">${fld('Prazo de recebimento (dias após a descarga)',I('s:prazoR',x.prazoR,{num:1,d:0})+'',' ')}
@@ -974,7 +1039,7 @@ function vEditor(){
       ${fld('Condições especiais (uma por linha)',`<textarea data-b="d:condEsp" rows="4">${h(c.condEsp??S.cfg.condEsp??'')}</textarea>`,'Padrão em Configurações › Geral.','full')}
     </div>
     ${qualEd(c)}
-    <h3>Impostos (lançados manualmente)</h3>${lin('d',c.impostos,'impostos',['%','R$/t','R$/sc','R$'])}
+    <h3>Impostos</h3>${lin('d',c.impostos,'impostos',['%','R$/t','R$/sc','R$'])}<div class="row" style="margin-top:6px"><button class="b sm" data-a="mtSug">Sugerir CBS (motor tributário)</button><span class="mut">Estimativa conferível; o ICMS é lançado à mão.</span></div>${mtNota(c)}
     <h3>Outros custos (comissões etc.)</h3>${lin('d',c.custos,'custos',['R$/sc','R$/t','R$'])}
     <div class="note">Custos e impostos do contrato aparecem automaticamente em cada carga ligada a ele.</div>
     <h3>${v?'Recebimentos':'Pagamentos'}</h3>
@@ -1120,9 +1185,9 @@ function emUso(k,id){
 
 /* ---------- backup ---------- */
 function vBackup(){
-  return `<h1>Cópia de segurança</h1><p class="mut">Neste protótipo os dados ficam só neste navegador. Copie o texto abaixo para guardar ou levar para outro aparelho; para restaurar, cole e importe. Os arquivos anexados não entram no texto.</p>
+  return `<h1>Cópia de segurança</h1><p class="mut">${FB?'Os dados ficam no servidor (Firebase) e o computador servidor faz cópia de hora em hora e completa à noite, com cópia no HD externo. Abaixo, uma cópia em texto do que você enxerga agora, só para consulta ou guarda extra. A restauração não é feita por aqui, para não apagar os dados de todos por engano.':'Neste protótipo os dados ficam só neste navegador. Copie o texto abaixo para guardar ou levar para outro aparelho; para restaurar, cole e importe. Os arquivos anexados não entram no texto.'}</p>
   <div class="card"><textarea class="json" id="js">${h(JSON.stringify(S))}</textarea>
-  <div class="row" style="margin-top:10px"><button class="b" data-a="copiar">Copiar</button><span class="sp"></span><button class="b p" data-a="importar">Importar texto colado</button></div><div class="note" id="bkmsg"></div></div>`;
+  <div class="row" style="margin-top:10px"><button class="b" data-a="copiar">Copiar</button><span class="sp"></span>${FB?'':'<button class="b p" data-a="importar">Importar texto colado</button>'}</div><div class="note" id="bkmsg"></div></div>`;
 }
 
 /* ---------- histórico ---------- */
@@ -1320,6 +1385,9 @@ const descG=({g,n})=>`carga ${g.num} do ${n.cod} (placa ${placaG(g)||'—'}, ${d
 const ABERTA=g=>!['Entregue','Cancelada'].includes(g.status);
 const keyTk=(g,k)=>k+'|'+normB(g['tk'+k])+'|'+normB(g['bal'+k]);
 function checaCarga(g,n){const er=[],tk=[];
+  if(g.status==='Cancelada'){const ant=by(S.negocios,n.id)?.cargas.find(y=>y.id===g.id);if(ant&&CARREG.includes(ant.status)){
+    if(ant.adPago||ant.fretePago)er.push('Esta carga já teve frete pago (adiantamento ou saldo). Estorne esses pagamentos antes de cancelar.');
+    [by(S.contratos,ant.compra),by(S.contratos,ant.venda)].filter(Boolean).forEach(c=>{const m=cm(c),v=kgFin(ant,c)*(+c.preco||0),antes=m.pago-m.vDone,depois=m.pago-(m.vDone-v);if(antes<=1&&depois>1)er.push(`${c.tipo==='venda'?'Cliente já pagou':'Fornecedor já foi pago'} R$ ${num(depois,2)} a mais do que ficaria ${c.tipo==='venda'?'entregue':'carregado'} sem esta carga (${c.cod}). Estorne a baixa ou acerte o valor antes de cancelar.`)})}}
   if(!g.mot)er.push('Escolha o motorista e o caminhão: a carga é aberta quando o caminhão é escalado.');
   if(CARREG.includes(g.status)){const f=[];if(!(+g.pesoOrig))f.push('peso no carregamento');if(!g.tkC)f.push('número do ticket de carregamento');if(!temDoc(g,'Ticket de carregamento'))f.push('anexo do ticket de carregamento');if(!g.nfC)f.push('número da NF de compra');if(!temDoc(g,'NF de compra')&&!g.xmlC)f.push('anexo da NF de compra (PDF, foto ou XML)');if(f.length)er.push(`Para "${g.status}" falta: ${f.join(', ')}.`)}
   if(g.status==='Entregue'){const f=[];if(!(+g.pesoDest))f.push('peso na descarga');if(!g.tkD)f.push('número do ticket de descarga');if(!temDoc(g,'Ticket de descarga'))f.push('anexo do ticket de descarga');if(!g.nfV)f.push('número da NF de venda');if(!temDoc(g,'NF de venda')&&!g.xmlV)f.push('anexo da NF de venda (PDF, foto ou XML)');if(f.length)er.push(`Para "Entregue" falta: ${f.join(', ')}.`)}
@@ -1363,11 +1431,11 @@ function salvarCarga(fl={}){const g=ui.carga,n=ui.neg;if(!g||!n)return;
 function lerXml(file,k){const g=ui.carga;if(!file||!g)return;if(file.size>5242880)return aviso('XML maior que 5 MB.');
   file.text().then(txt=>{const d=new DOMParser().parseFromString(txt,'application/xml'),E=(p,n)=>(p||d).getElementsByTagNameNS('*',n)[0]||null,T=(p,n)=>(p&&E(p,n)?.textContent||'').trim();
     const ide=E(d,'ide');if(!ide||d.getElementsByTagName('parsererror').length)return aviso('Não reconheci este arquivo como XML de NF-e.');
-    const emit=E(d,'emit'),nnf=T(ide,'nNF'),ser=T(ide,'serie')||'1',doc=T(emit,'CNPJ')||T(emit,'CPF'),xn=T(emit,'xNome'),vnf=+T(E(d,'ICMSTot'),'vNF')||0,vic=+T(E(d,'ICMSTot'),'vICMS')||0,vpi=+T(E(d,'ICMSTot'),'vPIS')||0,vco=+T(E(d,'ICMSTot'),'vCOFINS')||0,dhe=T(ide,'dhEmi').slice(0,10),ps=[...d.getElementsByTagNameNS('*','vol')].reduce((a,v)=>a+(+T(v,'pesoL')||0),0);
+    const emit=E(d,'emit'),nnf=T(ide,'nNF'),ser=T(ide,'serie')||'1',doc=T(emit,'CNPJ')||T(emit,'CPF'),xn=T(emit,'xNome'),vnf=+T(E(d,'ICMSTot'),'vNF')||0,vic=+T(E(d,'ICMSTot'),'vICMS')||0,vcb=E(d,'IBSCBSTot')?(+T(E(d,'IBSCBSTot'),'vCBS')||0):null,dhe=T(ide,'dhEmi').slice(0,10),ps=[...d.getElementsByTagNameNS('*','vol')].reduce((a,v)=>a+(+T(v,'pesoL')||0),0);
     const dup=outrasG(g.id).find(o=>o.g.status!=='Cancelada'&&dig(o.g['nf'+k])===dig(nnf)&&String(o.g['nf'+k+'s']||'1')===String(ser)&&(k==='V'||dig(o.g.nfCemit||by(S.parceiros,by(S.contratos,o.g.compra)?.parte)?.doc)===dig(doc)));
     if(dup)return aviso(`Esta NF (${nnf} série ${ser}) já está lançada na ${descG(dup)}. Cada nota gera um só lançamento.`);
     const id=uid();return fPut(id,file).then(()=>{g.docs=[...(g.docs||[]),{id:uid(),cat:'XML das NFs',nome:file.name,tam:file.size,tipo:file.type||'text/xml',data:TODAY,fileId:id}];
-      Object.assign(g,{['nf'+k]:nnf,['nf'+k+'s']:ser,['xml'+k]:true,['nf'+k+'emit']:doc,['nf'+k+'val']:vnf,['nf'+k+'peso']:ps,['nf'+k+'icms']:vic,['nf'+k+'pis']:vpi,['nf'+k+'cof']:vco,['nf'+k+'dt']:dhe||g['nf'+k+'dt']});
+      Object.assign(g,{['nf'+k]:nnf,['nf'+k+'s']:ser,['xml'+k]:true,['nf'+k+'emit']:doc,['nf'+k+'val']:vnf,['nf'+k+'peso']:ps,['nf'+k+'icms']:vic,['nf'+k+'cbs']:vcb,['nf'+k+'dt']:dhe||g['nf'+k+'dt']});
       const ms=[`XML lido: NF ${nnf} série ${ser} · ${xn} · ${brl(vnf)}${ps?' · '+num(ps)+' kg':''}.`];
       if(k==='C'){const p=by(S.parceiros,by(S.contratos,g.compra)?.parte);if(p?.doc&&dig(p.doc)!==dig(doc))ms.push(`Atenção: o emitente (${doc}) não é o fornecedor do contrato (${p.doc}).`)}
       if(ps&&+g.pesoOrig&&Math.abs(ps-g.pesoOrig)>Math.max(50,g.pesoOrig*.005))ms.push(`Peso da NF (${num(ps)} kg) diferente do ticket (${num(g.pesoOrig)} kg).`);
@@ -1419,7 +1487,14 @@ function baixaModal(x){const pg=x.tipo==='s';
     if(!d||!(v>0))return toast('Informe a data e o valor.');if(pg&&!f)return toast('Anexe o comprovante do pagamento.');if(f&&f.size>10485760)return toast('O comprovante passa de 10 MB.');
     let comp=null;if(f){const id=uid();try{await fPut(id,f)}catch(e){return aviso('Este navegador não permitiu guardar o arquivo.')}comp={id:uid(),cat:'Comprovante',nome:f.name,tam:f.size,tipo:f.type,data:TODAY,fileId:id}}
     M.innerHTML='';aplicaBaixa(x,{data:d,valor:v,forma:fo,comp,conta:kc})}}
-function aplicaBaixa(x,b){const q=new Date().toISOString(),txt=`${x.tipo==='s'?'Pagou':'Recebeu'} ${brl(b.valor)} em ${dt(b.data)}${b.forma?' · '+b.forma:''}${b.comp?' · comprovante':''}`;
+function aplicaBaixa(x,b){if(!(+b.valor>0))return toast('Informe um valor maior que zero.');
+  if(+b.valor>1e9)return toast('Valor fora do limite (acima de R$ 1 bilhão): confira a digitação.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(b.data||'')||isNaN(new Date(b.data)))return toast('Data inválida.');
+  if(b.data>TODAY)return toast('A data da baixa não pode ser futura: baixa é pagamento/recebimento já realizado.');
+  if(b.conta&&!by(S.contas,b.conta))return toast('Conta bancária não encontrada.');
+  if(!b.conta&&contasAt().length)return toast('Escolha a conta bancária.');
+  if(x.kind==='tit'){const t0=by(S.titulos,x.tid);if(t0?.baixa)return toast('Este título já foi baixado. Estorne a baixa antes de lançar outra.');if(t0&&b.valor>(+t0.valor||0)+0.005)return toast('O valor da baixa é maior que o valor do título.')}
+  const q=new Date().toISOString(),txt=`${x.tipo==='s'?'Pagou':'Recebeu'} ${brl(b.valor)} em ${dt(b.data)}${b.forma?' · '+b.forma:''}${b.comp?' · comprovante':''}`;
   if(x.kind==='ctr'){const c=by(S.contratos,x.ref);if(!c)return;c.lanc=[...(c.lanc||[]),{id:uid(),data:b.data,valor:b.valor,obs:'Baixa'+(b.forma?' · '+b.forma:''),comp:b.comp,por:S.user,conta:b.conta}];c.hist=[...(c.hist||[]),{q,u:S.user,m:[txt]}]}
   else if(x.kind==='tit'){const t=by(S.titulos,x.tid);if(!t)return;if(b.valor<(+t.valor||0)-0.005){S.titulos.push({...structuredClone(t),id:uid(),valor:+((+t.valor)-b.valor).toFixed(2),desc:t.desc+' (saldo)'});t.valor=b.valor}t.baixa={...b,por:S.user,em:q}}
   else{const n=by(S.negocios,x.neg),g=n?.cargas.find(y=>y.id===x.gid);if(!g)return;if(x.kind==='adF')Object.assign(g,{adPago:true,adPagoEm:b.data,adValor:b.valor,adComp:b.comp,adPor:S.user,adConta:b.conta});else Object.assign(g,{fretePago:true,fretePagoEm:b.data,salValor:b.valor,salComp:b.comp,salPor:S.user,salConta:b.conta});
@@ -1594,7 +1669,7 @@ function aprovEnc(){const l=CTS().filter(prontoEnc);if(!l.length)return'';const 
 
 /* ---------- configurações: tabelas, contas, geral ---------- */
 S.tabDesc??=[];S.contas??=[];S.confs??=[];S.impAj??=[];
-S.cfg={hM:'10:00',hT:'17:00',saldoMin:0,frCred:true,pisAl:1.65,cofAl:7.6,...(S.cfg||{})};
+S.cfg={hM:'10:00',hT:'17:00',saldoMin:0,frCred:true,cbsAl:11.2,mtValid:{},...(S.cfg||{})};
 /* ---------- empresa, extenso ---------- */
 S.cfg.empresa??={razao:'PRONUTRE',cnpj:'',ie:'',end:'',bairro:'',cidade:'Uberlândia',uf:'MG',cep:'',tel:'',email:''};
 S.precos??=[];
@@ -1656,8 +1731,8 @@ function drePer(per,ref){const y=+ref.slice(0,4),m=+ref.slice(5),n={mes:1,tri:3,
   for(let i=0;i<n;i++)ms.push(`${y}-${String(s+i).padStart(2,'0')}`);const fimD=new Date(y,s-1+n,0).getDate();
   return{ini:ms[0]+'-01',fim:ms.at(-1)+'-'+String(fimD).padStart(2,'0'),ms,lab:per==='mes'?mesLab(ms[0]):per==='ano'?String(y):`${mesLab(ms[0])} a ${mesLab(ms.at(-1))}`}}
 const perAnt=(per,ref)=>{const d=new Date(+ref.slice(0,4),+ref.slice(5)-1-{mes:1,tri:3,sem:6,ano:12}[per],1);return d.toISOString().slice(0,7)};
-const DRE_L=[['rec','Receita bruta de vendas',1],['vendX','(−) Custos e impostos não recuperáveis da venda',-1],['impDeb','(−) ICMS / PIS / COFINS sobre vendas',-1],['=rl','Receita líquida',0,['rec','vendX','impDeb']],
-  ['cmv','(−) Custo da mercadoria (compra, peso corrigido)',-1],['cmvX','(−) Custos e impostos não recuperáveis da compra',-1],['impCred','(+) Créditos de ICMS / PIS / COFINS (compra e frete)',1],['frete','(−) Frete e ocorrências',-1],['negC','(−) Custos dos negócios',-1],
+const DRE_L=[['rec','Receita bruta de vendas',1],['vendX','(−) Custos e impostos não recuperáveis da venda',-1],['impDeb','(−) ICMS / CBS sobre vendas',-1],['=rl','Receita líquida',0,['rec','vendX','impDeb']],
+  ['cmv','(−) Custo da mercadoria (compra, peso corrigido)',-1],['cmvX','(−) Custos e impostos não recuperáveis da compra',-1],['impCred','(+) Créditos de ICMS / CBS (compra e frete)',1],['frete','(−) Frete e ocorrências',-1],['negC','(−) Custos dos negócios',-1],
   ['=mc','Margem de contribuição',0,['rl','cmv','cmvX','impCred','frete','negC']],['desp','(−) Despesas operacionais',-1],['outRec','(+) Outras receitas',1],['=ebit','Resultado operacional (antes de IR/CS)',0,['mc','desp','outRec']],
   ['ir','(−) IRPJ / CSLL estimados (Lucro Real)',-1],['=ll','Resultado líquido gerencial',0,['ebit','ir']]];
 function dreItens(P,fil){const I=[],okF=o=>!fil||o.filial===fil,noP=d=>d&&d>=P.ini&&d<=P.fim,NA='Não alocado';
@@ -1668,7 +1743,7 @@ function dreItens(P,fil){const I=[],okF=o=>!fil||o.filial===fil,noP=d=>d&&d>=P.i
     if(cc){put('cmv',kgFin(g,cc)*(+cc.preco||0),o);put('cmvX',po*extraKg(cc),o)}
     put('frete',(+g.freteT||0)*po/1000+ocV(g),o);
     put('negC',(n.custos||[]).reduce((a,x)=>{const v=+x.valor||0;return a+(x.modo==='R$'?(kgVn?v*pd/kgVn:0):x.modo==='R$/sc'?v*pd/60:v*pd/1000)},0),o)})});
-  txDocs(fil||undefined).filter(x=>noP(x.d)).forEach(x=>{const cv=by(S.contratos,x.g.venda),o={d:x.d,fil:x.fil,prod:x.n.prod,cli:cv?.parte};put(x.lado==='s'?'impDeb':'impCred',x.icms+x.pis+x.cof,o)});
+  txDocs(fil||undefined).filter(x=>noP(x.d)).forEach(x=>{const cv=by(S.contratos,x.g.venda),o={d:x.d,fil:x.fil,prod:x.n.prod,cli:cv?.parte};put(x.lado==='s'?'impDeb':'impCred',x.icms+x.cbs,o)});
   S.impAj.filter(a=>okF(a)&&a.imp!=='fun'&&P.ms.includes(a.mes)).forEach(a=>put(a.tipo==='deb'?'impDeb':'impCred',+a.valor||0,{d:a.mes+'-01',fil:a.filial,cc:'Ajuste de impostos'}));
   S.titulos.filter(t=>okF(t)&&noP(t.venc)&&t.cat!=='Impostos').forEach(t=>{const o={d:t.venc,fil:t.filial,cc:t.cc||'Sem centro de custo',sub:t.cat||'Outras despesas'};t.tipo==='r'?put('outRec',+t.valor||0,o):put('desp',+t.valor||0,o)});
   return I}
@@ -1750,10 +1825,10 @@ function docsVencBox(){const L=docsVenc();if(!L.length)return'';return`<section 
 /* ---------- exportação contábil (genérica) ---------- */
 function contabilCsv(mes,fil){const q=v=>{const s=String(v??'');return /[";\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s},n2=x=>(Math.round((+x||0)*100)/100).toFixed(2).replace('.',','),ok=d=>(d||'').slice(0,7)===mes,doc=id=>by(S.parceiros,id)?.doc||'';
   const L=[['PRONUTRE · EXPORTAÇÃO CONTÁBIL'],['Competência '+mes.slice(5)+'/'+mes.slice(0,4)+' · '+(fil?filSig(fil):'todas as filiais')+' · gerado em '+new Date().toLocaleString('pt-BR')],[],
-    ['Tipo','Data','Filial','Documento','Participante','CNPJ/CPF','Histórico','Produto','Quantidade (kg)','Valor','ICMS','PIS','COFINS','Funrural','Conta / categoria','Centro de custo','Conta bancária']];
-  txDocs(fil||undefined).filter(x=>ok(x.d)).forEach(x=>{const p=x.lado==='f'?null:x.c?.parte;L.push([x.lado==='s'?'NF saída (venda)':x.lado==='e'?'NF entrada (compra)':'Frete (crédito)',dt(x.d),filSig(x.fil),x.nf,p?pn(p):respTxt(x.g),p?doc(p):'',`${x.n.cod} · carga ${x.g.num}${x.c?' · '+x.c.cod:''}`,nm(S.produtos,x.n.prod),x.lado==='f'?'':num(kgFin(x.g,x.c),0),n2(x.base),n2(x.icms),n2(x.pis),n2(x.cof),n2(x.fun),x.lado==='s'?'Receita de vendas':x.lado==='e'?'Compra de mercadorias':'Frete sobre compras','','',''])});
-  realizados(fil||undefined).filter(x=>ok(x.d)).forEach(x=>{const t=x.kind==='tit'?by(S.titulos,x.tid):null,c=x.kind==='ctr'?by(S.contratos,x.ref):null,p=c?.parte||t?.parte;L.push([x.tipo==='e'?'Recebimento':'Pagamento',dt(x.d),filSig(x.fil),c?.cod||'',p?pn(p):'',p?doc(p):'',x.desc,'','',n2(x.v),'','','','',t?.cat||(x.kind==='ctr'?(x.tipo==='e'?'Clientes':'Fornecedores'):x.kind==='com'?'Comissões':'Fretes'),t?.cc||'',by(S.contas,x.conta)?.nome||''])});
-  S.titulos.filter(t=>(!fil||t.filial===fil)&&ok(t.venc)).forEach(t=>L.push([t.tipo==='r'?'Provisão a receber':'Provisão a pagar',dt(t.venc),filSig(t.filial),'',t.parte?pn(t.parte):'',t.parte?doc(t.parte):'',t.desc,'','',n2(t.valor),'','','','',t.cat,t.cc||'',t.baixa?'baixado':'em aberto']));
+    ['Tipo','Data','Filial','Documento','Participante','CNPJ/CPF','Histórico','Produto','Quantidade (kg)','Valor','ICMS','CBS','Funrural','Conta / categoria','Centro de custo','Conta bancária']];
+  txDocs(fil||undefined).filter(x=>ok(x.d)).forEach(x=>{const p=x.lado==='f'?null:x.c?.parte;L.push([x.lado==='s'?'NF saída (venda)':x.lado==='e'?'NF entrada (compra)':'Frete (crédito)',dt(x.d),filSig(x.fil),x.nf,p?pn(p):respTxt(x.g),p?doc(p):'',`${x.n.cod} · carga ${x.g.num}${x.c?' · '+x.c.cod:''}`,nm(S.produtos,x.n.prod),x.lado==='f'?'':num(kgFin(x.g,x.c),0),n2(x.base),n2(x.icms),n2(x.cbs),n2(x.fun),x.lado==='s'?'Receita de vendas':x.lado==='e'?'Compra de mercadorias':'Frete sobre compras','','',''])});
+  realizados(fil||undefined).filter(x=>ok(x.d)).forEach(x=>{const t=x.kind==='tit'?by(S.titulos,x.tid):null,c=x.kind==='ctr'?by(S.contratos,x.ref):null,p=c?.parte||t?.parte;L.push([x.tipo==='e'?'Recebimento':'Pagamento',dt(x.d),filSig(x.fil),c?.cod||'',p?pn(p):'',p?doc(p):'',x.desc,'','',n2(x.v),'','','',t?.cat||(x.kind==='ctr'?(x.tipo==='e'?'Clientes':'Fornecedores'):x.kind==='com'?'Comissões':'Fretes'),t?.cc||'',by(S.contas,x.conta)?.nome||''])});
+  S.titulos.filter(t=>(!fil||t.filial===fil)&&ok(t.venc)).forEach(t=>L.push([t.tipo==='r'?'Provisão a receber':'Provisão a pagar',dt(t.venc),filSig(t.filial),'',t.parte?pn(t.parte):'',t.parte?doc(t.parte):'',t.desc,'','',n2(t.valor),'','','',t.cat,t.cc||'',t.baixa?'baixado':'em aberto']));
   return L.map(r=>r.map(q).join(';')).join('\r\n')}
 
 /* ---------- coordenadas (mapa logístico): geocodificação e mini-mapa com pino arrastável ---------- */
@@ -1827,7 +1902,7 @@ const nomeParte=x=>x.parteId?pn(x.parteId):(x.parte||x.fonte||'');
 /* linhas de preço */
 const prazoDias=c=>c.pag?.modo?.startsWith('A prazo')?+c.pag.dias||0:c.pag?.modo==='Antecipado'?-1:0;
 function mercadoLinhas(lado){const ctr=S.contratos.filter(c=>c.tipo===lado&&c.status!=='Cancelado'&&c.status!=='Rascunho'&&+c.preco).map(c=>{const l=by(S.locais,c.local),p=by(S.parceiros,c.parte);return{d:c.dataDoc||(c.hist?.[0]?.q||'').slice(0,10)||c.ini||TODAY,tipo:c.tipo,prod:c.prod,parte:pn(c.parte),pid:c.parte,uf:l?.uf||p?.uf||'',cid:l?.cidade||p?.cidade||'',kg:+c.volKg||0,pr:+c.preco,prazo:prazoDias(c),modal:c.modal||'',st:c.status==='Cotação'?'Cotação':c.status==='Perdida'?'Perdida':'Fechado',ref:c.cod,obs:c.motivoPerda||'',fonte:'contrato'}});
-  const man=S.precos.filter(x=>x.tipo===lado).map(x=>{const pr=(x.praca||'').split('/');return{d:x.data,tipo:x.tipo,prod:x.prod,parte:nomeParte(x),pid:x.parteId||'',uf:x.uf||(pr[1]||'').trim(),cid:x.cidade||(pr[0]||'').trim(),kg:+x.kg||0,pr:+x.preco,prazo:+x.prazo||0,modal:x.modal||'',st:'Mercado',ref:'',obs:[x.fonte&&x.parteId?x.fonte:'',x.obs].filter(Boolean).join(' · '),fonte:'manual',id:x.id}});
+  const man=S.precos.filter(x=>x.tipo===lado).map(x=>{const pr=(x.praca||'').split('/');return{d:x.data,tipo:x.tipo,prod:x.prod,parte:nomeParte(x),pid:x.parteId||'',uf:x.uf||(pr[1]||'').trim(),cid:x.cidade||(pr[0]||'').trim(),kg:+x.kg||0,pr:+x.preco,prazo:+x.prazo||0,modal:x.modal||'',st:'Mercado',ref:'',obs:[x.fonte&&x.parteId?x.fonte:'',x.interesse&&x.interesse!=='Não avaliado'?x.interesse:'',x.obs].filter(Boolean).join(' · '),fonte:'manual',id:x.id}});
   const q=mkF.parte.toLowerCase();
   return[...ctr,...man].filter(r=>(!mkF.prod||r.prod===mkF.prod)&&(!mkF.st||r.st===mkF.st)&&(!mkF.uf||r.uf===mkF.uf)&&(!mkF.cid||r.cid===mkF.cid)&&(!q||r.parte.toLowerCase().includes(q))&&r.d>=mkF.ini&&r.d<=mkF.fim).sort((a,b)=>b.d.localeCompare(a.d))}
 function graficoSerie(series,un='/t'){const ps=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort();if(ps.length<2)return'<p class="mut">O gráfico aparece com dados em pelo menos duas datas.</p>';
@@ -1837,8 +1912,8 @@ function graficoSerie(series,un='/t'){const ps=[...new Set(series.flatMap(s=>s.p
   ${series.filter(s=>s.pts.length).map(s=>`<polyline fill="none" stroke="${s.cor}" stroke-width="2.4" points="${s.pts.map(([d,v])=>X(d).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>${s.pts.map(([d,v])=>`<circle cx="${X(d).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${s.cor}"><title>${h(s.nome)} ${dt(d)}: ${brl(v)}${un}</title></circle>`).join('')}`).join('')}
   <text x="${pad}" y="${H-6}" font-size="10" opacity=".6">${dt(ps[0])}</text><text x="${W-10}" y="${H-6}" font-size="10" text-anchor="end" opacity=".6">${dt(ps.at(-1))}</text></svg><div class="mut">${series.map(s=>`<span style="color:${s.cor}">●</span> ${h(s.nome)}`).join(' &nbsp; ')}</div>`}
 const medPond=(a,f=r=>r.pr,w=r=>r.kg||1)=>{const k=a.reduce((s,r)=>s+w(r),0);return k?a.reduce((s,r)=>s+f(r)*w(r),0)/k:0};
-const subTabs=()=>{const ed=nivel('mercado')>=2;return`<div class="row"><h1>Mercado</h1><span class="sp"></span>${ed?`<button class="b p" data-a="${mkF.sub==='fretes'?'freteNovo':'precoNovo'}">+ ${mkF.sub==='fretes'?'Registrar frete':'Registrar preço de '+mkF.sub}</button>`:''}</div>
-  <div class="pill2" style="margin:10px 0">${[['compra','Compra (vendedores)'],['venda','Venda (compradores)'],['fretes','Fretes']].map(([k,t])=>`<button class="b ${mkF.sub===k?'on':''}" data-mksub="${k}">${t}</button>`).join('')}</div>`};
+const subTabs=()=>{const ed=nivel('mercado')>=2;return`<div class="row"><h1>Ofertas recebidas</h1><span class="sp"></span>${ed?`<button class="b p" data-a="${mkF.sub==='fretes'?'freteNovo':'precoNovo'}">+ ${mkF.sub==='fretes'?'Registrar frete':(mkF.sub==='compra'?'Registrar oferta de vendedor':'Registrar preço de comprador')}</button>`:''}</div>
+  <p class="mut" style="margin:2px 0 0">Registro de tudo que chega — ofertas de vendedores e preços que compradores pagam — tenhamos interesse ou não. Serve de histórico de mercado para a Inteligência.</p><div class="pill2" style="margin:10px 0">${[['compra','Ofertas de vendedores'],['venda','Preços de compradores'],['fretes','Fretes']].map(([k,t])=>`<button class="b ${mkF.sub===k?'on':''}" data-mksub="${k}">${t}</button>`).join('')}</div>`};
 function vMercado(){munCarregar().then(d=>{if(d&&!vMercado._ok){vMercado._ok=1;if(ui.v==='mercado')render()}});if(mkF.sub==='fretes')return subTabs()+vFretes();
   const lado=mkF.sub,L=mercadoLinhas(lado),ed=nivel('mercado')>=2,val=L.filter(r=>r.st!=='Perdida'),m=medPond(val),pz=val.filter(r=>r.prazo>=0),cidF=mkF.uf?cidadesUF(mkF.uf):[];
   const reg={};val.forEach(r=>{const k=r.uf?(mkF.uf?(r.cid||'—')+'/'+r.uf:r.uf):'Sem região';(reg[k]??=[]).push(r)});
@@ -1852,13 +1927,13 @@ function vMercado(){munCarregar().then(d=>{if(d&&!vMercado._ok){vMercado._ok=1;i
   <h3>Por região ${mkF.uf?'(cidades de '+mkF.uf+')':'(estados)'}</h3><section class="panel" style="margin-bottom:12px"><div class="scroll"><table class="mini stack"><thead><tr><th>Região</th><th class="n">Registros</th><th class="n">Volume</th><th class="n">Média R$/t</th><th class="n">Média R$/sc</th><th class="n">Mín – máx R$/t</th></tr></thead><tbody>${regL.map(r=>`<tr><td><b>${h(r.k)}</b></td><td class="n">${r.n}</td><td class="n">${r.kg?t_(r.kg):'—'}</td><td class="n"><b>${brl(r.m*1000)}</b></td><td class="n">${brl(r.m*60)}</td><td class="n">${brl(r.mn*1000)} – ${brl(r.mx*1000)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">—</td></tr>'}</tbody></table></div></section>
   <section class="panel">${L.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Data</th><th>Produto</th><th>${lado==='compra'?'Vendedor':'Comprador'}</th><th>Cidade/UF</th><th class="n">Volume</th><th class="n">R$/t</th><th class="n">R$/sc</th><th class="n">Prazo</th><th>Modal.</th><th>Situação</th><th></th></tr></thead><tbody>${L.slice(0,500).map(r=>`<tr><td>${dt(r.d)}</td><td>${h(nm(S.produtos,r.prod))}</td><td>${h(r.parte)}${r.pid?' <span class="tag">cadastrado</span>':''}${r.ref?`<br><span class="mut">${h(r.ref)}</span>`:''}</td><td>${h([r.cid,r.uf].filter(Boolean).join('/'))}</td><td class="n">${r.kg?t_(r.kg):'—'}</td><td class="n"><b>${brl(r.pr*1000)}</b></td><td class="n">${brl(r.pr*60)}</td><td class="n">${r.prazo<0?'antec.':r.prazo+' d'}</td><td>${h(r.modal)}</td><td>${r.st==='Fechado'?'<span class="tag ok">fechado</span>':r.st==='Perdida'?'<span class="tag no">perdida</span>':`<span class="tag">${r.st.toLowerCase()}</span>`}${r.obs?`<br><span class="mut">${h(r.obs)}</span>`:''}</td><td>${ed&&r.fonte==='manual'?`<button class="b sm d" data-precodel="${r.id}">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum preço no período</b></div>'}</section>`}
 function precoModal(){const lado=mkF.sub==='venda'?'venda':'compra';munCarregar().then(()=>{if(document.getElementById('pxU')&&!document.getElementById('pxL').children.length&&document.getElementById('pxU').value)document.getElementById('pxU').onchange()});
-  M.innerHTML=`<div class="modal"><div class="card"><h2>Preço de ${lado} · ${lado==='compra'?'quem vende para nós':'quem compra de nós'}</h2><div class="grid">${fld('Data',`<input type="date" id="pD" value="${TODAY}">`)}${fld('Produto',`<select id="pP">${opts(S.produtos,mkF.prod,()=>true,p=>p.nome)}</select>`)}
+  M.innerHTML=`<div class="modal"><div class="card"><h2>${lado==='compra'?'Oferta recebida de vendedor':'Preço de comprador'}</h2><div class="grid">${fld('Data',`<input type="date" id="pD" value="${TODAY}">`)}${fld('Produto',`<select id="pP">${opts(S.produtos,mkF.prod,()=>true,p=>p.nome)}</select>`)}
   ${parteUI('px',lado==='compra'?'forn':'cli',lado==='compra'?'Vendedor (cadastrado)':'Comprador (cadastrado)')}${ufCidUI('px','','','Praça · ')}
   ${fld('Preço (R$/t)',`<input id="pR" data-num data-d="2" inputmode="decimal">`)}${fld('Volume (t)',`<input id="pK" data-num data-d="3" inputmode="decimal">`)}${fld('Prazo (dias)',`<input id="pZ" data-num data-d="0" inputmode="numeric" value="0">`)}${fld('Modalidade',`<select id="pM"><option>CIF</option><option>FOB</option></select>`)}
-  ${fld('Fonte',`<select id="pF"><option>Oferta direta</option><option>Corretor</option><option>Cotação de concorrente</option><option>Indicação de mercado / praça</option><option>Bolsa / indicador</option></select>`)}${fld('Observação',`<input id="pO">`,'','full')}</div>
+  ${fld('Fonte',`<select id="pF"><option>Oferta direta</option><option>Corretor</option><option>Cotação de concorrente</option><option>Indicação de mercado / praça</option><option>Bolsa / indicador</option></select>`)}${fld('Interesse nosso',`<select id="pI"><option>Não avaliado</option><option>Temos interesse</option><option>Sem interesse</option></select>`)}${fld('Observação',`<input id="pO">`,'','full')}</div>
   <div class="row" style="margin-top:12px"><span class="sp"></span><button class="b" id="mNo">Cancelar</button><button class="b p" id="mYes">Salvar</button></div></div></div>`;const $=x=>document.getElementById(x);ufCidLigar('px');$('mNo').onclick=()=>M.innerHTML='';
   $('pxS').onchange=()=>{const p=by(S.parceiros,$('pxS').value);if(p?.uf){$('pxU').value=p.uf;$('pxU').onchange();$('pxC').value=p.cidade||''}};
-  $('mYes').onclick=()=>{const pc=lerUfCid('px'),pa=lerParte('px'),r={id:uid(),data:$('pD').value,tipo:lado,prod:$('pP').value,preco:parse($('pR').value)/1000,kg:parse($('pK').value)*1000,prazo:parse($('pZ').value),modal:$('pM').value,uf:pc.uf,cidade:pc.cid,praca:pc.cid+'/'+pc.uf,...pa,fonte:$('pF').value,obs:$('pO').value.trim(),por:S.user};
+  $('mYes').onclick=()=>{const pc=lerUfCid('px'),pa=lerParte('px'),r={id:uid(),data:$('pD').value,tipo:lado,prod:$('pP').value,preco:parse($('pR').value)/1000,kg:parse($('pK').value)*1000,prazo:parse($('pZ').value),modal:$('pM').value,uf:pc.uf,cidade:pc.cid,praca:pc.cid+'/'+pc.uf,...pa,fonte:$('pF').value,interesse:$('pI').value,obs:$('pO').value.trim(),por:S.user};
     if(!r.prod||!(r.preco>0)||!r.data)return toast('Informe data, produto e preço.');if(!r.parteId&&!r.parte)return toast('Escolha o '+(lado==='compra'?'vendedor':'comprador')+' cadastrado ou digite o nome.');if(pc.erro)return toast('Escolha a UF e uma cidade da lista.');
     S.precos.push(r);logA('mercado','Registrou preço de '+lado,nm(S.produtos,r.prod),`${brl(r.preco*1000)}/t · ${r.praca} · ${nomeParte(r)}`,r.id);save();M.innerHTML='';render()}}
 
@@ -1909,7 +1984,7 @@ function vCfg(){const ed=nivel('config')>=2,T=[['tabelas','Tabelas de desconto']
     <section class="panel">${S.contas.length?`<div class="scroll"><table class="stack"><thead><tr><th>Conta</th><th>Banco · agência · conta</th><th>Filial</th><th class="n">Saldo inicial</th><th class="n">Saldo hoje (sistema)</th><th></th></tr></thead><tbody>${S.contas.map(k=>`<tr><td><b>${h(k.nome)}</b>${k.ativa===false?' <span class="tag">inativa</span>':''}</td><td>${h([k.banco,k.ag,k.conta].filter(Boolean).join(' · '))}</td><td>${h(filSig(k.filial))}</td><td class="n">${brl(+k.saldoIni||0)}<br><span class="mut">em ${dt(k.dataIni)}</span></td><td class="n"><b>${brl(saldoConta(k.id))}</b></td><td><div class="acts">${ed?`<button class="b sm" data-ctaed="${k.id}">Editar</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhuma conta</b>Cadastre a(s) conta(s) para o fluxo partir do saldo real.</div>'}</section>`;
   else body=`<section class="panel" style="padding:16px"><div class="grid">${fld('Conferência da manhã até',`<input type="time" data-cfg="hM" value="${S.cfg.hM}" ${ed?'':'disabled'}>`)}${fld('Conferência da tarde até',`<input type="time" data-cfg="hT" value="${S.cfg.hT}" ${ed?'':'disabled'}>`)}
     ${fld('Saldo mínimo de alerta (R$)',`<input data-cfg="saldoMin" data-num data-d="2" inputmode="decimal" value="${inp(+S.cfg.saldoMin||0,2)}" ${ed?'':'disabled'}>`,'O fluxo avisa o primeiro dia abaixo dele')}</div>
-    <h3>Impostos (Lucro Real)</h3><div class="grid"><div class="f"><label><input type="checkbox" data-cfg="frCred" ${S.cfg.frCred?'checked':''} ${ed?'':'disabled'}> Crédito de PIS/COFINS sobre frete contratado</label><div class="hint">Frota própria não entra. Validar com o contador.</div></div>${fld('PIS (%)',`<input data-cfg="pisAl" data-num data-d="2" inputmode="decimal" value="${inp(S.cfg.pisAl,2)}" ${ed?'':'disabled'}>`)}${fld('COFINS (%)',`<input data-cfg="cofAl" data-num data-d="2" inputmode="decimal" value="${inp(S.cfg.cofAl,2)}" ${ed?'':'disabled'}>`)}</div></section>`;
+    <h3>Impostos (Lucro Real)</h3><div class="grid"><div class="f"><label><input type="checkbox" data-cfg="frCred" ${S.cfg.frCred?'checked':''} ${ed?'':'disabled'}> Crédito de CBS sobre frete contratado</label><div class="hint">Frota própria não entra. Validar com o contador.</div></div>${fld('CBS do frete (%)',`<input data-cfg="cbsAl" data-num data-d="2" inputmode="decimal" value="${inp(S.cfg.cbsAl,2)}" ${ed?'':'disabled'}>`,'Premissa de 2027; conferir com o contador')}</div></section>`;
   if(cfT==='geral'){const E=S.cfg.empresa,dis=ed?'':'disabled';body=`<section class="panel" style="padding:16px;margin-bottom:14px"><h3 style="margin-top:0">Dados da empresa (cotação e confirmação de negócio)</h3><div class="grid">${[['razao','Razão social'],['cnpj','CNPJ'],['ie','Inscrição estadual'],['end','Endereço'],['bairro','Bairro'],['cidade','Cidade'],['uf','UF'],['cep','CEP'],['tel','Telefone'],['email','E-mail']].map(([k,l])=>fld(l,`<input data-emp="${k}" value="${h(E[k]||'')}" ${dis}>`)).join('')}</div>
     <h3>Unidades no mapa logístico</h3><div class="scroll"><table class="mini"><thead><tr><th>Unidade</th><th>Cidade/UF</th><th>Localização</th><th></th></tr></thead><tbody>${S.filiais.map(f=>`<tr><td><b>${h(f.nome)}</b>${f.matriz?' <span class="tag ok">matriz</span>':''}</td><td>${h([f.cidade,f.uf].filter(Boolean).join('/'))}</td><td class="${temCoord(f)?'':'mut'}">${geoTxt(f)}</td><td>${ed?`<button class="b sm" data-geofil="${f.id}">Ajustar no mapa</button>`:''}</td></tr>`).join('')}</tbody></table></div>${ed?'<div class="row" style="margin:8px 0 4px"><button class="b" data-a="geoTodos">Preencher localizações faltantes pela cidade</button><span class="mut">unidades, parceiros e locais sem coordenadas</span></div>':''}
     <h3>Crédito</h3><div class="grid">${fld('Quando passar do limite ou houver atraso',`<select data-cfg="credModo" ${dis}><option value="bloqueio" ${S.cfg.credModo==='bloqueio'?'selected':''}>Bloquear: só a Gestão aprova</option><option value="alerta" ${S.cfg.credModo==='alerta'?'selected':''}>Só alertar</option></select>`)}${fld('Tolerância de atraso (dias)',`<input data-cfg="credDias" data-num data-d="0" inputmode="numeric" value="${inp(+S.cfg.credDias||0,0)}" ${dis}>`)}</div>
@@ -1971,28 +2046,34 @@ function confModal(id,turno){const k=by(S.contas,id),sis=saldoConta(id);
     S.confs.push({id:uid(),conta:id,data:TODAY,turno,ext,sis,dif,obs,anexo,por:S.user,em:new Date().toISOString()});logA('fin',`Conferiu extrato (${turno})`,k.nome,`Extrato ${brl(ext)} · sistema ${brl(sis)} · ${Math.abs(dif)<.01?'bateu':'diferença '+brl(dif)}`,id,obs);save();M.innerHTML='';render();toast(Math.abs(dif)<.01?'Conferido: bateu.':'Conferência registrada com diferença.')}}
 
 /* ---------- impostos (apuração Lucro Real) ---------- */
-const TXN={icms:'ICMS',pis:'PIS',cof:'COFINS',fun:'Funrural'};
-function txTipo(n){return /icms/i.test(n)?'icms':/cofins/i.test(n)?'cof':/\bpis\b|pis\//i.test(n)?'pis':/funrural|senar|gilrat/i.test(n)?'fun':''}
-function txLin(c,kg,base){const r={icms:0,pis:0,cof:0,fun:0};(c?.impostos||[]).forEach(x=>{const t=txTipo(x.nome||'');if(!t)return;const v=+x.valor||0;r[t]+=x.modo==='%'?base*v/100:x.modo==='R$/t'?v*kg/1000:x.modo==='R$/sc'?v*kg/60:x.modo==='R$'?(+c.volKg?v*kg/c.volKg:0):0});return r}
+const TXN={icms:'ICMS',cbs:'CBS',fun:'Funrural'};
+function txTipo(n){return /icms/i.test(n)?'icms':/\bcbs\b/i.test(n)?'cbs':/cofins|\bpis\b|pis\//i.test(n)?'leg':/funrural|senar|gilrat/i.test(n)?'fun':''}  /* 'leg' = PIS/COFINS (extintos em 2027): ignorados */
+function txLin(c,kg,base){const r={icms:0,cbs:0,fun:0};(c?.impostos||[]).forEach(x=>{const t=txTipo(x.nome||'');if(!t||t==='leg')return;const v=+x.valor||0;r[t]+=x.modo==='%'?base*v/100:x.modo==='R$/t'?v*kg/1000:x.modo==='R$/sc'?v*kg/60:x.modo==='R$'?(+c.volKg?v*kg/c.volKg:0):0});return r}
 function txDocs(fil){const L=[];S.negocios.filter(n=>!fil||n.filial===fil).forEach(n=>n.cargas.filter(g=>g.status!=='Cancelada').forEach(g=>{const cc=by(S.contratos,g.compra),cv=by(S.contratos,g.venda);
-  const mk=(lado,c,k)=>{const kg=kgFin(g,c),base=+g['nf'+k+'val']||kg*(+c.preco||0),ln=txLin(c,kg,base),x=!!g['xml'+k],d=g['nf'+k+'dt']||g.data,v=(t)=>x&&g['nf'+k+t]!=null?+g['nf'+k+t]:ln[t==='icms'?'icms':t==='pis'?'pis':'cof'];
-    return{lado,d,mes:d.slice(0,7),n,g,c,nf:g['nf'+k]||'—',base,icms:v('icms'),pis:v('pis'),cof:v('cof'),fun:lado==='e'?ln.fun:0,src:x?'XML':'contrato',fil:n.filial}};
+  const mk=(lado,c,k)=>{const kg=kgFin(g,c),base=+g['nf'+k+'val']||kg*(+c.preco||0),ln=txLin(c,kg,base),x=!!g['xml'+k],d=g['nf'+k+'dt']||g.data,v=(t)=>x&&g['nf'+k+t]!=null?+g['nf'+k+t]:ln[t];
+    return{lado,d,mes:d.slice(0,7),n,g,c,nf:g['nf'+k]||'—',base,icms:v('icms'),cbs:v('cbs'),fun:lado==='e'?(()=>{const ko=+g.pesoOrig||kg;return txLin(c,ko,+g['nf'+k+'val']||ko*(+c.preco||0)).fun})():0,src:x?'XML':'contrato',fil:n.filial}};
   if(cc&&CARREG.includes(g.status))L.push(mk('e',cc,'C'));
   if(cv&&(g.nfV||g.status==='Entregue'))L.push(mk('s',cv,'V'));
-  if(S.cfg.frCred&&CARREG.includes(g.status)&&+g.freteT&&g.modal!=='Frota própria'){const fr=(+g.freteT)*(+g.pesoOrig||0)/1000+ocV(g);L.push({lado:'f',d:g.data,mes:g.data.slice(0,7),n,g,nf:'frete',base:fr,icms:0,pis:fr*(+S.cfg.pisAl||0)/100,cof:fr*(+S.cfg.cofAl||0)/100,fun:0,src:'frete',fil:n.filial})}}));return L}
-function apurar(fil,mes){const D=txDocs(fil),A=S.impAj.filter(a=>!fil||a.filial===fil),ms=[...new Set([...D.map(x=>x.mes),...A.map(a=>a.mes),mes])].filter(m=>m<=mes).sort(),sc={icms:0,pis:0,cof:0};let R=null;
+  if(S.cfg.frCred&&CARREG.includes(g.status)&&+g.freteT&&g.modal!=='Frota própria'){const fr=(+g.freteT)*(+g.pesoOrig||0)/1000+ocV(g);L.push({lado:'f',d:g.data,mes:g.data.slice(0,7),n,g,nf:'frete',base:fr,icms:0,cbs:fr*(+S.cfg.cbsAl||0)/100,fun:0,src:'frete',fil:n.filial})}}));return L}
+function apurar(fil,mes){const D=txDocs(fil),A=S.impAj.filter(a=>!fil||a.filial===fil),ms=[...new Set([...D.map(x=>x.mes),...A.map(a=>a.mes),mes])].filter(m=>m<=mes).sort(),sc={icms:0,cbs:0};let R=null;
   ms.forEach(m=>{const dm=D.filter(x=>x.mes===m),am=A.filter(a=>a.mes===m),aj=(t,tp)=>am.filter(a=>a.imp===t&&a.tipo===tp).reduce((s,a)=>s+(+a.valor||0),0),o={};
-    ['icms','pis','cof'].forEach(t=>{const deb=dm.filter(x=>x.lado==='s').reduce((s,x)=>s+x[t],0)+aj(t,'deb'),cred=dm.filter(x=>x.lado!=='s').reduce((s,x)=>s+x[t],0)+aj(t,'cred'),ant=sc[t],sd=ant+cred-deb;o[t]={deb,cred,ant,rec:sd<0?-sd:0,transp:sd>0?sd:0};sc[t]=sd>0?sd:0});
+    ['icms','cbs'].forEach(t=>{const deb=dm.filter(x=>x.lado==='s').reduce((s,x)=>s+x[t],0)+aj(t,'deb'),cred=dm.filter(x=>x.lado!=='s').reduce((s,x)=>s+x[t],0)+aj(t,'cred'),ant=sc[t],sd=ant+cred-deb;o[t]={deb,cred,ant,rec:sd<0?-sd:0,transp:sd>0?sd:0};sc[t]=sd>0?sd:0});
     o.fun={ret:dm.filter(x=>x.lado==='e').reduce((s,x)=>s+x.fun,0)+aj('fun','deb')-aj('fun','cred')};
     if(m===mes)R={...o,docs:dm,aj:am}});return R}
 let impM=TODAY.slice(0,7),impF='';
-function vImp(){const ed=nivel('imp')>=2,R=apurar(impF||undefined,impM),tot=['icms','pis','cof'].reduce((s,t)=>s+R[t].rec,0)+R.fun.ret;
-  const card=t=>`<div class="kpi"><span>${TXN[t]}</span><b class="${R[t].rec?'neg':'pos'}">${R[t].rec?brl(R[t].rec)+' a recolher':brl(R[t].transp)+' crédito'}</b><span>débitos ${brl(R[t].deb)} · créditos ${brl(R[t].cred)} · saldo anterior ${brl(R[t].ant)}</span></div>`;
-  const tb=(lado,tit)=>{const l=R.docs.filter(x=>lado.includes(x.lado));return`<h2 style="margin-top:16px">${tit}</h2><section class="panel">${l.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Data</th><th>Negócio · carga</th><th>NF</th><th>Origem dos valores</th><th class="n">Base</th><th class="n">ICMS</th><th class="n">PIS</th><th class="n">COFINS</th>${lado.includes('e')?'<th class="n">Funrural</th>':''}</tr></thead><tbody>${l.map(x=>`<tr><td>${dt(x.d)}</td><td>${h(x.n.cod)} · ${x.g.num}${x.c?`<br><span class="mut">${h(x.c.cod)} · ${h(pn(x.c.parte))}</span>`:''}</td><td>${h(x.nf)}</td><td>${x.src}</td><td class="n">${brl(x.base)}</td><td class="n">${brl(x.icms)}</td><td class="n">${brl(x.pis)}</td><td class="n">${brl(x.cof)}</td>${lado.includes('e')?`<td class="n">${brl(x.fun)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nada no mês.</div>'}</section>`};
-  return `<h1>Impostos</h1><p class="mut">Apuração mensal (Lucro Real): o que entrou de crédito (compras e frete) contra o que saiu de débito (vendas), com saldo credor levado para o mês seguinte. Valores do XML quando houver; senão, das alíquotas do contrato. O pagamento da guia é lançado manualmente no Financeiro (conta avulsa, categoria Impostos). Validar as regras com o contador.</p>
+function mtIds(){return[...MT.REGRAS.filter(r=>!r.informativa).map(r=>r.id),...Object.keys(MT.CLASSES).filter(k=>k!=='padrao').map(k=>'CLASSE-'+k),'FUNRURAL-PJ']}
+function mtNota(c){if(!window.MT)return'';const l=(c.impostos||[]).filter(x=>x.regra);if(!l.length)return'';const p=l.filter(x=>!(S.cfg.mtValid||{})[x.regra]&&!(S.cfg.mtValid||{})['CLASSE-'+x.classe]);return`<div class="note">Linhas do motor tributário (v${h(l[0].mtv||'')}): ${l.map(x=>h(x.regra)).join(', ')}. ${p.length?'<b>Estimativa: regra ainda não validada pela Gestão.</b>':'Regras validadas.'}</div>`}
+function mtPainel(ed){if(!window.MT)return'';const v=S.cfg.mtValid||{},ids=mtIds(),p=ids.filter(i=>!v[i]);
+  return`<h2 style="margin-top:16px">Motor tributário · versão ${h(MT.VERSAO)}</h2><p class="mut">${p.length?`<b>${p.length} regra(s) aguardando validação</b>: até o contador conferir, os valores sem XML são estimativas. `:'Todas as regras validadas. '}Premissa: operação a partir de 2027, só CBS (PIS/COFINS extintos; IBS não calculado). A apuração usa o XML da NF-e quando existe.</p>${MT.baseRtc()?`<p class="mut">Base oficial da Receita (calculadora RTC) <b>${h(MT.baseRtc().versao)}</b> de ${dt(MT.baseRtc().dataBase)} · recorte agro (${MT.baseRtc().itens.length} classificações). A alíquota cheia de CBS 2027 <b>não vem</b> dessa base: é a premissa abaixo.</p>`:'<p class="mut neg">Base oficial RTC não carregada.</p>'}<section class="panel"><div class="scroll"><table class="stack mini"><thead><tr><th>Regra</th><th>Situação</th><th></th></tr></thead><tbody>${ids.map(id=>{const x=v[id];return`<tr><td>${h(MT.descreve(id))}</td><td>${x?`Validada por ${h(x.por)} em ${dt(x.em)}`:'<b>Pendente</b>'}</td><td>${ed?`<button class="b sm" data-mtval="${id}">${x?'Revogar':'Validar'}</button>`:''}</td></tr>`}).join('')}</tbody></table></div></section>
+  <h3 style="margin-top:12px">Seus produtos × classificação oficial (CBS)</h3><section class="panel"><div class="scroll"><table class="stack mini"><thead><tr><th>Produto</th><th>NCM</th><th>cClassTrib</th><th class="n">Redução CBS</th><th>Observação</th></tr></thead><tbody>${S.produtos.map(pr=>{const o=MT.oficial(pr.ncm);return`<tr><td>${h(pr.nome)}</td><td>${h(pr.ncm||'—')}</td><td>${o?h(o.cls):'—'}</td><td class="n">${o?(o.red!=null?o.red+'%':'—'):'—'}</td><td>${o?h(o.desc)+(o.difer?` · <b>diferimento possível (${h(o.difer)})</b>`:''):'<b class="neg">sem classificação — informe o NCM</b>'}</td></tr>`}).join('')}</tbody></table></div></section>`}
+function vImp(){const ed=nivel('imp')>=2,R=apurar(impF||undefined,impM),tot=['icms','cbs'].reduce((s,t)=>s+R[t].rec,0)+R.fun.ret;
+  const card=t=>{const d=R[t].deb,c=R[t].cred+R[t].ant,pc=d+c?Math.round(c/(d+c)*100):0;return`<div class="kpi"><span>${TXN[t]} · ${R[t].rec?'a recolher':'saldo credor'}</span><b class="${R[t].rec?'neg':'pos'}">${brl(R[t].rec||R[t].transp)}</b><div class="ibar" style="${d+c?'':'visibility:hidden'}" title="créditos ${pc}% · débitos ${100-pc}%"><i style="width:${pc}%"></i></div><span>débitos ${brl(d)} · créditos ${brl(R[t].cred)}${R[t].ant?' · saldo anterior '+brl(R[t].ant):''}</span></div>`};
+  const tb=(lado,tit)=>{const l=R.docs.filter(x=>lado.includes(x.lado));return`<h2 style="margin-top:16px">${tit}</h2><section class="panel">${l.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Data</th><th>Negócio · carga</th><th>NF</th><th>Origem dos valores</th><th class="n">Base</th><th class="n">ICMS</th><th class="n">CBS</th>${lado.includes('e')?'<th class="n">Funrural</th>':''}</tr></thead><tbody>${l.map(x=>`<tr><td>${dt(x.d)}</td><td>${h(x.n.cod)} · ${x.g.num}${x.c?`<br><span class="mut">${h(x.c.cod)} · ${h(pn(x.c.parte))}</span>`:''}</td><td>${h(x.nf)}</td><td>${x.src}</td><td class="n">${brl(x.base)}</td><td class="n">${brl(x.icms)}</td><td class="n">${brl(x.cbs)}</td>${lado.includes('e')?`<td class="n">${brl(x.fun)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nada no mês.</div>'}</section>`};
+  return `<h1>Impostos</h1><details class="mut" style="margin:4px 0 10px"><summary style="cursor:pointer">Como é calculada a apuração</summary><p class="mut">Apuração mensal (Lucro Real): o que entrou de crédito (compras e frete) contra o que saiu de débito (vendas), com saldo credor levado para o mês seguinte. Valores do XML quando houver; senão, das alíquotas do contrato. O pagamento da guia é lançado manualmente no Financeiro (conta avulsa, categoria Impostos). Validar as regras com o contador.</p></details>
   <section class="panel" style="padding:14px;margin-bottom:14px"><div class="grid">${fld('Mês',`<input type="month" id="impM" value="${impM}">`)}${fld('Filial',filSel('id="impF"',impF,'Todas (ICMS somado — apuração é por estabelecimento)'))}</div></section>
-  <div class="kpis">${['icms','pis','cof'].map(card).join('')}<div class="kpi"><span>Funrural retido</span><b class="${R.fun.ret?'neg':''}">${brl(R.fun.ret)}</b><span>a recolher (compras de produtor)</span></div><div class="kpi"><span>Total a recolher no mês</span><b class="${tot?'neg':''}">${brl(tot)}</b><span>vira despesa</span></div></div>
+  <div class="kpis">${['icms','cbs'].map(card).join('')}<div class="kpi"><span>Funrural retido</span><b class="${R.fun.ret?'neg':''}">${brl(R.fun.ret)}</b><span>a recolher (compras de produtor)</span></div><div class="kpi"><span>Total a recolher no mês</span><b class="${tot?'neg':''}">${brl(tot)}</b><span>vira despesa</span></div></div>
   ${tb(['s'],'Saídas (débitos) · NFs de venda')}${tb(['e','f'],'Entradas (créditos) · NFs de compra e frete')}
+  ${mtPainel(gestao())}
   <div class="row" style="margin-top:14px"><button class="b" data-a="contExp">Exportação contábil do mês (planilha)</button><span class="mut">NFs de entrada e saída, frete, pagamentos, recebimentos e contas avulsas, com CNPJ, impostos, categoria e centro de custo — para o contador importar.</span></div>
   <h2 style="margin-top:16px">Ajustes manuais do mês</h2><div class="row" style="margin-bottom:8px">${ed?'<button class="b sm p" data-a="impAj">+ Ajuste</button>':''}<span class="mut">Créditos ou débitos que não vêm das cargas (ex.: crédito de energia, estorno, saldo credor inicial).</span></div>
   <section class="panel">${R.aj.length?`<table class="mini"><thead><tr><th>Imposto</th><th>Tipo</th><th>Descrição</th><th class="n">Valor</th><th></th></tr></thead><tbody>${R.aj.map(a=>`<tr><td>${TXN[a.imp]}</td><td>${a.tipo==='cred'?'Crédito':'Débito'}</td><td>${h(a.desc)}</td><td class="n">${brl(+a.valor||0)}</td><td>${ed?`<button class="b sm d" data-impdel="${a.id}">✕</button>`:''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum ajuste.</div>'}</section>`}
@@ -2011,7 +2092,7 @@ function vFluxo(){const fil=fx2.fil||undefined,ks=contasAt().filter(k=>!fil||k.f
   const G={};its.forEach(x=>{const k=perK(x.d,fx2.vis),g=G[k]??={k,e:0,s:0,its:[]};g[x.tipo]+=x.v;g.its.push(x)});
   let ac=ini,minV=ini,minK='',abaixo='';const rows=Object.values(G).sort((a,b)=>a.k.localeCompare(b.k)).map(g=>{ac+=g.e-g.s;if(ac<minV){minV=ac;minK=g.k}if(!abaixo&&ac<(+S.cfg.saldoMin||0))abaixo=g.k;return{...g,ac}});
   const E=its.filter(x=>x.tipo==='e').reduce((a,x)=>a+x.v,0),Sa=its.filter(x=>x.tipo==='s').reduce((a,x)=>a+x.v,0),atr=its.filter(x=>x.atr);
-  const com=comissoes(fil).filter(x=>!x.pg&&x.ok),comV=com.reduce((a,x)=>a+x.v,0),ap=apurar(fil,TODAY.slice(0,7)),apP=apurar(fil,addD(TODAY.slice(0,8)+'01',-1).slice(0,7)),impV=t=>['icms','pis','cof'].reduce((s,k)=>s+t[k].rec,0)+t.fun.ret;
+  const com=comissoes(fil).filter(x=>!x.pg&&x.ok),comV=com.reduce((a,x)=>a+x.v,0),ap=apurar(fil,TODAY.slice(0,7)),apP=apurar(fil,addD(TODAY.slice(0,8)+'01',-1).slice(0,7)),impV=t=>['icms','cbs'].reduce((s,k)=>s+t[k].rec,0)+t.fun.ret;
   return `<h1>Fluxo de caixa</h1><p class="mut">Projetado, partindo do saldo das contas. Caixa único na matriz${fil?' · filtrando '+h(filTxt(fil)):''}. Atrasados (vencidos sem baixa) entram hoje.</p>
   <section class="panel" style="padding:14px;margin-bottom:14px"><div class="row" style="gap:6px;flex-wrap:wrap">${[['diario','Diário'],['semanal','Semanal'],['quinzenal','Quinzenal'],['mensal','Mensal']].map(([k,l])=>`<button class="b sm ${fx2.vis===k?'p':''}" data-fxv="${k}">${l}</button>`).join('')}<span class="sp"></span>
    <select id="fxH" style="width:auto">${[30,60,90,180,365].map(n=>`<option value="${n}" ${fx2.hor===n?'selected':''}>${n} dias</option>`).join('')}</select>${filSel('id="ffl" style="width:auto"',fx2.fil,'Todas as filiais')}<label class="mut"><input type="checkbox" id="fxP" ${fx2.prev?'checked':''}> incluir previsões</label></div></section>
@@ -2026,7 +2107,7 @@ function vFluxo(){const fil=fx2.fil||undefined,ks=contasAt().filter(k=>!fil||k.f
 /* ---------- minhas pendências ---------- */
 function pendencias(){const p=curU()?.papel,G=gestao(),ap=APROVA.includes(p),L=[];
   if(ap){const a=pendentes().length,t=tkLista().length,e=CTS().filter(prontoEnc).length;if(a)L.push(['Contratos/negócios para aprovar',a,'aprov']);if(t)L.push(['Tickets repetidos para autorizar',t,'aprov']);if(e)L.push(['Contratos prontos para encerrar',e,'aprov'])}
-  if(G||nivel('fin')>=2){confPend().forEach(x=>L.push([`Conferência bancária da ${x.turno} · ${x.conta}`,'!','fin:bancos']));const v=fluxo().filter(x=>!x.est&&x.d<TODAY).length,c=comissoes().filter(x=>!x.pg&&x.ok).length;if(v)L.push(['Títulos vencidos sem baixa',v,'fin:pagar']);{const cv=Object.values(credMapa()).filter(y=>y.maxAt>(+S.cfg.credDias||0)).length;if(cv)L.push(['Clientes com recebimento em atraso',cv,'fin:cobranca'])}if(c)L.push(['Comissões liberadas para pagar',c,'fin:comissoes'])}
+  if(G||nivel('fin')>=2){confPend().forEach(x=>L.push([`Conferência bancária da ${x.turno} · ${x.conta}`,'!','fin:bancos']));const v=fluxo().filter(x=>!x.est&&x.d<TODAY).length,c=comissoes().filter(x=>!x.pg&&x.ok).length;if(v)L.push(['Títulos vencidos sem baixa',v,'fin:pagar']);{const dc=CTS().filter(c=>{if(!(+c.volKg))return false;const m=cm(c);if(!m.cargas.length||m.cargas.some(g=>ABERTA(g))||Math.abs(m.saldoDone)<=1)return false;const ult=m.cargas.map(g=>g.dataEnt||g.data||'').sort().pop();return !ult||addD(ult,(+c.pag?.dias||0)+3)<TODAY}).length;if(dc)L.push(['Contratos com diferença entre pago/recebido e entregue',dc,'contratos'])}{const cv=Object.values(credMapa()).filter(y=>y.maxAt>(+S.cfg.credDias||0)).length;if(cv)L.push(['Clientes com recebimento em atraso',cv,'fin:cobranca'])}if(c)L.push(['Comissões liberadas para pagar',c,'fin:comissoes'])}
   if(G||['Logística','Operacional'].includes(p)){const gs=allCargasF(),at=gs.filter(g=>TRANS.includes(g.status)&&!g.chegada&&prevChegada(g,g.neg)<TODAY).length,fa=gs.filter(g=>CARREG.includes(g.status)&&(!g.tkC||!temDoc(g,'Ticket de carregamento')||!g.nfC)).length,ng=gs.filter(g=>(g.tkAut||[]).some(a=>a.st==='negado'&&a.key===keyTk(g,a.k))).length;
     if(at)L.push(['Caminhões atrasados',at,'cargas']);if(fa)L.push(['Cargas com ticket ou NF faltando',fa,'cargas']);if(ng)L.push(['Tickets negados para corrigir',ng,'cargas'])}
   {const dv=docsVenc();if(dv.length&&(G||nivel('cadastros')>=1))L.push([`Documentos vencidos ou vencendo (${dv.filter(x=>x.venc).length} vencidos)`,dv.length,'cadastros'])}
@@ -2063,7 +2144,7 @@ function vCargaCampo(){const g=ui.carga,n=ui.neg,up=(cat,lab)=>`<label class="b 
 const nextSeq=p=>Math.max(0,...[...S.contratos,...S.negocios].map(o=>{const m=new RegExp('^'+p+'-(?:[A-Z]+-)?(\\d+)$').exec(o.cod||'');return m?+m[1]:0}))+1;
 const nextNum=(arr,pre)=>arr.reduce((m,x)=>Math.max(m,parseInt(String(x.cod).replace(/\D/g,''))||0),0)+1;
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-iopen],[data-idel],[data-openg],[data-rdel],[data-aprova],[data-recusa],[data-tadd],[data-tdel],[data-sdel],[data-sopen],[data-sdelsav],[data-openp],[data-msgl],[data-delloc],[data-a],[data-open],[data-openn],[data-add],[data-del],[data-dell],[data-cad],[data-ce],[data-cd],[data-ct],[data-msg],[data-unlink],[data-editg],[data-viewdoc],[data-deldoc],[data-tkok],[data-tkno],[data-bx],[data-estorno],[data-comp],[data-titedit],[data-titdel],[data-fint],[data-relt],[data-ratl],[data-qdel],[data-comall],[data-compay],[data-cft2],[data-tabed],[data-tabcp],[data-tabdel],[data-ctaed],[data-conf],[data-impdel],[data-goto],[data-fxv],[data-fxk],[data-adv],[data-cst],[data-cott],[data-cotpdf],[data-cotok],[data-cotno],[data-precodel],[data-cobr],[data-mksub],[data-fretedel],[data-geofil]');if(!t)return;
+  const t=e.target.closest('[data-iopen],[data-idel],[data-openg],[data-rdel],[data-aprova],[data-recusa],[data-tadd],[data-mtval],[data-tdel],[data-sdel],[data-sopen],[data-sdelsav],[data-openp],[data-msgl],[data-delloc],[data-a],[data-open],[data-openn],[data-add],[data-del],[data-dell],[data-cad],[data-ce],[data-cd],[data-ct],[data-msg],[data-unlink],[data-editg],[data-viewdoc],[data-deldoc],[data-tkok],[data-tkno],[data-bx],[data-estorno],[data-comp],[data-titedit],[data-titdel],[data-fint],[data-relt],[data-ratl],[data-qdel],[data-comall],[data-compay],[data-cft2],[data-tabed],[data-tabcp],[data-tabdel],[data-ctaed],[data-conf],[data-impdel],[data-goto],[data-fxv],[data-fxk],[data-adv],[data-cst],[data-cott],[data-cotpdf],[data-cotok],[data-cotno],[data-precodel],[data-cobr],[data-mksub],[data-fretedel],[data-geofil]');if(!t)return;
   const a=t.dataset.a,d=CADS[ui.cad],ds=t.dataset;
   if(ds.openg){const[nid,gid]=ds.openg.split('|');if(!(ui.v==='negocios'&&ui.neg?.id===nid))ui.neg=structuredClone(by(S.negocios,nid));ui.carga=structuredClone(ui.neg.cargas.find(g=>g.id===gid));render();return}
   if(ds.cft){cf.tab=ds.cft;render();return}
@@ -2087,12 +2168,13 @@ document.addEventListener('click',e=>{
     document.getElementById('mNo').onclick=()=>M.innerHTML='';document.getElementById('mYes').onclick=()=>{const m=document.getElementById('mMot').value.trim();if(!m)return;M.innerHTML='';decTk(nid,gid,key,false,m)};return}
   if(ds.bx||ds.estorno||ds.titedit||ds.titdel){if(nivel('fin')<2)return toast('Seu perfil não permite baixas no financeiro.');
     if(ds.bx)return baixaModal(FINL[+ds.bx]);if(ds.estorno)return estorno(FINR[+ds.estorno]);if(ds.titedit)return titModal(by(S.titulos,ds.titedit));
-    const t0=by(S.titulos,ds.titdel);return ask(`Excluir a conta "${t0.desc}"?`,()=>{S.titulos=S.titulos.filter(x=>x.id!==t0.id);logA('exc','Excluiu conta avulsa',t0.desc,brl(+t0.valor||0),t0.id);save();render()})}
+    const t0=by(S.titulos,ds.titdel);if(t0?.baixa)return aviso('Esta conta já tem baixa registrada. Estorne a baixa antes de excluir.');return ask(`Excluir a conta "${t0.desc}"?`,()=>{S.titulos=S.titulos.filter(x=>x.id!==t0.id);logA('exc','Excluiu conta avulsa',t0.desc,brl(+t0.valor||0),t0.id);save();render()})}
   if(ds.comp){const r=FINR[+ds.comp];if(r?.comp)docModal(r.comp);return}
   if(ds.rdel){const ro=ui.neg.rotas[+ds.rdel];if(ui.neg.cargas.some(g=>g.rota===ro.id))return aviso('Esta rota tem cargas lançadas. Troque a rota das cargas antes de remover.');ui.neg.rotas.splice(+ds.rdel,1);render();return}
   if(ds.aprova){const[k,id]=ds.aprova.split('|');decidir(k,id,true);return}
   if(ds.recusa){const[k,id]=ds.recusa.split('|');M.innerHTML=`<div class="modal"><div class="card"><h2>Recusar lançamento</h2><div class="f"><label>Motivo</label><textarea id="mMot" rows="3"></textarea></div><div class="row" style="margin-top:10px"><span class="sp"></span><button class="b" id="mNo">Cancelar</button><button class="b p" id="mYes">Recusar</button></div></div></div>`;
     document.getElementById('mNo').onclick=()=>M.innerHTML='';document.getElementById('mYes').onclick=()=>{const m=document.getElementById('mMot').value.trim();if(!m)return;M.innerHTML='';decidir(k,id,false,m)};return}
+  if(ds.mtval){if(!gestao())return toast('Só a Gestão valida regras tributárias.');const v=S.cfg.mtValid??={};if(v[ds.mtval])delete v[ds.mtval];else v[ds.mtval]={por:S.user,em:TODAY};logA('cad','Motor tributário',ds.mtval,v[ds.mtval]?'validada':'revogada');save();render();return}
   if(ds.tadd!==undefined){const n=ds.tadd;(sim().tributos??=[]).push({id:uid(),nome:n,ent:0,sai:0,usaAcum:false});render();return}
   if(ds.tdel){sim().tributos.splice(+ds.tdel,1);render();return}
   if(ds.sdel){sim().impostos.splice(+ds.sdel,1);render();return}
@@ -2127,7 +2209,7 @@ document.addEventListener('click',e=>{
   if(ds.cad){ui.cad=ds.cad;ui.cadEdit=null;saveUi();render();return}
   if(ds.ce){ui.cadEdit=structuredClone(by(S[d.k],ds.ce));if(d.k==='parceiros')ui.cadEdit._locs=structuredClone(S.locais.filter(l=>l.parc===ds.ce));render();scrollTo(0,0);return}
   if(ds.cd){const id=ds.cd;if(emUso(d.k,id))return aviso('Este cadastro está em uso e não pode ser excluído.');if(d.k==='parceiros'&&S.locais.some(l=>l.parc===id&&S.contratos.some(c=>c.local===l.id)))return aviso('Um local deste parceiro está em uso em contratos.');ask('Excluir este cadastro?'+(d.k==='parceiros'?' Os locais dele também serão excluídos.':''),()=>{logA('exc','Excluiu cadastro',nm(S[d.k],id)==='—'?(by(S[d.k],id)?.placa||id):nm(S[d.k],id),d.t||d.k,id);S[d.k]=S[d.k].filter(x=>x.id!==id);if(d.k==='parceiros')S.locais=S.locais.filter(l=>l.parc!==id);save();render()});return}
-  const GUARD={novaCot:'cot',novo:'contratos',salvar:'contratos',excluir:'contratos',addL:'contratos',novoN:'negocios',salvarN:'negocios',excluirN:'negocios',linkC:'negocios',linkV:'negocios',addRota:'negocios',simFechar:'negocios',salvarG:'cargas',importar:'backup',limpar:'backup'};
+  const GUARD={accReset:'config',simSalvar:'calc',novaCot:'cot',novo:'contratos',salvar:'contratos',excluir:'contratos',addL:'contratos',novoN:'negocios',salvarN:'negocios',excluirN:'negocios',linkC:'negocios',linkV:'negocios',addRota:'negocios',simFechar:'negocios',salvarG:'cargas',importar:'backup',limpar:'backup'};
   if(a&&GUARD[a]&&nivel(GUARD[a])<2)return toast('Seu perfil não permite esta ação.');
   if((a==='cadNew'||a==='cadSave')&&!podeCad())return toast('Seu perfil não permite alterar este cadastro.');
   if(['novaG','novaGsel','pickOk','excluirG'].includes(a)&&!criaCarga())return toast('Cargas são abertas pela logística ou pela gestão.');
@@ -2152,8 +2234,10 @@ document.addEventListener('click',e=>{
     if(!c.prod)return aviso('Selecione o produto.');if(!c.parte)return aviso(c.tipo==='venda'?'Selecione o cliente.':'Selecione o fornecedor.');
     const al=alocado(c.id);if(al>c.volKg+1)return aviso(`Este contrato tem ${t_(al)} ligados a negócios; o volume não pode ficar abaixo disso.`);
     {const cr=credCheck(c);if(cr&&!c.credLib){c.credBloq=S.cfg.credModo==='bloqueio';aviso('Crédito: '+cr.txt+(c.credBloq?'. O contrato foi salvo e só a Gestão aprova (liberação de crédito).':'. Contrato salvo com alerta.'))}else if(!cr)c.credBloq=false}
-    commit(S.contratos,c);ui.draft=null;render();break}
+    {const o=by(S.contratos,c.id),mm=o?cm(o):null;if(o&&mm&&mm.cargas.some(g=>CARREG.includes(g.status))&&(+o.preco!==+c.preco)&&!c._okPreco){return ask(`Este contrato já tem ${mm.cargas.filter(g=>CARREG.includes(g.status)).length} carga(s) carregada(s). Mudar o preço de ${brl(o.preco)} para ${brl(c.preco)} altera o resultado e o saldo de tudo que já foi carregado/pago, retroativamente. Confirmar?`,()=>{c._okPreco=true;document.querySelector('[data-a="salvar"]')?.click()})}}
+    delete c._okPreco;commit(S.contratos,c);ui.draft=null;render();break}
   case 'excluir':{const c=ui.draft;if(S.negocios.some(n=>[...n.compras,...n.vendas].some(x=>x.cid===c.id)))return aviso('Este contrato está ligado a um negócio. Desligue-o do negócio ou mude o status para Cancelado.');
+    if((c.lanc||[]).length)return aviso('Este contrato tem pagamentos ou recebimentos lançados. Estorne as baixas ou mude o status para Cancelado.');
     ask(`Excluir o contrato ${c.cod}? Prefira mudar o status para Cancelado, que mantém o histórico.`,()=>{S.contratos=S.contratos.filter(x=>x.id!==c.id);logA('exc','Excluiu contrato',c.cod,pn(c.parte),c.id);save();ui.draft=null;render()});break}
   case 'simPrint':printSim();break;
   case 'confN':printConf(ui.neg);break;
@@ -2173,6 +2257,8 @@ document.addEventListener('click',e=>{
   case 'relLote':{const R=relUi(),L=loteDoc(R),tt=R.lt==='cargas'?'Fichas de carga':'Extratos de contrato';if(!L.n)return toast('Nada no período.');saveDoc(`${R.lt==='cargas'?'fichas-carga':'extratos-contrato'}-${R.ini}-a-${R.fim}.html`,docPage(tt,L.html));break}
   case 'simNova':SIM=SIM0();calcSnap=null;render();break;
   case 'simCalc':{document.activeElement?.blur?.();calcSnap=JSON.stringify(sim());updS();const el=document.getElementById('res');const rc=el.getBoundingClientRect();if(rc.top<0||rc.top>innerHeight-120)el.scrollIntoView({behavior:'smooth',block:'start'});break}
+  case 'mtSug':{const c=ui.draft;if(!window.MT)return aviso('O motor tributário não carregou. Atualize a página.');const pr=by(S.produtos,c.prod),pt=by(S.parceiros,c.parte),lc=by(S.locais,c.local),r=MT.sugerir({data:c.ini||TODAY,prod:pr,tipoOp:c.tipo,parteDoc:pt?.doc,ufO:c.tipo==='compra'?lc?.uf:undefined,ufD:c.tipo==='venda'?lc?.uf:undefined}),ja=new Set((c.impostos||[]).map(x=>x.regra).filter(Boolean));
+    r.linhas.filter(l=>!ja.has(l.regra)).forEach(l=>c.impostos.push({id:uid(),...l}));render();aviso(r.avisos.join(' '));break}
   case 'simAdd':sim().impostos.push({id:uid(),nome:'',modo:'%',valor:0,lado:'compra'});render();break;
   case 'simSalvar':{const x=sim();if(!x.nome.trim())return aviso('Dê um nome à simulação para salvar.');x.data=TODAY;const i=S.simulacoes.findIndex(y=>y.id===x.id);
     if(i>=0)S.simulacoes[i]=structuredClone(x);else S.simulacoes.push(structuredClone(x));save();render();aviso('Simulação salva.');break}
@@ -2199,7 +2285,9 @@ document.addEventListener('click',e=>{
   case 'cadNew':ui.cadEdit={...d.mk(),...d.preset};if(d.k==='parceiros')ui.cadEdit._locs=[];render();break;
   case 'addLoc':{const x=ui.cadEdit;x._locs.push({...L0(),parc:x.id,orig:!!x.forn||!x.cli,dest:!!x.cli&&!x.forn,cidade:x.cidade,uf:x.uf});render();break}
   case 'cadCancel':ui.cadEdit=null;render();break;
-  case 'cadSave':{const x=ui.cadEdit;if(['parceiros','locais'].includes(d.k)){const old=(S[d.k]||[]).find(o=>o.id===x.id);if(old&&temCoord(old)&&(old.cidade!==x.cidade||old.uf!==x.uf)&&old.lat===x.lat&&old.lon===x.lon){x.lat='';x.lon=''}setTimeout(()=>geoPreencher(d.k,x.id),400)}
+  case 'cadSave':{const x=ui.cadEdit;
+    {const dc=d.k==='parceiros'?x.doc:d.k==='motoristas'?x.cpf:'',dd=String(dc||'').replace(/\D/g,''),old=(S[d.k]||[]).find(o=>o.id===x.id),mudou=!old||String(old.doc??old.cpf??'').replace(/\D/g,'')!==dd;
+     if(dd&&mudou){if(!docOk(dd))return aviso('CPF/CNPJ inválido (dígitos verificadores não conferem). Confira o número.');if(d.k==='parceiros'){const du=S.parceiros.find(o=>o.id!==x.id&&String(o.doc||'').replace(/\D/g,'')===dd);if(du)return aviso(`Já existe um cadastro com este CPF/CNPJ: ${du.nome}. Use o cadastro existente (um parceiro pode ser cliente, fornecedor e transportador ao mesmo tempo).`)}}}if(['parceiros','locais'].includes(d.k)){const old=(S[d.k]||[]).find(o=>o.id===x.id);if(old&&temCoord(old)&&(old.cidade!==x.cidade||old.uf!==x.uf)&&old.lat===x.lat&&old.lon===x.lon){x.lat='';x.lon=''}setTimeout(()=>geoPreencher(d.k,x.id),400)}
     if(d.k==='usuarios'&&FB){x.email=String(x.email||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(x.email))return aviso('Informe o e-mail de login da pessoa.');if(S.usuarios.some(u=>u.id!==x.id&&(u.email||'').toLowerCase()===x.email))return aviso('Já existe usuário com este e-mail.')}
     if(!String(x.nome||x.placa||'').trim())return aviso(d.k==='veiculos'?'Informe a placa.':'Informe o nome.');
     if(d.k==='parceiros'&&!x.cli&&!x.forn&&!x.transp)return aviso('Marque pelo menos um papel: cliente, fornecedor ou transportadora.');
@@ -2213,9 +2301,10 @@ document.addEventListener('click',e=>{
       const removed=S.locais.filter(l=>l.parc===x.id&&!x._locs.some(y=>y.id===l.id));if(removed.some(l=>S.contratos.some(c=>c.local===l.id)))return aviso('Um local removido está em uso em contratos.');
       S.locais=[...S.locais.filter(l=>l.parc!==x.id),...x._locs.map(l=>({...l,parc:x.id}))]}
     const rec={...x};delete rec._locs;const arr=S[d.k],i=arr.findIndex(y=>y.id===x.id);if(i>=0)arr[i]=rec;else arr.push(rec);logA(d.k==='usuarios'?'acesso':'cad',(i>=0?'Alterou ':'Cadastrou ')+String(d.t||d.k).toLowerCase().replace(/s$/,''),rec.nome||rec.placa||'',d.k==='usuarios'?`${rec.papel||''} · filiais ${(rec.filiais||[]).map(filSig).join(', ')}`:'',rec.id);save();ui.cadEdit=null;render();break}
-  case 'limpar':if(FB)return aviso('No sistema em uso não existe "apagar exemplos": ele já começou zerado.');ask('Apagar todos os dados de exemplo? Ficam: filiais, usuários, acessos, produtos, tabelas de desconto e configurações. Parceiros, contratos, negócios, cargas, financeiro, contas bancárias e histórico ficam vazios.',()=>{S={usuarios:S.usuarios,filiais:S.filiais,filial:S.filial,acessos:S.acessos,cfg:S.cfg,produtos:S.produtos,tabDesc:S.tabDesc,parceiros:[],locais:[],motoristas:[],corretores:[],contratos:[],negocios:[],simulacoes:[],titulos:[],contas:[],confs:[],comPg:{},impAj:[],log:[],saldoIni:0,exemplo:false,user:S.user};save();location.reload()});break;
+  case 'tvSair':go('painel');break;
+    case 'limpar':if(FB)return aviso('No sistema em uso não existe "apagar exemplos": ele já começou zerado.');ask('Apagar todos os dados de exemplo? Ficam: filiais, usuários, acessos, produtos, tabelas de desconto e configurações. Parceiros, contratos, negócios, cargas, financeiro, contas bancárias e histórico ficam vazios.',()=>{S={usuarios:S.usuarios,filiais:S.filiais,filial:S.filial,acessos:S.acessos,cfg:S.cfg,produtos:S.produtos,tabDesc:S.tabDesc,parceiros:[],locais:[],motoristas:[],corretores:[],contratos:[],negocios:[],simulacoes:[],titulos:[],contas:[],confs:[],comPg:{},impAj:[],log:[],saldoIni:0,exemplo:false,user:S.user};save();location.reload()});break;
   case 'copiar':{const v=document.getElementById('js').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('bkmsg').textContent='Copiado.',()=>document.getElementById('bkmsg').textContent='Não foi possível copiar; selecione o texto e copie manualmente.');break}
-  case 'importar':{let dd;try{dd=JSON.parse(document.getElementById('js').value)}catch(err){return aviso('Texto inválido: não é uma cópia de segurança do sistema.')}
+  case 'importar':{if(FB)return aviso('No sistema em uso a restauração não é feita por texto colado: ela substituiria e apagaria os dados de todos. Para restaurar, use a cópia do computador servidor (ou fale com o suporte).');let dd;try{dd=JSON.parse(document.getElementById('js').value)}catch(err){return aviso('Texto inválido: não é uma cópia de segurança do sistema.')}
     if(!dd||!Array.isArray(dd.contratos)||!Array.isArray(dd.negocios))return aviso('Texto inválido: faltam contratos ou negócios.');
     ask('Substituir todos os dados atuais pelos dados colados?',()=>{S=dd;S.usuarios??=[{id:uid(),nome:'Gestão',papel:'Gestão'}];save();fillUsr();render();aviso('Dados importados.')});break}
   }
@@ -2259,7 +2348,7 @@ document.addEventListener('change',e=>{
   if(t.id==='fxP'){fx2.prev=t.checked;render();return}
   if(t.id==='impM'){impM=t.value||TODAY.slice(0,7);render();return}
   if(t.id==='impF'){impF=t.value;render();return}
-  if(t.dataset.cfg){const k=t.dataset.cfg;if(nivel('config')<2)return;S.cfg[k]=t.type==='checkbox'?t.checked:['saldoMin','pisAl','cofAl','credDias'].includes(k)?parse(t.value):t.value;logA('cad','Alterou configuração',k,String(S.cfg[k]));save();render();return}
+  if(t.dataset.cfg){const k=t.dataset.cfg;if(nivel('config')<2)return;S.cfg[k]=t.type==='checkbox'?t.checked:['saldoMin','cbsAl','credDias'].includes(k)?parse(t.value):t.value;logA('cad','Alterou configuração',k,String(S.cfg[k]));save();render();return}
   if(t.dataset.clcfg||t.dataset.clm){const src=t.dataset.clcfg||t.dataset.clm,[k,...nn]=src.split('|'),nome=nn.join('|'),g=ui.carga;if(!g)return;const f=t.dataset.clcfg?'clCfg':'clM';g[f]={...(g[f]||{})};g[f][k]={...(g[f][k]||{}),[nome]:t.dataset.clm?(t.value.trim()===''?'':parse(t.value)):t.value};renderDrawer();return}
   if(t.dataset.hf){hf[t.dataset.hf]=t.value;render();return}
   if(t.dataset.ff){ff[t.dataset.ff]=t.value;render();return}

@@ -74,7 +74,7 @@ service cloud.firestore {
       // anexos (fotos, PDFs, relatórios): o computador servidor copia e depois tira o conteúdo daqui
       match /arquivos/{id} {
         allow read, create: if member();
-        allow update, delete: if member();
+        allow update, delete: if servidor() || gestao();
       }
       // estado do computador servidor (endereço público, última cópia)
       match /servidor/{d} {

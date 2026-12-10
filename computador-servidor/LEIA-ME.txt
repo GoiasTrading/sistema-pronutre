@@ -19,3 +19,9 @@ Instalação (uma vez):
 
 Atualizar: substituir servidor_pronutre.py; o programa se reinicia sozinho em até 5 minutos.
 Registro: C:\Pronutre\dados\logs\servidor.log
+
+Restaurar (se algo for apagado ou corrompido):
+ 1. No Prompt, na pasta do programa: python restaurar.py --dia AAAA-MM-DD   (SIMULA; mostra o que falta e o que difere)
+ 2. Para recriar só o que sumiu:        python restaurar.py --dia AAAA-MM-DD --usuario gestao@pronutre.com.br --aplicar --confirmo
+ 3. Para também voltar ao conteúdo da cópia os registros alterados: acrescente --sobrescrever
+ Nunca apaga nada no Firebase. Use um usuário de Gestão (o usuário Servidor não pode gravar contratos e cargas).

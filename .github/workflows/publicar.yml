@@ -25,6 +25,18 @@ jobs:
               if r.returncode: print(r.stderr); sys.exit(1)
           print("código ok")
           PY
+      - name: Testes de cálculo (cenários de contrato, carga, quebra, qualidade e impostos)
+        run: node --test tests/calculos.test.js tests/motor.test.js
+      - name: Conferir o programa do computador servidor
+        run: python3 -m py_compile computador-servidor/servidor_pronutre.py
+      - name: Teste da restauração do servidor (contra um Firestore de mentira)
+        run: python3 -m unittest tests.test_restaurar
+      - name: Teste de fumaça (abre todas as telas num navegador)
+        run: |
+          pip install playwright >/dev/null
+          CHROME=$(which google-chrome) python3 tests/fumaca.py
+          CHROME=$(which google-chrome) python3 tests/simulacao_30dias.py
+          CHROME=$(which google-chrome) python3 tests/exploracao.py
 
   teste:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
