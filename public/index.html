@@ -89,18 +89,20 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .lgerr{background:#fbe9e7;color:#8b1d12;border-radius:8px;padding:8px 10px;font-size:14px}.lgmsg{color:#5f675b;font-size:14px}
 /* cabeçalho de tela, abas, barra de busca */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
-.tv{color:#eaf3ec;font-family:var(--body);min-height:100vh}
-body.tv{background:#0f2418!important}body.tv header.top,body.tv nav.mods,body.tv .subtabs,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2vh 2.2vw}
-.tvh{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2.2vw,44px);margin-bottom:2vh}.tvh #tvClock{font-family:var(--num);font-size:1.4em;margin-right:1vw}
-.tvg4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-bottom:2vh}
-.tvk{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;border-left:6px solid #6cc68a}.tvk.bad{border-color:#e0705a;background:#3a2018}.tvk.warn{border-color:#e6b84a}
-.tvk span{font-size:clamp(14px,1.3vw,26px);color:#9fb3a5}.tvk b{display:block;font-family:var(--num);font-size:clamp(24px,2.7vw,56px);line-height:1.1;margin:.6vh 0;white-space:nowrap}.tvk b small{font-size:.4em;color:#9fb3a5}.tvk>small{font-size:clamp(13px,1.15vw,22px);color:#b9cdbf}
-.tv2{display:grid;grid-template-columns:1fr 1.2fr;gap:1.2vw;margin-bottom:2vh}.tvp{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;margin-bottom:0}.tv2+.tvp{margin-bottom:1.5vh}
-.tvp h2{font-size:clamp(16px,1.5vw,30px);color:#cfe3d4;margin:0 0 1vh}.tvp table{width:100%;font-size:clamp(14px,1.25vw,26px);border-collapse:collapse}.tvp td{padding:.7vh .5vw;border-bottom:1px solid #ffffff14}.tvp td.n{text-align:right;font-family:var(--num)}.tvp tr.bad{color:#ff9a86}.tvg{width:100%;height:auto}.tvf{text-align:center;color:#6f8a78;font-size:clamp(12px,1vw,18px)}
+.tv{color:#eaf3ec;font-family:var(--body);height:100vh;display:grid;grid-template-rows:auto auto auto 1fr;gap:1.6vh;overflow:hidden}
+body.tv{background:#0f2418!important;overflow:hidden}body.tv header.top,body.tv nav.mods,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2.2vh 2vw 1.8vh}
+.tvh{display:flex;align-items:center;gap:2vw}.tvh img{height:6vh;width:auto}.tvd{flex:1;font-size:clamp(16px,1.6vw,34px);color:#9fb3a5}.tvc{display:flex;align-items:center;gap:1vw}.tvc #tvClock{font-family:var(--num);font-size:clamp(28px,3.2vw,68px);font-weight:600}.tvc .b{opacity:.35}.tvc .b:hover{opacity:1}
+.tvr1,.tvr2{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1vw}
+.tvk{background:#17382a;border-radius:16px;padding:1.6vh 1.3vw;border-left:.45vw solid #6cc68a;min-width:0}.tvk.bad{border-color:#e0705a;background:#3a2018}.tvk.warn{border-color:#e6b84a}
+.tvk span{font-size:clamp(13px,1.25vw,26px);color:#a9bfb0;display:block}.tvk b{display:block;font-family:var(--num);font-weight:600;line-height:1.05;margin:.5vh 0;white-space:nowrap}.tvk>small{font-size:clamp(12px,1.1vw,22px);color:#b9cdbf;display:block}
+.tvr1 .tvk b{font-size:clamp(28px,3.6vw,76px)}.tvr2 .tvk b{font-size:clamp(22px,2.6vw,56px)}
+.tvr3{display:grid;grid-template-columns:1.1fr 1.2fr .9fr;gap:1.1vw;min-height:0}.tvp{background:#17382a;border-radius:16px;padding:1.6vh 1.3vw;min-height:0;overflow:hidden}
+.tvp h2{font-size:clamp(15px,1.4vw,28px);color:#cfe3d4;margin:0 0 1vh;font-weight:600}.tvp table{width:100%;font-size:clamp(13px,1.15vw,24px);border-collapse:collapse}.tvp td{padding:.8vh .4vw;border-bottom:1px solid #ffffff14;white-space:nowrap}.tvp td:nth-child(2){overflow:hidden;text-overflow:ellipsis;max-width:12vw}.tvp td.n{text-align:right;font-family:var(--num)}.tvp tr.bad{color:#ff9a86}.tvg{width:100%;height:auto;max-height:calc(100% - 4vh)}.tvv{color:#6f8a78;font-size:clamp(14px,1.2vw,24px);padding:3vh 0;text-align:center}
+nav.mods .ghd{display:flex;align-items:center;justify-content:space-between;color:#fff;opacity:.9;font-family:var(--display);font-weight:600;font-size:17px;padding:11px 22px;cursor:pointer;user-select:none}nav.mods .ghd:hover{background:rgba(255,255,255,.07)}nav.mods .ghd::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin-top:-3px}nav.mods .ghd.ab::after{transform:rotate(-135deg);margin-top:3px}nav.mods .ghd.cur{box-shadow:inset 4px 0 0 var(--brand2)}
+nav.mods a.gi{padding:8px 22px 8px 40px;font-size:15px;opacity:.72;border-left:1px solid rgba(255,255,255,.12);margin-left:26px;padding-left:16px}nav.mods a.gi.on{opacity:1;box-shadow:none;background:rgba(255,255,255,.12)}nav.mods a.gi.gcol{display:none}
 .subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
 .subtabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 16px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .subtabs button:hover{color:var(--fg)}.subtabs button.on{color:var(--fg);border-color:var(--accent)}
-nav.mods a.gsub{display:none}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
 .tabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button.on{color:var(--fg);border-color:var(--accent)}.tabs .n{font-family:var(--num);font-size:13px;margin-left:5px;color:var(--muted)}
@@ -241,7 +243,7 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
   <a href="#calc" data-v="calc">Calculadora</a>
   <div class="grp">Gestão</div>
   <a href="#aprov" data-v="aprov">Aprovações <span id="aprCnt"></span></a>
-  <a href="#fin" data-v="fin">Financeiro</a>
+  <a href="#fin" data-v="fin">Contas e pagamentos</a>
   <a href="#fluxo" data-v="fluxo">Fluxo de caixa</a>
   <a href="#dre" data-v="dre">DRE gerencial</a>
   <a href="#imp" data-v="imp">Impostos</a>
@@ -397,7 +399,7 @@ const allCargasF=()=>NGS().flatMap(n=>n.cargas.map(g=>({...g,neg:n})));
 const filOk=()=>{if(S.filial==='todas'){toast('Escolha uma filial no topo para lançar.');return false}return true};
 const minhasFiliais=()=>curU()?.papel==='Gestão'?S.filiais:S.filiais.filter(f=>(curU()?.filiais||[]).includes(f.id));
 /* ---------- acessos ---------- */
-const GRUPOS={op:['Operação',[['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['campo','Campo (celular)']]],com:['Comercial',[['cot','Cotações'],['contratos','Contratos'],['mercado','Ofertas recebidas'],['calc','Calculadora']]],fin:['Financeiro',[['fin','Contas'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos']]],ctl:['Controle',[['aprov','Aprovações'],['rel','Relatórios'],['hist','Histórico']]],sis:['Sistema',[['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']]]};
+const GRUPOS={op:['Operação',[['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['campo','Campo (celular)']]],com:['Comercial',[['cot','Cotações'],['contratos','Contratos'],['mercado','Ofertas recebidas'],['calc','Calculadora']]],fin:['Financeiro',[['fin','Contas e pagamentos'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos']]],ctl:['Controle',[['aprov','Aprovações'],['rel','Relatórios'],['hist','Histórico']]],sis:['Sistema',[['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']]]};
 const grpDe=v=>Object.keys(GRUPOS).find(g=>GRUPOS[g][1].some(x=>x[0]===v));
 const tabsBar=v=>{const g=grpDe(v);if(!g)return'';const t=GRUPOS[g][1].filter(x=>nivel(x[0])>=1);return t.length<2?'':`<div class="subtabs" role="tablist">${t.map(x=>`<button type="button" role="tab" data-sv="${x[0]}" class="${x[0]===v?'on':''}">${x[1]}</button>`).join('')}</div>`};
 const MODS=[['painel','Painel'],['tv','Painel TV'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['intel','Inteligência'],['contratos','Contratos'],['cot','Cotações'],['mercado','Ofertas recebidas'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
@@ -493,8 +495,8 @@ function fluxo(fil){
 
 /* ---------- navegação ---------- */
 const app=document.getElementById('app');
-function go(v){try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
-document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)go(b.dataset.sv)});
+function go(v){const gg=grpDe(v);if(gg){ui.gx??={};ui.gx[gg]=true}try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
+document.getElementById('nav').addEventListener('click',e=>{const d=e.target.closest('.ghd');if(!d)return;const g=d.dataset.g,ab=ui.gx[g]!==undefined?ui.gx[g]:grpDe(ui.v)===g;ui.gx[g]=!ab;render()});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('a[data-v]');if(!b)return;e.preventDefault();document.body.classList.remove('menu-aberto');document.getElementById('navScrim').hidden=true;go(b.dataset.v)});
 const abreMenu=on=>{document.body.classList.toggle('menu-aberto',on);document.getElementById('navScrim').hidden=!on};
 (function(){const K='pn-nav',b=document.body,d=()=>innerWidth>=1100;try{if(localStorage.getItem(K)==='1')b.classList.add('nav-fechada')}catch(e){}
@@ -548,14 +550,18 @@ function filialModal(){M.innerHTML=`<div class="modal"><div class="card"><h2>Nov
 const fillUsr=()=>{if(FB){S.user=FB.me.nome;usr.innerHTML=`<option>${h(S.user)}</option>`;usr.disabled=true;return}if(!S.usuarios.some(u=>u.nome===S.user))S.user=S.usuarios[0]?.nome||'Gestão';usr.innerHTML=S.usuarios.map(u=>`<option ${u.nome===S.user?'selected':''}>${h(u.nome)}</option>`).join('')};fillUsr();
 usr.addEventListener('change',()=>{S.user=usr.value;save();render();checkFirst()});
 if(FB){const b=document.createElement('button');b.type='button';b.className='pdfb';b.textContent='Sair';b.onclick=()=>ask('Sair do sistema? Os dados guardados neste aparelho são apagados.',()=>FB.logout());usr.after(b)}
+function navGrupos(){const nv=document.getElementById('nav');ui.gx??={};
+  Object.keys(GRUPOS).forEach(g=>{const ms=GRUPOS[g][1].map(x=>nv.querySelector('a[data-v="'+x[0]+'"]')).filter(Boolean);if(!ms.length)return;
+    let hd=nv.querySelector('.ghd[data-g="'+g+'"]');if(!hd){hd=document.createElement('div');hd.className='ghd';hd.dataset.g=g;hd.textContent=GRUPOS[g][0];nv.insertBefore(hd,ms[0]);let ref=hd;ms.forEach(a=>{ref.after(a);ref=a;a.classList.add('gi')})}
+    const vis=ms.filter(a=>!a.hidden),cur=grpDe(ui.v)===g,ab=ui.gx[g]!==undefined?ui.gx[g]:cur;hd.hidden=!vis.length;hd.style.display=vis.length?'':'none';hd.classList.toggle('ab',ab);hd.classList.toggle('cur',cur&&!ab);ms.forEach(a=>a.classList.toggle('gcol',!ab))})}
 function render(){
   document.querySelectorAll('#nav a').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.v));
   const V={tv:vTv,painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},intel:()=>{setTimeout(()=>{location.href='inteligencia/?v=1'},50);return'<h1>Inteligência</h1><p class="mut">Abrindo o módulo…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
   if(nivel(ui.v)<1){const f=MODS.find(([k])=>nivel(k)>=1);ui.v=f?f[0]:'painel'}
   document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.remove('gsub');b.classList.toggle('on',b.dataset.v===ui.v);if(b.dataset.v){if(b.dataset.o===undefined)b.dataset.o=b.firstChild.textContent;b.firstChild.textContent=b.dataset.o}});
-  Object.keys(GRUPOS).forEach(g=>{const ms=GRUPOS[g][1].map(x=>document.querySelector('#nav a[data-v="'+x[0]+'"]')).filter(Boolean);const vis=ms.filter(a=>!a.hidden);vis.forEach((a,i)=>{if(i){a.classList.add('gsub')}else{a.firstChild.textContent=GRUPOS[g][0]+(a.querySelector('#aprCnt')?' ':'');}});if(vis[0]&&grpDe(ui.v)===g)vis[0].classList.add('on')});
+  navGrupos();
   const B=document.body.classList;B.toggle('pn-neg',nivel('negocios')<2);B.toggle('pn-ctr',nivel('contratos')<2);B.toggle('pn-cg',!criaCarga());B.toggle('pn-cge',nivel('cargas')<2);B.toggle('pn-cad',!podeCad());B.toggle('pn-bk',nivel('backup')<2);
-  tvLigar();fillUsr();fillFil();app.innerHTML=tabsBar(ui.v)+(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
+  tvLigar();fillUsr();fillFil();app.innerHTML=(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
 }
 const upd=()=>{if(ui.draft)updC();if(ui.neg)updN();if(ui.v==='calc')updS()};
 const exemploNote=()=>S.exemplo?`<div class="note">Dados de exemplo para teste. <button class="b sm" data-a="limpar">Apagar exemplos e começar do zero</button></div>`:'';
@@ -576,37 +582,40 @@ const tgtObj=t=>({d:ui.draft,n:ui.neg,g:ui.carga,c:ui.cadEdit,s:sim()}[t]);
 
 /* ---------- painel TV ---------- */
 function vTv(){
-  const vv=verValores(),M=x=>vv?brl(x):'••••',mes=TODAY.slice(0,7),fil=curFil();
+  const vv=verValores(),M=x=>!vv?'••••':Math.abs(x)>=1e6?'R$ '+num(x/1e6,2)+' mi':brl(x),mes=TODAY.slice(0,7),fil=curFil();
   const gs=allCargasF().filter(g=>!fil||g.neg.filial===fil),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
-  const hoje=gs.filter(g=>g.data===TODAY&&g.status!=='Cancelado'),tr=gs.filter(g=>TRANS.includes(g.status)),
+  const hoje=gs.filter(g=>g.data===TODAY&&g.status!=='Cancelada'),tr=gs.filter(g=>TRANS.includes(g.status)),
     ent=gs.filter(g=>g.status==='Entregue'&&(g.dataEnt||g.data||'').startsWith(mes)),
     car=gs.filter(g=>CARREG.includes(g.status)&&(g.data||'').startsWith(mes));
-  const atras=tr.filter(g=>(g.chegada||prevChegada(g,g.neg))<TODAY);
+  const chg=g=>g.chegada||prevChegada(g,g.neg),atras=tr.filter(g=>chg(g)<TODAY);
   const ns=NGS().filter(n=>ATIVOS.includes(n.status)&&(!fil||n.filial===fil)).map(n=>calcNeg(n));
   const fx=fluxo(fil).filter(x=>!x.est),ini=contasAt().filter(k=>!fil||k.filial===fil).reduce((a,k)=>a+saldoConta(k.id),0);
   const pg=t=>fx.filter(x=>x.tipo===t&&x.d<TODAY),pr=t=>fx.filter(x=>x.tipo===t&&x.d>=TODAY&&x.d<=addD(TODAY,7));
   const serie=[];let ac=ini;for(let i=0;i<=14;i++){const d=addD(TODAY,i);fx.filter(x=>(i?x.d===d:x.d<=d)).forEach(x=>ac+=x.tipo==='e'?x.v:-x.v);serie.push({d,v:ac})}
-  const mx=Math.max(...serie.map(s=>Math.abs(s.v)),1),W=560,Hh=150,bw=W/serie.length;
-  const graf=`<svg viewBox="0 0 ${W} ${Hh+22}" class="tvg" aria-label="Saldo projetado 15 dias">${serie.map((s,i)=>{const h=Math.abs(s.v)/mx*(Hh/2-6),y=s.v>=0?Hh/2-h:Hh/2;return`<rect x="${i*bw+3}" y="${y}" width="${bw-6}" height="${Math.max(h,1)}" rx="3" fill="${s.v>=0?'#6cc68a':'#e0705a'}"/>${i%2?'':`<text x="${i*bw+bw/2}" y="${Hh+16}" text-anchor="middle" fill="#9fb3a5" font-size="12">${dt(s.d).slice(0,5)}</text>`}`}).join('')}<line x1="0" x2="${W}" y1="${Hh/2}" y2="${Hh/2}" stroke="#ffffff33"/></svg>`;
+  const mn=Math.min(...serie.map(s=>s.v),0),mxv=Math.max(...serie.map(s=>s.v),1),W=640,Hh=400,X=i=>30+i*(W-60)/(serie.length-1),Y=v=>10+(mxv-v)/((mxv-mn)||1)*(Hh-20);
+  const pts=serie.map((s,i)=>X(i)+','+Y(s.v)).join(' '),y0=Y(0),fim=serie.at(-1).v;
+  const graf=`<svg viewBox="0 0 ${W} ${Hh+24}" class="tvg"><line x1="30" x2="${W-30}" y1="${y0}" y2="${y0}" stroke="#ffffff40" stroke-dasharray="4 4"/><polygon points="${X(0)},${y0} ${pts} ${X(serie.length-1)},${y0}" fill="${fim>=0?'#6cc68a':'#e0705a'}" opacity=".18"/><polyline points="${pts}" fill="none" stroke="${fim>=0?'#6cc68a':'#e0705a'}" stroke-width="4" stroke-linejoin="round"/>${[0,7,14].map(i=>`<text x="${X(i)}" y="${Hh+18}" text-anchor="middle" fill="#9fb3a5" font-size="15">${dt(serie[i].d).slice(0,5)}</text>`).join('')}</svg>`;
   const pend=pendentes().length+tkLista().length;
-  const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||''}</small></div>`;
+  const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||'&nbsp;'}</small></div>`;
   const ofs=[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,5);
-  const lst=tr.sort((a,b)=>(a.chegada||prevChegada(a,a.neg)).localeCompare(b.chegada||prevChegada(b,b.neg))).slice(0,8);
-  return `<div class="tv"><div class="tvh"><div><b>${h(window.EMPRESA?'Pronutre':'Pronutre')}</b> · Painel da operação</div><div><span id="tvClock"></span> <button class="b sm" data-a="tvSair">Sair da TV</button></div></div>
-  <div class="tvg4">
-   ${k('Carregados hoje',hoje.length+' <small>cam.</small>',t_(sum(hoje,g=>+g.pesoOrig||0)))}
-   ${k('Em trânsito',tr.length+' <small>cam.</small>',atras.length?atras.length+' atrasado(s)':'no prazo',atras.length?'bad':'')}
+  const lst=[...tr].sort((a,b)=>chg(a).localeCompare(chg(b))).slice(0,6);
+  const dia0=new Date(TODAY+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),dia=dia0[0].toUpperCase()+dia0.slice(1);
+  return `<div class="tv"><div class="tvh"><img src="tema/logo-creme.png" alt="Pronutre"><div class="tvd">${dia}</div><div class="tvc"><span id="tvClock"></span><button class="b sm" data-a="tvSair">Sair</button></div></div>
+  <div class="tvr1">
+   ${k('Caminhões em trânsito',tr.length,atras.length?atras.length+' com atraso':'todos no prazo',atras.length?'bad':'')}
+   ${k('Carregados hoje',hoje.length,t_(sum(hoje,g=>+g.pesoOrig||0)))}
    ${k('Carregado no mês',t_(sum(car,g=>+g.pesoOrig||0)),car.length+' cargas · '+ent.length+' entregues')}
-   ${k('Saldo em conta',M(ini),'caixa atual',ini<0?'bad':'')}
+   ${k('Saldo em conta',M(ini),'projeção 15 dias: '+M(fim),ini<0?'bad':'')}
+  </div>
+  <div class="tvr2">
    ${k('Resultado projetado',M(sum(ns,r=>r.res)),'realizado '+M(sum(ns,r=>r.rRes)))}
-   ${k('A pagar',M(sum(pr('s'),x=>x.v)),'7 dias · vencido '+M(sum(pg('s'),x=>x.v)),pg('s').length?'bad':'')}
-   ${k('A receber',M(sum(pr('e'),x=>x.v)),'7 dias · vencido '+M(sum(pg('e'),x=>x.v)),pg('e').length?'warn':'')}
+   ${k('A pagar · 7 dias',M(sum(pr('s'),x=>x.v)),'vencido '+M(sum(pg('s'),x=>x.v)),pg('s').length?'bad':'')}
+   ${k('A receber · 7 dias',M(sum(pr('e'),x=>x.v)),'vencido '+M(sum(pg('e'),x=>x.v)),pg('e').length?'warn':'')}
    ${k('Pendências',pend,pend?'aguardando aprovação':'tudo em dia',pend?'warn':'')}
   </div>
-  <div class="tv2"><div class="tvp"><h2>Saldo projetado · 15 dias</h2>${vv?graf:'<div class="empty">Sem permissão de valores</div>'}</div>
-  <div class="tvp"><h2>Em trânsito</h2>${lst.length?`<table>${lst.map(g=>{const ch=g.chegada||prevChegada(g,g.neg),at=ch<TODAY;return`<tr class="${at?'bad':''}"><td><b>${h(g.neg.cod)}</b> · carga ${h(g.num)}</td><td>${h(respTxt(g))}</td><td class="n">${t_(+g.pesoOrig||0)}</td><td class="n">${at?'atrasado ':'chega '}${dt(ch).slice(0,5)}</td></tr>`}).join('')}</table>`:'<div class="empty">Nenhum caminhão em trânsito</div>'}</div></div>
-  <div class="tvp"><h2>Últimas ofertas e preços recebidos</h2>${ofs.length?`<table>${ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td>${x.tipo==='venda'?'Compra de':'Oferta de'} ${h(nm(S.produtos,x.prod))}</td><td>${h(x.parte||nm(S.parceiros||[],x.parteId)||'')}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td><td>${h(x.praca||[x.cidade,x.uf].filter(Boolean).join('/'))}</td></tr>`).join('')}</table>`:'<div class="empty">Sem ofertas registradas</div>'}</div>
-  <div class="tvf">Atualiza sozinho a cada minuto · ${dt(TODAY)}</div></div>`;
+  <div class="tvr3"><div class="tvp"><h2>Saldo projetado · 15 dias</h2>${vv?graf:'<div class="empty">Sem permissão de valores</div>'}</div>
+  <div class="tvp"><h2>Em trânsito</h2>${lst.length?`<table>${lst.map(g=>{const c=chg(g),at=c<TODAY;return`<tr class="${at?'bad':''}"><td><b>${h(g.neg.cod)}</b> · ${h(g.num)}</td><td>${h(respTxt(g))}</td><td class="n">${t_(+g.pesoOrig||0)}</td><td class="n">${at?'atrasado':'chega'} ${dt(c).slice(0,5)}</td></tr>`}).join('')}</table>`:'<div class="tvv">Nenhum caminhão em trânsito</div>'}</div>
+  <div class="tvp"><h2>Ofertas e preços recebidos</h2>${ofs.length?`<table>${ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td>${h(nm(S.produtos,x.prod))}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td></tr>`).join('')}</table>`:'<div class="tvv">Nenhuma oferta registrada</div>'}</div></div></div>`;
 }
 let tvT=null;
 function tvLigar(){clearInterval(tvT);if(ui.v!=='tv'){document.body.classList.remove('tv');return}document.body.classList.add('tv');
