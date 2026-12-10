@@ -27,6 +27,13 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 - Defeito achado e corrigido: Funrural da apuração usava base líquida de desconto de qualidade; o negócio usava base bruta. Unificado em bruto (peso carregado).
 - Desempenho com 150 cargas: telas ≤ ~110 ms; estado 0,5 MB.
 
+## Base oficial da Receita (RTC)
+- Clonados `calculadora-rtc-regime-regular` (API Java 25 + banco SQLite) e `calculadora-rtc-gerador-danfse` (Go, DANFSe de NFS-e).
+- Banco oficial gerado aplicando os 75 scripts flyway em SQLite (0 violações de FK) → `tools/gerar-base-rtc.py` → `public/rtc-base.js` (130 classificações do agro, 43 KB).
+- Motor usa a redução e o cClassTrib oficiais por NCM; tela Impostos mostra produtos × classificação; avisa diferimento 515001.
+- A API em si não foi instalada como serviço: exige Java 25 (ambiente tem 21) e o ERP roda em Firebase sem backend. Caminho futuro: rodar a API na máquina servidor e chamar `/regime-geral` para a apuração efetiva (cálculo no servidor).
+- DANFSe: só para NFS-e (serviço). Não se aplica a venda de mercadoria; relevante só se a Pronutre emitir nota de serviço (ex.: corretagem).
+
 ## Pendências (não corrigidas, exigem decisão ou ambiente)
 1. **Senha do keystore já está no histórico do Git.** Trocar a senha/keystore quebra a atualização do app Android já instalado; decidir entre manter (repositório privado) ou migrar o app. Confirmar que o repositório é privado.
 2. **Gravação concorrente (risco menor que o estimado):** cada carga, título e contrato é um documento próprio, então duas pessoas editando itens diferentes não se sobrescrevem. O risco que sobra é duas pessoas editarem o **mesmo** item ao mesmo tempo (última gravação vence), em especial as baixas de um mesmo contrato (lista `lanc` dentro do contrato). Mitigar com transação por documento.

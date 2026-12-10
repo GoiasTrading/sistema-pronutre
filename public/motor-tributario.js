@@ -39,14 +39,25 @@
     if (n) { const c = NCM_CLASSE.slice().sort((a, b) => b[0].length - a[0].length).find(([p]) => n.startsWith(p)); if (c) return c[1]; }
     return CAT_CLASSE[prod && prod.cat] || 'padrao';
   }
+  /* classificação OFICIAL (banco da calculadora RTC da Receita, recorte agro): NCM → cClassTrib, redução de CBS, anexo, diferimento */
+  function baseRtc() { return typeof RTC_BASE !== 'undefined' ? RTC_BASE : (typeof globalThis !== 'undefined' && globalThis.RTC_BASE) || null; }
+  function oficial(ncm, base) {
+    base = base || baseRtc(); const n = dig(ncm); if (!base || n.length < 4) return null;
+    const ok = base.itens.filter(i => n.startsWith(i.ncm) && !(i.exc || []).some(e => n.startsWith(e)));
+    if (!ok.length) return null;
+    const tam = Math.max(...ok.map(i => i.ncm.length)), top = ok.filter(i => i.ncm.length === tam);
+    const normal = top.filter(i => !i.difer), dif = top.filter(i => i.difer);
+    const p = (normal[0] || dif[0]);
+    return { cls: p.cls, desc: p.desc, red: p.red, anexo: p.anexo, fund: p.fund, difer: dif.length ? dif[0].cls : (p.difer ? p.cls : null), versao: base.versao, alternativas: [...new Set(normal.map(i => i.cls))] };
+  }
   function regraCbs(data) {
     const d = String(data || '').slice(0, 10);
     return REGRAS.find(r => r.tributo === 'cbs' && d >= r.de && (!r.ate || d <= r.ate)) || null;
   }
   /* alíquota efetiva (%) da CBS para uma classe na data */
-  function cbs(data, classe) {
+  function cbs(data, classe, of) {
     const r = regraCbs(data); if (!r) return { aliq: 0, cheia: 0, reducao: 0, regra: null, informativa: true, motivo: 'sem regra de CBS na data' };
-    const c = CLASSES[classe] || CLASSES.padrao;
+    const c0 = CLASSES[classe] || CLASSES.padrao, c = of && of.red != null ? { ...c0, reducao: of.red, fonte: `cClassTrib ${of.cls} (${of.desc}) — banco oficial RTC ${of.versao}` } : c0;
     const efetiva = r.informativa ? 0 : arred(r.aliqCheia * (1 - c.reducao / 100));
     return { aliq: efetiva, cheia: r.aliqCheia, reducao: c.reducao, regra: r.id, classe: CLASSES[classe] ? classe : 'padrao', fonte: c.fonte + ' · ' + r.fonte, informativa: !!r.informativa };
   }
@@ -58,12 +69,14 @@
   }
   /* sugestão de linhas de imposto para um contrato (o usuário confere e pode editar) */
   function sugerir(o) {
-    const cl = classeDe(o.prod), r = cbs(o.data, cl), linhas = [], avisos = [];
+    const cl = classeDe(o.prod), of = oficial(o.prod && o.prod.ncm), r = cbs(o.data, cl, of), linhas = [], avisos = [];
+    if (!of) avisos.push(baseRtc() ? 'NCM sem classificação no banco oficial RTC (ou NCM não informada no produto): usada a classe da categoria. Informe o NCM do produto e valide.' : 'Base oficial RTC não carregada: usada a classe da categoria.');
+    else if (of.difer) avisos.push(`cClassTrib ${of.difer} (LC 214 art. 138 §2): operação com insumo agropecuário pode estar sujeita a DIFERIMENTO da CBS. O sistema calcula como tributada com redução; confirmar com o contador se a CBS é recolhida na operação.`);
     const pf = dig(o.parteDoc).length === 11;
     if (r.informativa && r.regra) avisos.push('Em 2026 a CBS é só de teste (compensada com PIS/COFINS): nenhuma linha gerada.');
     else if (!r.regra) avisos.push('Sem regra de CBS para a data do contrato.');
     else if (o.tipoOp === 'compra' && pf) avisos.push('Fornecedor pessoa física (produtor rural não contribuinte): o crédito presumido de CBS ainda não está parametrizado — definir com o contador. Funrural sugerido abaixo.');
-    else if (r.aliq > 0) linhas.push({ nome: 'CBS', modo: '%', valor: r.aliq, regra: r.regra, mtv: VERSAO, classe: r.classe, fonte: r.fonte, estimado: true });
+    else if (r.aliq > 0) linhas.push({ nome: 'CBS', modo: '%', valor: r.aliq, regra: r.regra, mtv: VERSAO, classe: r.classe, fonte: r.fonte, estimado: true, cclass: of && of.cls, rtc: of && of.versao });
     if (o.tipoOp === 'compra' && pf) linhas.push({ nome: 'Funrural + RAT + Senar', modo: '%', valor: 1.5, regra: 'FUNRURAL-PJ', mtv: VERSAO, fonte: 'Lei 8.212/91 art. 25 e Lei 8.870/94 (1,2% + 0,1% + 0,2%) — conferir', estimado: true });
     const ic = icmsInterestadual(o.ufO, o.ufD);
     avisos.push(ic ? `ICMS: operação interestadual, alíquota de referência ${ic}%; diferimento/redução de base por UF não são calculados — lançar o ICMS à mão conforme a operação.` : 'ICMS: lançar à mão conforme a operação (interna ou com diferimento).');
@@ -80,5 +93,5 @@
     if (id === 'FUNRURAL-PJ') return 'Funrural + RAT + Senar 1,5% sobre compra de produtor pessoa física';
     const c = CLASSES[id.replace('CLASSE-', '')]; return c ? `${c.nome}: redução de ${c.reducao}% — ${c.fonte}` : id;
   }
-  return { VERSAO, CBS_CHEIA_2027, REGRAS, CLASSES, classeDe, regraCbs, cbs, icmsInterestadual, sugerir, pendentes, descreve, arred };
+  return { oficial, baseRtc, VERSAO, CBS_CHEIA_2027, REGRAS, CLASSES, classeDe, regraCbs, cbs, icmsInterestadual, sugerir, pendentes, descreve, arred };
 });

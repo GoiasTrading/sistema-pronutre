@@ -41,3 +41,29 @@ test('regras ficam pendentes até validação registrada', () => {
   const ok = Object.fromEntries(p.map(x => [x.id, { por: 'gestão', em: '2026-12-20' }]));
   assert.equal(MT.pendentes(ok).length, 0);
 });
+
+// ---- base oficial RTC (Receita Federal) ----
+const fs2 = require('node:fs'), vm2 = require('node:vm');
+const baseRtc = (() => { const c = { self: {} }; vm2.runInNewContext(fs2.readFileSync(__dirname + '/../public/rtc-base.js', 'utf8'), c); return c.self.RTC_BASE; })();
+test('base RTC: classificação oficial dos produtos da Pronutre', () => {
+  assert.ok(baseRtc.versao && baseRtc.itens.length > 50);
+  const of = n => MT.oficial(n, baseRtc);
+  assert.equal(of('2306.10.00').red, 60);       // torta/farelo de algodão: insumo agro (200038)
+  assert.equal(of('2304.00.10').red, 60);       // farelo de soja
+  assert.equal(of('1005.90.10').red, 60);       // milho
+  assert.equal(of('1201.90.00').red, 60);       // soja
+  assert.equal(of('1512.21.00').red, 60);       // óleo de algodão
+  assert.equal(of('0713.33.19').red, 100);      // feijão: cesta básica
+  assert.equal(of('0713.33.19').cls, '200003');
+  assert.equal(of('1006.20.00').red, 100);      // arroz: exceção do capítulo 10 vira cesta
+  assert.equal(of('8703.21.00'), null);         // fora do recorte
+  assert.ok(of('2306.10.00').difer);            // diferimento sinalizado (515001)
+});
+test('base RTC: sugerir usa redução oficial e avisa diferimento', () => {
+  globalThis.RTC_BASE = baseRtc;
+  const r = MT.sugerir({ data: '2027-02-01', prod: { ncm: '2306.10.00', cat: 'Farelo' }, tipoOp: 'venda', parteDoc: '12345678000190' });
+  assert.equal(r.linhas[0].valor, 4.48); assert.equal(r.linhas[0].cclass, '200038'); assert.match(r.avisos.join(' '), /DIFERIMENTO/);
+  const f = MT.sugerir({ data: '2027-02-01', prod: { ncm: '0713.33.19', cat: 'Grão (saca 60 kg)' }, tipoOp: 'venda', parteDoc: '12345678000190' });
+  assert.equal(f.linhas.length, 0);             // 100% de redução → sem CBS
+  delete globalThis.RTC_BASE;
+});

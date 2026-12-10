@@ -19,6 +19,11 @@ Marque cada item. Os itens 1–6 são os únicos que dependem de você ou do com
 - PF produtor: sem crédito de CBS (crédito presumido não parametrizado) + Funrural 1,5%. Confirmar.
 - Valores são **estimativa**; a apuração efetiva vem do XML da NF (quando importado).
 
+- **Base oficial da Receita (RTC)** carregada em `public/rtc-base.js` (V0074, 26/11/2026, recorte agro). Atualizar quando a Receita publicar versão nova: clonar `ReceitaFederal/calculadora-rtc-regime-regular` e rodar `python3 tools/gerar-base-rtc.py <pasta>`; depois publicar.
+- A base oficial **confirmou** as reduções (farelo/torta/linter/grãos/óleos 60%; feijão 100%). Ela **não traz** a alíquota cheia de CBS 2027: o 11,2% segue sendo premissa.
+- **Diferimento (cClassTrib 515001):** farelo, torta, grãos e linter aparecem como possíveis operações com CBS diferida (LC 214 art. 138 §2). O sistema calcula como tributada com redução e avisa; o contador decide. Pode mudar o caixa do mês.
+- Informe o **NCM** em cada produto: sem NCM o motor cai na classe da categoria.
+
 ## Cadastros iniciais (Cadastros / Configurações)
 Filiais, usuários reais (cada um faz o "Primeiro acesso"), matriz de acessos, contas bancárias (1 ou 2), saldo inicial, tabelas de desconto por produto, alíquota de CBS do frete (padrão 11,2%), produtos e parceiros. O sistema já começa zerado (sem dados de exemplo).
 
