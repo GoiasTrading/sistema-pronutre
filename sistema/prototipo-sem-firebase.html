@@ -100,6 +100,7 @@ body.tv{background:#040504!important;overflow:hidden}body.tv header.top,body.tv 
 .tvp h2{font-size:clamp(12px,1vw,22px);color:#3ddc84;margin:0 0 .8vh;font-weight:600;display:flex;gap:.6vw;align-items:center;text-transform:uppercase;letter-spacing:.08em}.tvp h2 i{font-style:normal;background:#3ddc84;color:#04120a;border-radius:99px;padding:0 .6vw;font-size:.9em;letter-spacing:0}
 .tvp table{width:100%;font-size:clamp(12px,1vw,21px);border-collapse:collapse}.tvp td,.tvp th{padding:.55vh .3vw;border-bottom:1px solid #16241b;white-space:nowrap;text-align:left;font-weight:400}.tvp th{color:#7fae8d;font-size:.78em;font-weight:400}.tvp td.tx{overflow:hidden;text-overflow:ellipsis;max-width:7vw}.tvp td.n,.tvp th.n{text-align:right;font-family:var(--num);font-size:1.06em}.tvp tr.bad{color:#ff8a78}.tvp tr.tot td{border-top:1px solid #3ddc84}.tvp .neg{color:#ff8a78}.tvp .pos{color:#3ddc84}.tvp .warn{color:#f0c866}
 .tvg{width:100%;height:11vh;margin-top:.6vh}.tvv{color:#4f6a58;font-size:clamp(13px,1vw,21px);padding:1.5vh 0;text-align:center}.tvm{color:#7fae8d;font-size:clamp(11px,.85vw,17px);padding-top:.4vh}
+@media (max-width:900px){.tv{height:auto;overflow:visible;display:block}.tv>*{margin-bottom:1.2vh}body.tv,body.tv main{overflow:auto}.tvr1{grid-template-columns:repeat(2,1fr)}.tv3{grid-template-columns:1fr}.tvk b{font-size:26px}.tvk span,.tvk>small{font-size:12px}.tvp h2{font-size:14px}.tvp table{font-size:14px}.tvp td.tx{max-width:30vw}.tvd{font-size:14px}.tvc #tvClock{font-size:24px}.tvh img{height:36px}}
 nav.mods .ghd{display:flex;align-items:center;justify-content:space-between;color:#fff;opacity:.9;font-family:var(--display);font-weight:600;font-size:17px;padding:11px 22px;cursor:pointer;user-select:none}nav.mods .ghd:hover{background:rgba(255,255,255,.07)}nav.mods .ghd::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin-top:-3px}nav.mods .ghd.ab::after{transform:rotate(-135deg);margin-top:3px}nav.mods .ghd.cur{box-shadow:inset 4px 0 0 var(--brand2)}
 nav.mods a.gi{padding:8px 22px 8px 40px;font-size:15px;opacity:.72;border-left:1px solid rgba(255,255,255,.12);margin-left:26px;padding-left:16px}nav.mods a.gi.on{opacity:1;box-shadow:none;background:rgba(255,255,255,.12)}nav.mods a.gi.gcol{display:none}
 .subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
@@ -597,7 +598,7 @@ function vTv(){
   const graf=`<svg viewBox="0 0 ${W} ${Hh}" class="tvg" preserveAspectRatio="none"><line x1="20" x2="${W-20}" y1="${y0}" y2="${y0}" stroke="#ffffff40" stroke-dasharray="4 4"/><polygon points="${X(0)},${y0} ${pts} ${X(14)},${y0}" fill="${cor}" opacity=".18"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="4" stroke-linejoin="round"/></svg>`;
   const pend=pendentes().length+tkLista().length;
   const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||'&nbsp;'}</small></div>`;
-  const ofs=[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,4);
+  const ofs=nivel('mercado')<1?[]:[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,4);
   const tbl=(l,rows,vazio)=>rows.length?`<table>${rows.join('')}</table>`:`<div class="tvv">${vazio}</div>`;
   const rowC=g=>{const c=chg(g),at=c<TODAY;return`<tr class="${at?'bad':''}"><td><b>${h(g.neg.cod.slice(-4))}</b>·${h(g.num)}</td><td class="tx">${h(respTxt(g))}</td><td class="n">${t_(+g.pesoOrig||0)}</td><td class="n">${at?'atras. ':''}${dt(c).slice(0,5)}</td></tr>`};
   const rowK=g=>`<tr><td><b>${h(g.neg.cod.slice(-4))}</b>·${h(g.num)}</td><td class="tx">${h(respTxt(g))}</td><td class="n">${g.status==='Carregando'?'carregando':'a caminho'}</td><td class="n">${dt(g.data).slice(0,5)}</td></tr>`;
@@ -630,9 +631,9 @@ function vTv(){
      <tr class="tot"><td><b>Valor em aberto</b></td><td class="n"><b>${M(rc.val)}</b></td><td class="n"><b>${M(rv.val)}</b></td></tr></tbody></table></div>
    </div>
    <div class="tvcol">
-    <div class="tvp"><h2>Impostos do mês · ${mes.slice(5)}/${mes.slice(0,4)}</h2><table>${imp('ICMS',R.icms)}${imp('CBS',R.cbs)}<tr><td>Funrural retido</td><td class="n ${R.fun.ret?'neg':''}">${M(R.fun.ret)}</td></tr><tr class="tot"><td><b>Total a recolher</b></td><td class="n"><b>${M(tot)}</b></td></tr></table></div>
+    ${nivel('imp')<1?'':`<div class="tvp"><h2>Impostos do mês · ${mes.slice(5)}/${mes.slice(0,4)}</h2><table>${imp('ICMS',R.icms)}${imp('CBS',R.cbs)}<tr><td>Funrural retido</td><td class="n ${R.fun.ret?'neg':''}">${M(R.fun.ret)}</td></tr><tr class="tot"><td><b>Total a recolher</b></td><td class="n"><b>${M(tot)}</b></td></tr></table></div>`}
     <div class="tvp"><h2>Caixa · 7 dias</h2><table><tr><td>A pagar</td><td class="n">${M(sum(pr('s'),x=>x.v))}</td><td class="n ${pg('s').length?'neg':''}">venc. ${M(sum(pg('s'),x=>x.v))}</td></tr><tr><td>A receber</td><td class="n">${M(sum(pr('e'),x=>x.v))}</td><td class="n ${pg('e').length?'warn':''}">venc. ${M(sum(pg('e'),x=>x.v))}</td></tr></table>${vv?graf:''}</div>
-    <div class="tvp"><h2>Ofertas e preços recebidos</h2>${tbl('',ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td class="tx">${h(nm(S.produtos,x.prod))}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td></tr>`),'Nenhuma oferta registrada')}</div>
+    ${nivel('mercado')<1?'':`<div class="tvp"><h2>Ofertas e preços recebidos</h2>${tbl('',ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td class="tx">${h(nm(S.produtos,x.prod))}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td></tr>`),'Nenhuma oferta registrada')}</div>`}
    </div>
   </div></div>`;
 }
