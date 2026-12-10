@@ -4,3 +4,4 @@ node_modules/
 .firebase/
 __pycache__/
 *.pyc
+dist/
