@@ -76,8 +76,14 @@ jobs:
         run: |
           python3 - <<'PY'
           import csv, io, json, urllib.request
+          import time
           def get(u):
-              with urllib.request.urlopen(u, timeout=60) as r: return r.read().decode("utf-8")
+              for t in range(4):
+                  try:
+                      with urllib.request.urlopen(u, timeout=60) as r: return r.read().decode("utf-8")
+                  except Exception as e:
+                      print("tentativa", t + 1, "falhou:", e); time.sleep(5 * (t + 1))
+              raise RuntimeError("sem resposta de " + u)
           d = {}
           try:
               base = "https://raw.githubusercontent.com/kelvins/municipios-brasileiros/main/csv/"
