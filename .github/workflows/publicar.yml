@@ -29,6 +29,8 @@ jobs:
         run: node --test tests/calculos.test.js
       - name: Conferir o programa do computador servidor
         run: python3 -m py_compile computador-servidor/servidor_pronutre.py
+      - name: Teste da restauração do servidor (contra um Firestore de mentira)
+        run: python3 -m unittest tests.test_restaurar
       - name: Teste de fumaça (abre todas as telas num navegador)
         run: |
           pip install playwright >/dev/null

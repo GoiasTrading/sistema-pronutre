@@ -18,6 +18,7 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 | 5 | Contrato com pagamentos lançados podia ser excluído | Exclusão bloqueada: estornar ou cancelar |
 | 6 | `__pycache__` versionado | Removido + `.gitignore` |
 | 7 | CI só conferia sintaxe | Agora também roda os testes de cálculo, o teste de fumaça e compila o programa do servidor |
+| 9 | Havia cópia de segurança, mas **nenhuma forma de restaurar** | Novo `computador-servidor/restaurar.py` (simula por padrão, nunca apaga, recria o que falta). Testado contra um Firestore de mentira (`tests/test_restaurar.py`, no CI) |
 | 8 | **Restauração por texto colado no sistema em uso** substituía e apagava os dados de todos (o sincronizador apaga no Firebase o que some da tela) | Bloqueada quando está no Firebase; a tela de cópia de segurança passa a explicar e só oferece copiar |
 
 ## Pendências (não corrigidas, exigem decisão ou ambiente)
@@ -26,4 +27,4 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 3. **Regras e cálculos só no navegador:** o plano Spark não tem Cloud Functions. Saldos, alocação e aprovações não são validados no servidor. Plano Blaze + Functions.
 4. **Regras do Firestore não testadas** (sem emulador neste ambiente). Testar com o emulador antes de publicar.
 5. Não implementados (diretrizes): motor tributário versionado e CBS/IBS, conferência automática contrato × NF × financeiro, alçadas de aprovação, posição comercial e marcação a mercado, aditivos/versões de contrato, CIOT/CT-e/MDF-e/piso ANTT, OFX, multi-CNPJ.
-6. Backup: restauração nunca testada (servidor no PC, HD externo).
+6. Backup: a restauração agora existe e é testada com banco simulado, mas falta o **ensaio real** no PC servidor (simular, depois restaurar uma coleção de teste) antes de janeiro.

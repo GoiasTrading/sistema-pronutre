@@ -1,0 +1,24 @@
+# Roteiro para entrar em operação (primeira semana de janeiro/2027)
+
+Marque cada item. Os itens 1–6 são os únicos que dependem de você ou do computador; o resto do sistema já está pronto e testado.
+
+## Antes de publicar
+1. Criar o segredo **KS_PASS** no GitHub (Settings › Secrets and variables › Actions) com a senha do keystore do Android. Confirmar que o repositório é **privado**.
+2. **Testar as regras do Firestore no emulador** (`firebase emulators:start --only firestore`) com um usuário de cada papel (Gestão, Comercial, Financeiro, Logística, Operacional, Diretoria, Servidor): conferir que cada um lê e grava só o que a matriz de acessos permite. Só então publicar o PR.
+3. **Passar o Firebase para o plano Blaze** (com alerta de orçamento, por exemplo R$ 50/mês). No plano gratuito (Spark) a cota de leituras do Firestore é de 50 mil por dia; com ~100 pessoas, tempo real e histórico carregado a cada login, a cota pode estourar no meio da operação e o sistema para. Conferir a cota atual no console.
+
+## No computador servidor
+4. Instalar conforme `computador-servidor/LEIA-ME.txt` (usuário Servidor, config.ini, Tailscale, HD marcado).
+5. **Ensaio de restauração** (uma vez): rodar `python restaurar.py --dia <ontem>` (simulação) e conferir que mostra tudo "igual". Depois apagar um registro de teste no ERP e recriá-lo com `--aplicar --confirmo`.
+6. Deixar o PC ligado e sem suspensão; conferir o log em `logs\servidor.log` no primeiro dia.
+
+## Cadastros iniciais (Cadastros / Configurações)
+Filiais, usuários reais (cada um faz o "Primeiro acesso"), matriz de acessos, contas bancárias (1 ou 2), saldo inicial, tabelas de desconto por produto, alíquotas de PIS/COFINS, produtos e parceiros. O sistema já começa zerado (sem dados de exemplo).
+
+## Piloto de 30 a 60 dias, em paralelo com o Excel
+- Todo dia: comparar o resultado de cada negócio no ERP com o Excel.
+- **Critério para desligar o Excel:** 30 dias seguidos sem divergência de resultado por negócio acima de 0,5%, nenhuma NF ou ticket duplicado, saldo bancário conferido todo dia, backup restaurado com sucesso uma vez.
+- Treinar cada papel com os manuais em `/manuais` (PDF por módulo).
+
+## Depois da entrada em operação (ondas)
+Motor tributário versionado e CBS/IBS; conferência automática contrato × NF × financeiro; alçadas de aprovação por valor e margem; posição comercial e marcação a mercado; aditivos e versões de contrato; CIOT/CT-e/MDF-e/piso ANTT; conciliação por OFX; mais de um CNPJ.
