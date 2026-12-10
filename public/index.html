@@ -253,6 +253,10 @@ window.OWNER='sistemas@pronutre.com.br'; /* e-mail do primeiro usuário (Gestão
 window.__startApp=function(FB){
 const KEY='pronutre-erp-v5';
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+const docOk=s=>{const d=String(s||'').replace(/\D/g,'');if(/^(\d)\1+$/.test(d))return false;
+  if(d.length===11){const f=n=>{let t=0;for(let i=0;i<n;i++)t+=+d[i]*(n+1-i);const r=t*10%11;return r===10?0:r};return f(9)===+d[9]&&f(10)===+d[10]}
+  if(d.length===14){const f=n=>{let t=0,p=n-7;for(let i=0;i<n;i++){t+=+d[i]*p--;if(p<2)p=9}const r=t%11;return r<2?0:11-r};return f(12)===+d[12]&&f(13)===+d[13]}
+  return false};
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=(v,d=0)=>(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1322,6 +1326,9 @@ const descG=({g,n})=>`carga ${g.num} do ${n.cod} (placa ${placaG(g)||'—'}, ${d
 const ABERTA=g=>!['Entregue','Cancelada'].includes(g.status);
 const keyTk=(g,k)=>k+'|'+normB(g['tk'+k])+'|'+normB(g['bal'+k]);
 function checaCarga(g,n){const er=[],tk=[];
+  if(g.status==='Cancelada'){const ant=by(S.negocios,n.id)?.cargas.find(y=>y.id===g.id);if(ant&&CARREG.includes(ant.status)){
+    if(ant.adPago||ant.fretePago)er.push('Esta carga já teve frete pago (adiantamento ou saldo). Estorne esses pagamentos antes de cancelar.');
+    [by(S.contratos,ant.compra),by(S.contratos,ant.venda)].filter(Boolean).forEach(c=>{const m=cm(c),v=kgFin(ant,c)*(+c.preco||0),antes=m.pago-m.vDone,depois=m.pago-(m.vDone-v);if(antes<=1&&depois>1)er.push(`${c.tipo==='venda'?'Cliente já pagou':'Fornecedor já foi pago'} R$ ${num(depois,2)} a mais do que ficaria ${c.tipo==='venda'?'entregue':'carregado'} sem esta carga (${c.cod}). Estorne a baixa ou acerte o valor antes de cancelar.`)})}}
   if(!g.mot)er.push('Escolha o motorista e o caminhão: a carga é aberta quando o caminhão é escalado.');
   if(CARREG.includes(g.status)){const f=[];if(!(+g.pesoOrig))f.push('peso no carregamento');if(!g.tkC)f.push('número do ticket de carregamento');if(!temDoc(g,'Ticket de carregamento'))f.push('anexo do ticket de carregamento');if(!g.nfC)f.push('número da NF de compra');if(!temDoc(g,'NF de compra')&&!g.xmlC)f.push('anexo da NF de compra (PDF, foto ou XML)');if(f.length)er.push(`Para "${g.status}" falta: ${f.join(', ')}.`)}
   if(g.status==='Entregue'){const f=[];if(!(+g.pesoDest))f.push('peso na descarga');if(!g.tkD)f.push('número do ticket de descarga');if(!temDoc(g,'Ticket de descarga'))f.push('anexo do ticket de descarga');if(!g.nfV)f.push('número da NF de venda');if(!temDoc(g,'NF de venda')&&!g.xmlV)f.push('anexo da NF de venda (PDF, foto ou XML)');if(f.length)er.push(`Para "Entregue" falta: ${f.join(', ')}.`)}
@@ -1422,6 +1429,11 @@ function baixaModal(x){const pg=x.tipo==='s';
     let comp=null;if(f){const id=uid();try{await fPut(id,f)}catch(e){return aviso('Este navegador não permitiu guardar o arquivo.')}comp={id:uid(),cat:'Comprovante',nome:f.name,tam:f.size,tipo:f.type,data:TODAY,fileId:id}}
     M.innerHTML='';aplicaBaixa(x,{data:d,valor:v,forma:fo,comp,conta:kc})}}
 function aplicaBaixa(x,b){if(!(+b.valor>0))return toast('Informe um valor maior que zero.');
+  if(+b.valor>1e9)return toast('Valor fora do limite (acima de R$ 1 bilhão): confira a digitação.');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(b.data||'')||isNaN(new Date(b.data)))return toast('Data inválida.');
+  if(b.data>TODAY)return toast('A data da baixa não pode ser futura: baixa é pagamento/recebimento já realizado.');
+  if(b.conta&&!by(S.contas,b.conta))return toast('Conta bancária não encontrada.');
+  if(!b.conta&&contasAt().length)return toast('Escolha a conta bancária.');
   if(x.kind==='tit'){const t0=by(S.titulos,x.tid);if(t0?.baixa)return toast('Este título já foi baixado. Estorne a baixa antes de lançar outra.');if(t0&&b.valor>(+t0.valor||0)+0.005)return toast('O valor da baixa é maior que o valor do título.')}
   const q=new Date().toISOString(),txt=`${x.tipo==='s'?'Pagou':'Recebeu'} ${brl(b.valor)} em ${dt(b.data)}${b.forma?' · '+b.forma:''}${b.comp?' · comprovante':''}`;
   if(x.kind==='ctr'){const c=by(S.contratos,x.ref);if(!c)return;c.lanc=[...(c.lanc||[]),{id:uid(),data:b.data,valor:b.valor,obs:'Baixa'+(b.forma?' · '+b.forma:''),comp:b.comp,por:S.user,conta:b.conta}];c.hist=[...(c.hist||[]),{q,u:S.user,m:[txt]}]}
@@ -2036,7 +2048,7 @@ function vFluxo(){const fil=fx2.fil||undefined,ks=contasAt().filter(k=>!fil||k.f
 /* ---------- minhas pendências ---------- */
 function pendencias(){const p=curU()?.papel,G=gestao(),ap=APROVA.includes(p),L=[];
   if(ap){const a=pendentes().length,t=tkLista().length,e=CTS().filter(prontoEnc).length;if(a)L.push(['Contratos/negócios para aprovar',a,'aprov']);if(t)L.push(['Tickets repetidos para autorizar',t,'aprov']);if(e)L.push(['Contratos prontos para encerrar',e,'aprov'])}
-  if(G||nivel('fin')>=2){confPend().forEach(x=>L.push([`Conferência bancária da ${x.turno} · ${x.conta}`,'!','fin:bancos']));const v=fluxo().filter(x=>!x.est&&x.d<TODAY).length,c=comissoes().filter(x=>!x.pg&&x.ok).length;if(v)L.push(['Títulos vencidos sem baixa',v,'fin:pagar']);{const cv=Object.values(credMapa()).filter(y=>y.maxAt>(+S.cfg.credDias||0)).length;if(cv)L.push(['Clientes com recebimento em atraso',cv,'fin:cobranca'])}if(c)L.push(['Comissões liberadas para pagar',c,'fin:comissoes'])}
+  if(G||nivel('fin')>=2){confPend().forEach(x=>L.push([`Conferência bancária da ${x.turno} · ${x.conta}`,'!','fin:bancos']));const v=fluxo().filter(x=>!x.est&&x.d<TODAY).length,c=comissoes().filter(x=>!x.pg&&x.ok).length;if(v)L.push(['Títulos vencidos sem baixa',v,'fin:pagar']);{const dc=CTS().filter(c=>{if(!(+c.volKg))return false;const m=cm(c);if(!m.cargas.length||m.cargas.some(g=>ABERTA(g))||Math.abs(m.saldoDone)<=1)return false;const ult=m.cargas.map(g=>g.dataEnt||g.data||'').sort().pop();return !ult||addD(ult,(+c.pag?.dias||0)+3)<TODAY}).length;if(dc)L.push(['Contratos com diferença entre pago/recebido e entregue',dc,'contratos'])}{const cv=Object.values(credMapa()).filter(y=>y.maxAt>(+S.cfg.credDias||0)).length;if(cv)L.push(['Clientes com recebimento em atraso',cv,'fin:cobranca'])}if(c)L.push(['Comissões liberadas para pagar',c,'fin:comissoes'])}
   if(G||['Logística','Operacional'].includes(p)){const gs=allCargasF(),at=gs.filter(g=>TRANS.includes(g.status)&&!g.chegada&&prevChegada(g,g.neg)<TODAY).length,fa=gs.filter(g=>CARREG.includes(g.status)&&(!g.tkC||!temDoc(g,'Ticket de carregamento')||!g.nfC)).length,ng=gs.filter(g=>(g.tkAut||[]).some(a=>a.st==='negado'&&a.key===keyTk(g,a.k))).length;
     if(at)L.push(['Caminhões atrasados',at,'cargas']);if(fa)L.push(['Cargas com ticket ou NF faltando',fa,'cargas']);if(ng)L.push(['Tickets negados para corrigir',ng,'cargas'])}
   {const dv=docsVenc();if(dv.length&&(G||nivel('cadastros')>=1))L.push([`Documentos vencidos ou vencendo (${dv.filter(x=>x.venc).length} vencidos)`,dv.length,'cadastros'])}
@@ -2138,7 +2150,7 @@ document.addEventListener('click',e=>{
   if(ds.cad){ui.cad=ds.cad;ui.cadEdit=null;saveUi();render();return}
   if(ds.ce){ui.cadEdit=structuredClone(by(S[d.k],ds.ce));if(d.k==='parceiros')ui.cadEdit._locs=structuredClone(S.locais.filter(l=>l.parc===ds.ce));render();scrollTo(0,0);return}
   if(ds.cd){const id=ds.cd;if(emUso(d.k,id))return aviso('Este cadastro está em uso e não pode ser excluído.');if(d.k==='parceiros'&&S.locais.some(l=>l.parc===id&&S.contratos.some(c=>c.local===l.id)))return aviso('Um local deste parceiro está em uso em contratos.');ask('Excluir este cadastro?'+(d.k==='parceiros'?' Os locais dele também serão excluídos.':''),()=>{logA('exc','Excluiu cadastro',nm(S[d.k],id)==='—'?(by(S[d.k],id)?.placa||id):nm(S[d.k],id),d.t||d.k,id);S[d.k]=S[d.k].filter(x=>x.id!==id);if(d.k==='parceiros')S.locais=S.locais.filter(l=>l.parc!==id);save();render()});return}
-  const GUARD={novaCot:'cot',novo:'contratos',salvar:'contratos',excluir:'contratos',addL:'contratos',novoN:'negocios',salvarN:'negocios',excluirN:'negocios',linkC:'negocios',linkV:'negocios',addRota:'negocios',simFechar:'negocios',salvarG:'cargas',importar:'backup',limpar:'backup'};
+  const GUARD={accReset:'config',simSalvar:'calc',novaCot:'cot',novo:'contratos',salvar:'contratos',excluir:'contratos',addL:'contratos',novoN:'negocios',salvarN:'negocios',excluirN:'negocios',linkC:'negocios',linkV:'negocios',addRota:'negocios',simFechar:'negocios',salvarG:'cargas',importar:'backup',limpar:'backup'};
   if(a&&GUARD[a]&&nivel(GUARD[a])<2)return toast('Seu perfil não permite esta ação.');
   if((a==='cadNew'||a==='cadSave')&&!podeCad())return toast('Seu perfil não permite alterar este cadastro.');
   if(['novaG','novaGsel','pickOk','excluirG'].includes(a)&&!criaCarga())return toast('Cargas são abertas pela logística ou pela gestão.');
@@ -2163,7 +2175,8 @@ document.addEventListener('click',e=>{
     if(!c.prod)return aviso('Selecione o produto.');if(!c.parte)return aviso(c.tipo==='venda'?'Selecione o cliente.':'Selecione o fornecedor.');
     const al=alocado(c.id);if(al>c.volKg+1)return aviso(`Este contrato tem ${t_(al)} ligados a negócios; o volume não pode ficar abaixo disso.`);
     {const cr=credCheck(c);if(cr&&!c.credLib){c.credBloq=S.cfg.credModo==='bloqueio';aviso('Crédito: '+cr.txt+(c.credBloq?'. O contrato foi salvo e só a Gestão aprova (liberação de crédito).':'. Contrato salvo com alerta.'))}else if(!cr)c.credBloq=false}
-    commit(S.contratos,c);ui.draft=null;render();break}
+    {const o=by(S.contratos,c.id),mm=o?cm(o):null;if(o&&mm&&mm.cargas.some(g=>CARREG.includes(g.status))&&(+o.preco!==+c.preco)&&!c._okPreco){return ask(`Este contrato já tem ${mm.cargas.filter(g=>CARREG.includes(g.status)).length} carga(s) carregada(s). Mudar o preço de ${brl(o.preco)} para ${brl(c.preco)} altera o resultado e o saldo de tudo que já foi carregado/pago, retroativamente. Confirmar?`,()=>{c._okPreco=true;document.querySelector('[data-a="salvar"]')?.click()})}}
+    delete c._okPreco;commit(S.contratos,c);ui.draft=null;render();break}
   case 'excluir':{const c=ui.draft;if(S.negocios.some(n=>[...n.compras,...n.vendas].some(x=>x.cid===c.id)))return aviso('Este contrato está ligado a um negócio. Desligue-o do negócio ou mude o status para Cancelado.');
     if((c.lanc||[]).length)return aviso('Este contrato tem pagamentos ou recebimentos lançados. Estorne as baixas ou mude o status para Cancelado.');
     ask(`Excluir o contrato ${c.cod}? Prefira mudar o status para Cancelado, que mantém o histórico.`,()=>{S.contratos=S.contratos.filter(x=>x.id!==c.id);logA('exc','Excluiu contrato',c.cod,pn(c.parte),c.id);save();ui.draft=null;render()});break}
@@ -2213,7 +2226,9 @@ document.addEventListener('click',e=>{
   case 'cadNew':ui.cadEdit={...d.mk(),...d.preset};if(d.k==='parceiros')ui.cadEdit._locs=[];render();break;
   case 'addLoc':{const x=ui.cadEdit;x._locs.push({...L0(),parc:x.id,orig:!!x.forn||!x.cli,dest:!!x.cli&&!x.forn,cidade:x.cidade,uf:x.uf});render();break}
   case 'cadCancel':ui.cadEdit=null;render();break;
-  case 'cadSave':{const x=ui.cadEdit;if(['parceiros','locais'].includes(d.k)){const old=(S[d.k]||[]).find(o=>o.id===x.id);if(old&&temCoord(old)&&(old.cidade!==x.cidade||old.uf!==x.uf)&&old.lat===x.lat&&old.lon===x.lon){x.lat='';x.lon=''}setTimeout(()=>geoPreencher(d.k,x.id),400)}
+  case 'cadSave':{const x=ui.cadEdit;
+    {const dc=d.k==='parceiros'?x.doc:d.k==='motoristas'?x.cpf:'',dd=String(dc||'').replace(/\D/g,''),old=(S[d.k]||[]).find(o=>o.id===x.id),mudou=!old||String(old.doc??old.cpf??'').replace(/\D/g,'')!==dd;
+     if(dd&&mudou){if(!docOk(dd))return aviso('CPF/CNPJ inválido (dígitos verificadores não conferem). Confira o número.');if(d.k==='parceiros'){const du=S.parceiros.find(o=>o.id!==x.id&&String(o.doc||'').replace(/\D/g,'')===dd);if(du)return aviso(`Já existe um cadastro com este CPF/CNPJ: ${du.nome}. Use o cadastro existente (um parceiro pode ser cliente, fornecedor e transportador ao mesmo tempo).`)}}}if(['parceiros','locais'].includes(d.k)){const old=(S[d.k]||[]).find(o=>o.id===x.id);if(old&&temCoord(old)&&(old.cidade!==x.cidade||old.uf!==x.uf)&&old.lat===x.lat&&old.lon===x.lon){x.lat='';x.lon=''}setTimeout(()=>geoPreencher(d.k,x.id),400)}
     if(d.k==='usuarios'&&FB){x.email=String(x.email||'').trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(x.email))return aviso('Informe o e-mail de login da pessoa.');if(S.usuarios.some(u=>u.id!==x.id&&(u.email||'').toLowerCase()===x.email))return aviso('Já existe usuário com este e-mail.')}
     if(!String(x.nome||x.placa||'').trim())return aviso(d.k==='veiculos'?'Informe a placa.':'Informe o nome.');
     if(d.k==='parceiros'&&!x.cli&&!x.forn&&!x.transp)return aviso('Marque pelo menos um papel: cliente, fornecedor ou transportadora.');

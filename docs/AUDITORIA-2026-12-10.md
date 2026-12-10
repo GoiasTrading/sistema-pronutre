@@ -34,6 +34,16 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 - A API em si não foi instalada como serviço: exige Java 25 (ambiente tem 21) e o ERP roda em Firebase sem backend. Caminho futuro: rodar a API na máquina servidor e chamar `/regime-geral` para a apuração efetiva (cálculo no servidor).
 - DANFSe: só para NFS-e (serviço). Não se aplica a venda de mercadoria; relevante só se a Pronutre emitir nota de serviço (ex.: corretagem).
 
+## Exploração adversarial (tests/exploracao.py)
+Falhas achadas e corrigidas:
+- Carga já carregada podia ser cancelada com frete ou fornecedor já pago, sem aviso → agora bloqueia até estornar.
+- Edição de peso/cancelamento depois da baixa deixava saldo diferente do contrato sem alerta → nova pendência "Contratos com diferença entre pago/recebido e entregue" (após o prazo de recebimento).
+- Mudar o preço de contrato com carga carregada regravava o passado sem perguntar → pede confirmação.
+- Baixa aceitava data futura, data inválida, valor acima de R$ 1 bi, conta inexistente e baixa sem conta → recusados.
+- Cadastro aceitava CNPJ/CPF inválido e CNPJ duplicado (contra o princípio de cadastro único) → valida dígitos e recusa duplicado.
+- `accReset` (restaurar acessos) e `simSalvar` sem guarda de perfil no despachante → guardados.
+Conferido sem falha: HTML injetado em nomes (escapado em todas as telas), arredondamento, tamanho dos documentos (≈300 B por lançamento: contrato aguenta milhares de cargas).
+
 ## Pendências (não corrigidas, exigem decisão ou ambiente)
 1. **Senha do keystore já está no histórico do Git.** Trocar a senha/keystore quebra a atualização do app Android já instalado; decidir entre manter (repositório privado) ou migrar o app. Confirmar que o repositório é privado.
 2. **Gravação concorrente (risco menor que o estimado):** cada carga, título e contrato é um documento próprio, então duas pessoas editando itens diferentes não se sobrescrevem. O risco que sobra é duas pessoas editarem o **mesmo** item ao mesmo tempo (última gravação vence), em especial as baixas de um mesmo contrato (lista `lanc` dentro do contrato). Mitigar com transação por documento.

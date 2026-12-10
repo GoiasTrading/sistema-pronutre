@@ -36,6 +36,7 @@ jobs:
           pip install playwright >/dev/null
           CHROME=$(which google-chrome) python3 tests/fumaca.py
           CHROME=$(which google-chrome) python3 tests/simulacao_30dias.py
+          CHROME=$(which google-chrome) python3 tests/exploracao.py
 
   teste:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
