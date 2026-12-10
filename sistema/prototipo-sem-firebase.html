@@ -71,6 +71,8 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .b.p,button.b.p{background:var(--accent);border-color:var(--accent);color:#fff}
 .b.p:hover,button.b.p:hover{background:var(--accent-hover)}
 .kpi b{letter-spacing:-.01em}
+.ibar{height:5px;border-radius:3px;background:rgba(190,60,40,.35);margin:2px 0 6px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--brand2,#4a9)}
+.kpi span:last-child{overflow-wrap:anywhere}
 .hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#1e4a2e 0%,#245a38 60%,#1e4a2e 100%);color:#f4f0e6;border-radius:14px;padding:22px 24px;margin-bottom:16px;box-shadow:0 8px 24px rgba(30,74,46,.18)}
 .hero h1{margin:0;font-family:var(--display);font-size:28px;color:#fff}.hero h1::after{display:none!important}
 .hero p{margin:6px 0 0;color:#e8e1cf;opacity:.9}.hero .gold{color:#d4a443;font-weight:700}
@@ -87,6 +89,18 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .lgerr{background:#fbe9e7;color:#8b1d12;border-radius:8px;padding:8px 10px;font-size:14px}.lgmsg{color:#5f675b;font-size:14px}
 /* cabeçalho de tela, abas, barra de busca */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
+.tv{color:#eaf3ec;font-family:var(--body);min-height:100vh}
+body.tv{background:#0f2418!important}body.tv header.top,body.tv nav.mods,body.tv .subtabs,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2vh 2.2vw}
+.tvh{display:flex;justify-content:space-between;align-items:center;font-size:clamp(20px,2.2vw,44px);margin-bottom:2vh}.tvh #tvClock{font-family:var(--num);font-size:1.4em;margin-right:1vw}
+.tvg4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2vw;margin-bottom:2vh}
+.tvk{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;border-left:6px solid #6cc68a}.tvk.bad{border-color:#e0705a;background:#3a2018}.tvk.warn{border-color:#e6b84a}
+.tvk span{font-size:clamp(14px,1.3vw,26px);color:#9fb3a5}.tvk b{display:block;font-family:var(--num);font-size:clamp(24px,2.7vw,56px);line-height:1.1;margin:.6vh 0;white-space:nowrap}.tvk b small{font-size:.4em;color:#9fb3a5}.tvk>small{font-size:clamp(13px,1.15vw,22px);color:#b9cdbf}
+.tv2{display:grid;grid-template-columns:1fr 1.2fr;gap:1.2vw;margin-bottom:2vh}.tvp{background:#17382a;border-radius:14px;padding:1.6vh 1.2vw;margin-bottom:0}.tv2+.tvp{margin-bottom:1.5vh}
+.tvp h2{font-size:clamp(16px,1.5vw,30px);color:#cfe3d4;margin:0 0 1vh}.tvp table{width:100%;font-size:clamp(14px,1.25vw,26px);border-collapse:collapse}.tvp td{padding:.7vh .5vw;border-bottom:1px solid #ffffff14}.tvp td.n{text-align:right;font-family:var(--num)}.tvp tr.bad{color:#ff9a86}.tvg{width:100%;height:auto}.tvf{text-align:center;color:#6f8a78;font-size:clamp(12px,1vw,18px)}
+.subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
+.subtabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 16px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.subtabs button:hover{color:var(--fg)}.subtabs button.on{color:var(--fg);border-color:var(--accent)}
+nav.mods a.gsub{display:none}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
 .tabs button{font:inherit;font-family:var(--display);font-weight:600;font-size:15.5px;background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button.on{color:var(--fg);border-color:var(--accent)}.tabs .n{font-family:var(--num);font-size:13px;margin-left:5px;color:var(--muted)}
@@ -213,7 +227,8 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
 <nav class="mods" id="nav" aria-label="Telas do sistema">
   <div class="nav-h"><div class="brand nb" style="visibility:visible"><img src="../public/tema/logo-creme.png" alt="Pronutre" style="width:184px;height:auto"></div><button type="button" class="nav-x" id="navX" aria-label="Fechar o menu">×</button><button type="button" class="nav-rec" id="navRec" aria-label="Recolher o menu" title="Recolher o menu">«</button></div>
   <a href="#painel" data-v="painel">Painel</a>
-  <div class="grp">Operação</div>
+  <a href="#tv" data-v="tv">Painel TV ↗</a>
+  <div class="grp">Trabalho</div>
   <a href="#negocios" data-v="negocios">Negócios</a>
   <a href="#cargas" data-v="cargas">Cargas</a>
   <a href="#campo" data-v="campo">Campo (celular)</a>
@@ -221,7 +236,7 @@ header.top .pdfb .sm{display:none}.clg{display:grid;grid-template-columns:repeat
   <a href="#logistica" data-v="logistica">Logística</a>
   <a href="#cot" data-v="cot">Cotações</a>
   <a href="#contratos" data-v="contratos">Contratos</a>
-  <a href="#mercado" data-v="mercado">Mercado (preços)</a>
+  <a href="#mercado" data-v="mercado">Ofertas recebidas</a>
   <a href="#calc" data-v="calc">Calculadora</a>
   <div class="grp">Gestão</div>
   <a href="#aprov" data-v="aprov">Aprovações <span id="aprCnt"></span></a>
@@ -381,7 +396,10 @@ const allCargasF=()=>NGS().flatMap(n=>n.cargas.map(g=>({...g,neg:n})));
 const filOk=()=>{if(S.filial==='todas'){toast('Escolha uma filial no topo para lançar.');return false}return true};
 const minhasFiliais=()=>curU()?.papel==='Gestão'?S.filiais:S.filiais.filter(f=>(curU()?.filiais||[]).includes(f.id));
 /* ---------- acessos ---------- */
-const MODS=[['painel','Painel'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['contratos','Contratos'],['cot','Cotações'],['mercado','Mercado (preços)'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
+const GRUPOS={op:['Operação',[['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['campo','Campo (celular)']]],com:['Comercial',[['cot','Cotações'],['contratos','Contratos'],['mercado','Ofertas recebidas'],['calc','Calculadora']]],fin:['Financeiro',[['fin','Contas'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos']]],ctl:['Controle',[['aprov','Aprovações'],['rel','Relatórios'],['hist','Histórico']]],sis:['Sistema',[['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']]]};
+const grpDe=v=>Object.keys(GRUPOS).find(g=>GRUPOS[g][1].some(x=>x[0]===v));
+const tabsBar=v=>{const g=grpDe(v);if(!g)return'';const t=GRUPOS[g][1].filter(x=>nivel(x[0])>=1);return t.length<2?'':`<div class="subtabs" role="tablist">${t.map(x=>`<button type="button" role="tab" data-sv="${x[0]}" class="${x[0]===v?'on':''}">${x[1]}</button>`).join('')}</div>`};
+const MODS=[['painel','Painel'],['tv','Painel TV'],['negocios','Negócios'],['cargas','Cargas'],['logistica','Logística'],['mapa','Mapa logístico'],['contratos','Contratos'],['cot','Cotações'],['mercado','Ofertas recebidas'],['calc','Calculadora'],['campo','Campo'],['aprov','Aprovações'],['fin','Financeiro'],['fluxo','Fluxo de caixa'],['dre','DRE gerencial'],['imp','Impostos'],['rel','Relatórios'],['hist','Histórico'],['config','Configurações'],['cadastros','Cadastros'],['backup','Cópia de segurança']];
 const ACESSOS0=()=>({Comercial:{painel:2,negocios:2,cargas:1,mapa:0,logistica:1,contratos:2,cot:2,mercado:2,calc:2,aprov:2,fin:1,dre:1,fluxo:0,rel:1,hist:0,campo:1,imp:1,config:2,cadastros:2,backup:0,valores:true},
   Financeiro:{painel:1,negocios:1,cargas:1,mapa:0,logistica:1,contratos:1,cot:1,mercado:1,calc:0,aprov:0,fin:2,dre:1,fluxo:2,rel:1,hist:0,campo:0,imp:2,config:2,cadastros:1,backup:0,valores:true},
   Logística:{painel:1,negocios:1,cargas:2,mapa:0,logistica:2,contratos:0,cot:0,mercado:0,calc:0,aprov:0,fin:0,dre:0,fluxo:0,rel:1,hist:0,campo:2,imp:0,config:0,cadastros:1,backup:0,valores:false},
@@ -391,7 +409,7 @@ const ACESSOS0=()=>({Comercial:{painel:2,negocios:2,cargas:1,mapa:0,logistica:1,
 if(!S.acessos)S.acessos=ACESSOS0();
 {const A0=ACESSOS0();Object.keys(A0).forEach(p=>{S.acessos[p]??={};Object.entries(A0[p]).forEach(([k,v])=>{if(!(k in S.acessos[p]))S.acessos[p][k]=v})})}
 const gestao=()=>curU()?.papel==='Gestão';
-const nivel=m=>gestao()?2:(S.acessos[curU()?.papel]?.[m]??0);
+const nivel=m=>gestao()?2:(S.acessos[curU()?.papel]?.[m==='tv'?'painel':m]??0);
 const verValores=()=>gestao()||!!S.acessos[curU()?.papel]?.valores;
 const criaCarga=()=>(gestao()||curU()?.papel==='Logística')&&nivel('cargas')>=2;
 const podeCad=()=>nivel('cadastros')>=2||(curU()?.papel==='Logística'&&['motoristas','transportadoras'].includes(ui.cad));
@@ -475,6 +493,7 @@ function fluxo(fil){
 /* ---------- navegação ---------- */
 const app=document.getElementById('app');
 function go(v){try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
+document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if(b)go(b.dataset.sv)});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('a[data-v]');if(!b)return;e.preventDefault();document.body.classList.remove('menu-aberto');document.getElementById('navScrim').hidden=true;go(b.dataset.v)});
 const abreMenu=on=>{document.body.classList.toggle('menu-aberto',on);document.getElementById('navScrim').hidden=!on};
 (function(){const K='pn-nav',b=document.body,d=()=>innerWidth>=1100;try{if(localStorage.getItem(K)==='1')b.classList.add('nav-fechada')}catch(e){}
@@ -482,7 +501,7 @@ const t=()=>{b.classList.toggle('nav-fechada');try{localStorage.setItem(K,b.clas
 document.getElementById('navRec').onclick=t;
 document.addEventListener('click',e=>{if(d()&&e.target.closest('#menuBtn')){e.stopImmediatePropagation();t()}},true)})();
 document.getElementById('menuBtn').onclick=()=>abreMenu(true);document.getElementById('navX').onclick=()=>abreMenu(false);document.getElementById('navScrim').onclick=()=>abreMenu(false);
-{const hv=location.hash.slice(1);if(['painel','negocios','cargas','logistica','contratos','cot','mercado','dre','calc','aprov','fluxo','cadastros','backup'].includes(hv))ui.v=hv}
+{const hv=location.hash.slice(1);if(['tv','painel','negocios','cargas','logistica','contratos','cot','mercado','dre','calc','aprov','fluxo','cadastros','backup'].includes(hv))ui.v=hv}
 const usr=document.getElementById('usr');
 /* ---------- assinatura ---------- */
 const SIGF=['Great Vibes','Dancing Script','Allura','Sacramento','Homemade Apple'];
@@ -530,11 +549,12 @@ usr.addEventListener('change',()=>{S.user=usr.value;save();render();checkFirst()
 if(FB){const b=document.createElement('button');b.type='button';b.className='pdfb';b.textContent='Sair';b.onclick=()=>ask('Sair do sistema? Os dados guardados neste aparelho são apagados.',()=>FB.logout());usr.after(b)}
 function render(){
   document.querySelectorAll('#nav a').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.v));
-  const V={painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
+  const V={tv:vTv,painel:()=>heroP()+(nivel('mapa')>=1?`<div class="row" style="margin:0 0 12px">${btnMapa()}</div>`:'')+pendBox()+vPainel(),campo:vCampo,imp:vImp,config:vCfg,negocios:()=>ui.neg?vNeg():vNegocios(),contratos:()=>ui.draft?vEditor():vContratos(),cot:()=>ui.draft?vEditor():vCot(),mercado:vMercado,dre:vDre,mapa:()=>{setTimeout(()=>{location.href='mapa/?v=3'},50);return'<h1>Mapa logístico</h1><p class="mut">Abrindo o mapa em tela cheia…</p>'},cargas:vCargasMod,logistica:vLog,calc:vCalc,aprov:vAprov,fin:vFin,rel:vRel,hist:vHist,fluxo:vFluxo,cadastros:vCad,backup:vBackup};
   if(nivel(ui.v)<1){const f=MODS.find(([k])=>nivel(k)>=1);ui.v=f?f[0]:'painel'}
-  document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.toggle('on',b.dataset.v===ui.v)});
+  document.querySelectorAll('#nav a').forEach(b=>{b.hidden=!!b.dataset.v&&nivel(b.dataset.v)<1;b.classList.remove('gsub');b.classList.toggle('on',b.dataset.v===ui.v);if(b.dataset.v){if(b.dataset.o===undefined)b.dataset.o=b.firstChild.textContent;b.firstChild.textContent=b.dataset.o}});
+  Object.keys(GRUPOS).forEach(g=>{const ms=GRUPOS[g][1].map(x=>document.querySelector('#nav a[data-v="'+x[0]+'"]')).filter(Boolean);const vis=ms.filter(a=>!a.hidden);vis.forEach((a,i)=>{if(i){a.classList.add('gsub')}else{a.firstChild.textContent=GRUPOS[g][0]+(a.querySelector('#aprCnt')?' ':'');}});if(vis[0]&&grpDe(ui.v)===g)vis[0].classList.add('on')});
   const B=document.body.classList;B.toggle('pn-neg',nivel('negocios')<2);B.toggle('pn-ctr',nivel('contratos')<2);B.toggle('pn-cg',!criaCarga());B.toggle('pn-cge',nivel('cargas')<2);B.toggle('pn-cad',!podeCad());B.toggle('pn-bk',nivel('backup')<2);
-  fillUsr();fillFil();app.innerHTML=(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
+  tvLigar();fillUsr();fillFil();app.innerHTML=tabsBar(ui.v)+(V[ui.v]||vPainel)();upd();const n=pendentes().length+tkLista().length;document.getElementById('aprCnt').innerHTML=n?`<span class="nav-n">${n}</span>`:'';renderDrawer();
 }
 const upd=()=>{if(ui.draft)updC();if(ui.neg)updN();if(ui.v==='calc')updS()};
 const exemploNote=()=>S.exemplo?`<div class="note">Dados de exemplo para teste. <button class="b sm" data-a="limpar">Apagar exemplos e começar do zero</button></div>`:'';
@@ -552,6 +572,45 @@ const lin=(tgt,arr,kind,modes,bases)=>`<div class="lines">${arr.map((i,ix)=>`<di
   <button class="b sm d" data-del="${tgt}:${kind}:${ix}" aria-label="Remover">✕</button></div>`).join('')}</div>
   <button class="b sm" data-add="${tgt}:${kind}:${modes[0]}">+ ${kind==='impostos'?'Imposto':kind==='ocorr'?'Custo / comissão':'Custo / comissão'}</button>`;
 const tgtObj=t=>({d:ui.draft,n:ui.neg,g:ui.carga,c:ui.cadEdit,s:sim()}[t]);
+
+/* ---------- painel TV ---------- */
+function vTv(){
+  const vv=verValores(),M=x=>vv?brl(x):'••••',mes=TODAY.slice(0,7),fil=curFil();
+  const gs=allCargasF().filter(g=>!fil||g.neg.filial===fil),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  const hoje=gs.filter(g=>g.data===TODAY&&g.status!=='Cancelado'),tr=gs.filter(g=>TRANS.includes(g.status)),
+    ent=gs.filter(g=>g.status==='Entregue'&&(g.dataEnt||g.data||'').startsWith(mes)),
+    car=gs.filter(g=>CARREG.includes(g.status)&&(g.data||'').startsWith(mes));
+  const atras=tr.filter(g=>(g.chegada||prevChegada(g,g.neg))<TODAY);
+  const ns=NGS().filter(n=>ATIVOS.includes(n.status)&&(!fil||n.filial===fil)).map(n=>calcNeg(n));
+  const fx=fluxo(fil).filter(x=>!x.est),ini=contasAt().filter(k=>!fil||k.filial===fil).reduce((a,k)=>a+saldoConta(k.id),0);
+  const pg=t=>fx.filter(x=>x.tipo===t&&x.d<TODAY),pr=t=>fx.filter(x=>x.tipo===t&&x.d>=TODAY&&x.d<=addD(TODAY,7));
+  const serie=[];let ac=ini;for(let i=0;i<=14;i++){const d=addD(TODAY,i);fx.filter(x=>(i?x.d===d:x.d<=d)).forEach(x=>ac+=x.tipo==='e'?x.v:-x.v);serie.push({d,v:ac})}
+  const mx=Math.max(...serie.map(s=>Math.abs(s.v)),1),W=560,Hh=150,bw=W/serie.length;
+  const graf=`<svg viewBox="0 0 ${W} ${Hh+22}" class="tvg" aria-label="Saldo projetado 15 dias">${serie.map((s,i)=>{const h=Math.abs(s.v)/mx*(Hh/2-6),y=s.v>=0?Hh/2-h:Hh/2;return`<rect x="${i*bw+3}" y="${y}" width="${bw-6}" height="${Math.max(h,1)}" rx="3" fill="${s.v>=0?'#6cc68a':'#e0705a'}"/>${i%2?'':`<text x="${i*bw+bw/2}" y="${Hh+16}" text-anchor="middle" fill="#9fb3a5" font-size="12">${dt(s.d).slice(0,5)}</text>`}`}).join('')}<line x1="0" x2="${W}" y1="${Hh/2}" y2="${Hh/2}" stroke="#ffffff33"/></svg>`;
+  const pend=pendentes().length+tkLista().length;
+  const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||''}</small></div>`;
+  const ofs=[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,5);
+  const lst=tr.sort((a,b)=>(a.chegada||prevChegada(a,a.neg)).localeCompare(b.chegada||prevChegada(b,b.neg))).slice(0,8);
+  return `<div class="tv"><div class="tvh"><div><b>${h(window.EMPRESA?'Pronutre':'Pronutre')}</b> · Painel da operação</div><div><span id="tvClock"></span> <button class="b sm" data-a="tvSair">Sair da TV</button></div></div>
+  <div class="tvg4">
+   ${k('Carregados hoje',hoje.length+' <small>cam.</small>',t_(sum(hoje,g=>+g.pesoOrig||0)))}
+   ${k('Em trânsito',tr.length+' <small>cam.</small>',atras.length?atras.length+' atrasado(s)':'no prazo',atras.length?'bad':'')}
+   ${k('Carregado no mês',t_(sum(car,g=>+g.pesoOrig||0)),car.length+' cargas · '+ent.length+' entregues')}
+   ${k('Saldo em conta',M(ini),'caixa atual',ini<0?'bad':'')}
+   ${k('Resultado projetado',M(sum(ns,r=>r.res)),'realizado '+M(sum(ns,r=>r.rRes)))}
+   ${k('A pagar',M(sum(pr('s'),x=>x.v)),'7 dias · vencido '+M(sum(pg('s'),x=>x.v)),pg('s').length?'bad':'')}
+   ${k('A receber',M(sum(pr('e'),x=>x.v)),'7 dias · vencido '+M(sum(pg('e'),x=>x.v)),pg('e').length?'warn':'')}
+   ${k('Pendências',pend,pend?'aguardando aprovação':'tudo em dia',pend?'warn':'')}
+  </div>
+  <div class="tv2"><div class="tvp"><h2>Saldo projetado · 15 dias</h2>${vv?graf:'<div class="empty">Sem permissão de valores</div>'}</div>
+  <div class="tvp"><h2>Em trânsito</h2>${lst.length?`<table>${lst.map(g=>{const ch=g.chegada||prevChegada(g,g.neg),at=ch<TODAY;return`<tr class="${at?'bad':''}"><td><b>${h(g.neg.cod)}</b> · carga ${h(g.num)}</td><td>${h(respTxt(g))}</td><td class="n">${t_(+g.pesoOrig||0)}</td><td class="n">${at?'atrasado ':'chega '}${dt(ch).slice(0,5)}</td></tr>`}).join('')}</table>`:'<div class="empty">Nenhum caminhão em trânsito</div>'}</div></div>
+  <div class="tvp"><h2>Últimas ofertas e preços recebidos</h2>${ofs.length?`<table>${ofs.map(x=>`<tr><td>${dt(x.data).slice(0,5)}</td><td>${x.tipo==='venda'?'Compra de':'Oferta de'} ${h(nm(S.produtos,x.prod))}</td><td>${h(x.parte||nm(S.parceiros||[],x.parteId)||'')}</td><td class="n"><b>${brl(x.preco*1000)}/t</b></td><td>${h(x.praca||[x.cidade,x.uf].filter(Boolean).join('/'))}</td></tr>`).join('')}</table>`:'<div class="empty">Sem ofertas registradas</div>'}</div>
+  <div class="tvf">Atualiza sozinho a cada minuto · ${dt(TODAY)}</div></div>`;
+}
+let tvT=null;
+function tvLigar(){clearInterval(tvT);if(ui.v!=='tv'){document.body.classList.remove('tv');return}document.body.classList.add('tv');
+  const tick=()=>{const c=document.getElementById('tvClock');if(c)c.textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})};tick();
+  let n=0;tvT=setInterval(()=>{if(ui.v!=='tv')return clearInterval(tvT);tick();if(++n%60===0){if(new Date().toLocaleDateString('sv')!==TODAY)return location.reload();if(!editando())render()}},1000)}
 
 /* ---------- painel ---------- */
 function painelTransito(){const vv=verValores(),L=allCargasF().filter(g=>TRANS.includes(g.status)).sort((a,b)=>(a.chegada||prevChegada(a,a.neg)).localeCompare(b.chegada||prevChegada(b,b.neg)));
@@ -1833,7 +1892,7 @@ const nomeParte=x=>x.parteId?pn(x.parteId):(x.parte||x.fonte||'');
 /* linhas de preço */
 const prazoDias=c=>c.pag?.modo?.startsWith('A prazo')?+c.pag.dias||0:c.pag?.modo==='Antecipado'?-1:0;
 function mercadoLinhas(lado){const ctr=S.contratos.filter(c=>c.tipo===lado&&c.status!=='Cancelado'&&c.status!=='Rascunho'&&+c.preco).map(c=>{const l=by(S.locais,c.local),p=by(S.parceiros,c.parte);return{d:c.dataDoc||(c.hist?.[0]?.q||'').slice(0,10)||c.ini||TODAY,tipo:c.tipo,prod:c.prod,parte:pn(c.parte),pid:c.parte,uf:l?.uf||p?.uf||'',cid:l?.cidade||p?.cidade||'',kg:+c.volKg||0,pr:+c.preco,prazo:prazoDias(c),modal:c.modal||'',st:c.status==='Cotação'?'Cotação':c.status==='Perdida'?'Perdida':'Fechado',ref:c.cod,obs:c.motivoPerda||'',fonte:'contrato'}});
-  const man=S.precos.filter(x=>x.tipo===lado).map(x=>{const pr=(x.praca||'').split('/');return{d:x.data,tipo:x.tipo,prod:x.prod,parte:nomeParte(x),pid:x.parteId||'',uf:x.uf||(pr[1]||'').trim(),cid:x.cidade||(pr[0]||'').trim(),kg:+x.kg||0,pr:+x.preco,prazo:+x.prazo||0,modal:x.modal||'',st:'Mercado',ref:'',obs:[x.fonte&&x.parteId?x.fonte:'',x.obs].filter(Boolean).join(' · '),fonte:'manual',id:x.id}});
+  const man=S.precos.filter(x=>x.tipo===lado).map(x=>{const pr=(x.praca||'').split('/');return{d:x.data,tipo:x.tipo,prod:x.prod,parte:nomeParte(x),pid:x.parteId||'',uf:x.uf||(pr[1]||'').trim(),cid:x.cidade||(pr[0]||'').trim(),kg:+x.kg||0,pr:+x.preco,prazo:+x.prazo||0,modal:x.modal||'',st:'Mercado',ref:'',obs:[x.fonte&&x.parteId?x.fonte:'',x.interesse&&x.interesse!=='Não avaliado'?x.interesse:'',x.obs].filter(Boolean).join(' · '),fonte:'manual',id:x.id}});
   const q=mkF.parte.toLowerCase();
   return[...ctr,...man].filter(r=>(!mkF.prod||r.prod===mkF.prod)&&(!mkF.st||r.st===mkF.st)&&(!mkF.uf||r.uf===mkF.uf)&&(!mkF.cid||r.cid===mkF.cid)&&(!q||r.parte.toLowerCase().includes(q))&&r.d>=mkF.ini&&r.d<=mkF.fim).sort((a,b)=>b.d.localeCompare(a.d))}
 function graficoSerie(series,un='/t'){const ps=[...new Set(series.flatMap(s=>s.pts.map(p=>p[0])))].sort();if(ps.length<2)return'<p class="mut">O gráfico aparece com dados em pelo menos duas datas.</p>';
@@ -1843,8 +1902,8 @@ function graficoSerie(series,un='/t'){const ps=[...new Set(series.flatMap(s=>s.p
   ${series.filter(s=>s.pts.length).map(s=>`<polyline fill="none" stroke="${s.cor}" stroke-width="2.4" points="${s.pts.map(([d,v])=>X(d).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>${s.pts.map(([d,v])=>`<circle cx="${X(d).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="3.5" fill="${s.cor}"><title>${h(s.nome)} ${dt(d)}: ${brl(v)}${un}</title></circle>`).join('')}`).join('')}
   <text x="${pad}" y="${H-6}" font-size="10" opacity=".6">${dt(ps[0])}</text><text x="${W-10}" y="${H-6}" font-size="10" text-anchor="end" opacity=".6">${dt(ps.at(-1))}</text></svg><div class="mut">${series.map(s=>`<span style="color:${s.cor}">●</span> ${h(s.nome)}`).join(' &nbsp; ')}</div>`}
 const medPond=(a,f=r=>r.pr,w=r=>r.kg||1)=>{const k=a.reduce((s,r)=>s+w(r),0);return k?a.reduce((s,r)=>s+f(r)*w(r),0)/k:0};
-const subTabs=()=>{const ed=nivel('mercado')>=2;return`<div class="row"><h1>Mercado</h1><span class="sp"></span>${ed?`<button class="b p" data-a="${mkF.sub==='fretes'?'freteNovo':'precoNovo'}">+ ${mkF.sub==='fretes'?'Registrar frete':'Registrar preço de '+mkF.sub}</button>`:''}</div>
-  <div class="pill2" style="margin:10px 0">${[['compra','Compra (vendedores)'],['venda','Venda (compradores)'],['fretes','Fretes']].map(([k,t])=>`<button class="b ${mkF.sub===k?'on':''}" data-mksub="${k}">${t}</button>`).join('')}</div>`};
+const subTabs=()=>{const ed=nivel('mercado')>=2;return`<div class="row"><h1>Ofertas recebidas</h1><span class="sp"></span>${ed?`<button class="b p" data-a="${mkF.sub==='fretes'?'freteNovo':'precoNovo'}">+ ${mkF.sub==='fretes'?'Registrar frete':(mkF.sub==='compra'?'Registrar oferta de vendedor':'Registrar preço de comprador')}</button>`:''}</div>
+  <p class="mut" style="margin:2px 0 0">Registro de tudo que chega — ofertas de vendedores e preços que compradores pagam — tenhamos interesse ou não. Serve de histórico de mercado para a Inteligência.</p><div class="pill2" style="margin:10px 0">${[['compra','Ofertas de vendedores'],['venda','Preços de compradores'],['fretes','Fretes']].map(([k,t])=>`<button class="b ${mkF.sub===k?'on':''}" data-mksub="${k}">${t}</button>`).join('')}</div>`};
 function vMercado(){munCarregar().then(d=>{if(d&&!vMercado._ok){vMercado._ok=1;if(ui.v==='mercado')render()}});if(mkF.sub==='fretes')return subTabs()+vFretes();
   const lado=mkF.sub,L=mercadoLinhas(lado),ed=nivel('mercado')>=2,val=L.filter(r=>r.st!=='Perdida'),m=medPond(val),pz=val.filter(r=>r.prazo>=0),cidF=mkF.uf?cidadesUF(mkF.uf):[];
   const reg={};val.forEach(r=>{const k=r.uf?(mkF.uf?(r.cid||'—')+'/'+r.uf:r.uf):'Sem região';(reg[k]??=[]).push(r)});
@@ -1858,13 +1917,13 @@ function vMercado(){munCarregar().then(d=>{if(d&&!vMercado._ok){vMercado._ok=1;i
   <h3>Por região ${mkF.uf?'(cidades de '+mkF.uf+')':'(estados)'}</h3><section class="panel" style="margin-bottom:12px"><div class="scroll"><table class="mini stack"><thead><tr><th>Região</th><th class="n">Registros</th><th class="n">Volume</th><th class="n">Média R$/t</th><th class="n">Média R$/sc</th><th class="n">Mín – máx R$/t</th></tr></thead><tbody>${regL.map(r=>`<tr><td><b>${h(r.k)}</b></td><td class="n">${r.n}</td><td class="n">${r.kg?t_(r.kg):'—'}</td><td class="n"><b>${brl(r.m*1000)}</b></td><td class="n">${brl(r.m*60)}</td><td class="n">${brl(r.mn*1000)} – ${brl(r.mx*1000)}</td></tr>`).join('')||'<tr><td colspan="6" class="mut">—</td></tr>'}</tbody></table></div></section>
   <section class="panel">${L.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Data</th><th>Produto</th><th>${lado==='compra'?'Vendedor':'Comprador'}</th><th>Cidade/UF</th><th class="n">Volume</th><th class="n">R$/t</th><th class="n">R$/sc</th><th class="n">Prazo</th><th>Modal.</th><th>Situação</th><th></th></tr></thead><tbody>${L.slice(0,500).map(r=>`<tr><td>${dt(r.d)}</td><td>${h(nm(S.produtos,r.prod))}</td><td>${h(r.parte)}${r.pid?' <span class="tag">cadastrado</span>':''}${r.ref?`<br><span class="mut">${h(r.ref)}</span>`:''}</td><td>${h([r.cid,r.uf].filter(Boolean).join('/'))}</td><td class="n">${r.kg?t_(r.kg):'—'}</td><td class="n"><b>${brl(r.pr*1000)}</b></td><td class="n">${brl(r.pr*60)}</td><td class="n">${r.prazo<0?'antec.':r.prazo+' d'}</td><td>${h(r.modal)}</td><td>${r.st==='Fechado'?'<span class="tag ok">fechado</span>':r.st==='Perdida'?'<span class="tag no">perdida</span>':`<span class="tag">${r.st.toLowerCase()}</span>`}${r.obs?`<br><span class="mut">${h(r.obs)}</span>`:''}</td><td>${ed&&r.fonte==='manual'?`<button class="b sm d" data-precodel="${r.id}">✕</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum preço no período</b></div>'}</section>`}
 function precoModal(){const lado=mkF.sub==='venda'?'venda':'compra';munCarregar().then(()=>{if(document.getElementById('pxU')&&!document.getElementById('pxL').children.length&&document.getElementById('pxU').value)document.getElementById('pxU').onchange()});
-  M.innerHTML=`<div class="modal"><div class="card"><h2>Preço de ${lado} · ${lado==='compra'?'quem vende para nós':'quem compra de nós'}</h2><div class="grid">${fld('Data',`<input type="date" id="pD" value="${TODAY}">`)}${fld('Produto',`<select id="pP">${opts(S.produtos,mkF.prod,()=>true,p=>p.nome)}</select>`)}
+  M.innerHTML=`<div class="modal"><div class="card"><h2>${lado==='compra'?'Oferta recebida de vendedor':'Preço de comprador'}</h2><div class="grid">${fld('Data',`<input type="date" id="pD" value="${TODAY}">`)}${fld('Produto',`<select id="pP">${opts(S.produtos,mkF.prod,()=>true,p=>p.nome)}</select>`)}
   ${parteUI('px',lado==='compra'?'forn':'cli',lado==='compra'?'Vendedor (cadastrado)':'Comprador (cadastrado)')}${ufCidUI('px','','','Praça · ')}
   ${fld('Preço (R$/t)',`<input id="pR" data-num data-d="2" inputmode="decimal">`)}${fld('Volume (t)',`<input id="pK" data-num data-d="3" inputmode="decimal">`)}${fld('Prazo (dias)',`<input id="pZ" data-num data-d="0" inputmode="numeric" value="0">`)}${fld('Modalidade',`<select id="pM"><option>CIF</option><option>FOB</option></select>`)}
-  ${fld('Fonte',`<select id="pF"><option>Oferta direta</option><option>Corretor</option><option>Cotação de concorrente</option><option>Indicação de mercado / praça</option><option>Bolsa / indicador</option></select>`)}${fld('Observação',`<input id="pO">`,'','full')}</div>
+  ${fld('Fonte',`<select id="pF"><option>Oferta direta</option><option>Corretor</option><option>Cotação de concorrente</option><option>Indicação de mercado / praça</option><option>Bolsa / indicador</option></select>`)}${fld('Interesse nosso',`<select id="pI"><option>Não avaliado</option><option>Temos interesse</option><option>Sem interesse</option></select>`)}${fld('Observação',`<input id="pO">`,'','full')}</div>
   <div class="row" style="margin-top:12px"><span class="sp"></span><button class="b" id="mNo">Cancelar</button><button class="b p" id="mYes">Salvar</button></div></div></div>`;const $=x=>document.getElementById(x);ufCidLigar('px');$('mNo').onclick=()=>M.innerHTML='';
   $('pxS').onchange=()=>{const p=by(S.parceiros,$('pxS').value);if(p?.uf){$('pxU').value=p.uf;$('pxU').onchange();$('pxC').value=p.cidade||''}};
-  $('mYes').onclick=()=>{const pc=lerUfCid('px'),pa=lerParte('px'),r={id:uid(),data:$('pD').value,tipo:lado,prod:$('pP').value,preco:parse($('pR').value)/1000,kg:parse($('pK').value)*1000,prazo:parse($('pZ').value),modal:$('pM').value,uf:pc.uf,cidade:pc.cid,praca:pc.cid+'/'+pc.uf,...pa,fonte:$('pF').value,obs:$('pO').value.trim(),por:S.user};
+  $('mYes').onclick=()=>{const pc=lerUfCid('px'),pa=lerParte('px'),r={id:uid(),data:$('pD').value,tipo:lado,prod:$('pP').value,preco:parse($('pR').value)/1000,kg:parse($('pK').value)*1000,prazo:parse($('pZ').value),modal:$('pM').value,uf:pc.uf,cidade:pc.cid,praca:pc.cid+'/'+pc.uf,...pa,fonte:$('pF').value,interesse:$('pI').value,obs:$('pO').value.trim(),por:S.user};
     if(!r.prod||!(r.preco>0)||!r.data)return toast('Informe data, produto e preço.');if(!r.parteId&&!r.parte)return toast('Escolha o '+(lado==='compra'?'vendedor':'comprador')+' cadastrado ou digite o nome.');if(pc.erro)return toast('Escolha a UF e uma cidade da lista.');
     S.precos.push(r);logA('mercado','Registrou preço de '+lado,nm(S.produtos,r.prod),`${brl(r.preco*1000)}/t · ${r.praca} · ${nomeParte(r)}`,r.id);save();M.innerHTML='';render()}}
 
@@ -1998,9 +2057,9 @@ function mtPainel(ed){if(!window.MT)return'';const v=S.cfg.mtValid||{},ids=mtIds
   return`<h2 style="margin-top:16px">Motor tributário · versão ${h(MT.VERSAO)}</h2><p class="mut">${p.length?`<b>${p.length} regra(s) aguardando validação</b>: até o contador conferir, os valores sem XML são estimativas. `:'Todas as regras validadas. '}Premissa: operação a partir de 2027, só CBS (PIS/COFINS extintos; IBS não calculado). A apuração usa o XML da NF-e quando existe.</p>${MT.baseRtc()?`<p class="mut">Base oficial da Receita (calculadora RTC) <b>${h(MT.baseRtc().versao)}</b> de ${dt(MT.baseRtc().dataBase)} · recorte agro (${MT.baseRtc().itens.length} classificações). A alíquota cheia de CBS 2027 <b>não vem</b> dessa base: é a premissa abaixo.</p>`:'<p class="mut neg">Base oficial RTC não carregada.</p>'}<section class="panel"><div class="scroll"><table class="stack mini"><thead><tr><th>Regra</th><th>Situação</th><th></th></tr></thead><tbody>${ids.map(id=>{const x=v[id];return`<tr><td>${h(MT.descreve(id))}</td><td>${x?`Validada por ${h(x.por)} em ${dt(x.em)}`:'<b>Pendente</b>'}</td><td>${ed?`<button class="b sm" data-mtval="${id}">${x?'Revogar':'Validar'}</button>`:''}</td></tr>`}).join('')}</tbody></table></div></section>
   <h3 style="margin-top:12px">Seus produtos × classificação oficial (CBS)</h3><section class="panel"><div class="scroll"><table class="stack mini"><thead><tr><th>Produto</th><th>NCM</th><th>cClassTrib</th><th class="n">Redução CBS</th><th>Observação</th></tr></thead><tbody>${S.produtos.map(pr=>{const o=MT.oficial(pr.ncm);return`<tr><td>${h(pr.nome)}</td><td>${h(pr.ncm||'—')}</td><td>${o?h(o.cls):'—'}</td><td class="n">${o?(o.red!=null?o.red+'%':'—'):'—'}</td><td>${o?h(o.desc)+(o.difer?` · <b>diferimento possível (${h(o.difer)})</b>`:''):'<b class="neg">sem classificação — informe o NCM</b>'}</td></tr>`}).join('')}</tbody></table></div></section>`}
 function vImp(){const ed=nivel('imp')>=2,R=apurar(impF||undefined,impM),tot=['icms','cbs'].reduce((s,t)=>s+R[t].rec,0)+R.fun.ret;
-  const card=t=>`<div class="kpi"><span>${TXN[t]}</span><b class="${R[t].rec?'neg':'pos'}">${R[t].rec?brl(R[t].rec)+' a recolher':brl(R[t].transp)+' crédito'}</b><span>débitos ${brl(R[t].deb)} · créditos ${brl(R[t].cred)} · saldo anterior ${brl(R[t].ant)}</span></div>`;
+  const card=t=>{const d=R[t].deb,c=R[t].cred+R[t].ant,pc=d+c?Math.round(c/(d+c)*100):0;return`<div class="kpi"><span>${TXN[t]} · ${R[t].rec?'a recolher':'saldo credor'}</span><b class="${R[t].rec?'neg':'pos'}">${brl(R[t].rec||R[t].transp)}</b><div class="ibar" style="${d+c?'':'visibility:hidden'}" title="créditos ${pc}% · débitos ${100-pc}%"><i style="width:${pc}%"></i></div><span>débitos ${brl(d)} · créditos ${brl(R[t].cred)}${R[t].ant?' · saldo anterior '+brl(R[t].ant):''}</span></div>`};
   const tb=(lado,tit)=>{const l=R.docs.filter(x=>lado.includes(x.lado));return`<h2 style="margin-top:16px">${tit}</h2><section class="panel">${l.length?`<div class="scroll"><table class="stack mini"><thead><tr><th>Data</th><th>Negócio · carga</th><th>NF</th><th>Origem dos valores</th><th class="n">Base</th><th class="n">ICMS</th><th class="n">CBS</th>${lado.includes('e')?'<th class="n">Funrural</th>':''}</tr></thead><tbody>${l.map(x=>`<tr><td>${dt(x.d)}</td><td>${h(x.n.cod)} · ${x.g.num}${x.c?`<br><span class="mut">${h(x.c.cod)} · ${h(pn(x.c.parte))}</span>`:''}</td><td>${h(x.nf)}</td><td>${x.src}</td><td class="n">${brl(x.base)}</td><td class="n">${brl(x.icms)}</td><td class="n">${brl(x.cbs)}</td>${lado.includes('e')?`<td class="n">${brl(x.fun)}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nada no mês.</div>'}</section>`};
-  return `<h1>Impostos</h1><p class="mut">Apuração mensal (Lucro Real): o que entrou de crédito (compras e frete) contra o que saiu de débito (vendas), com saldo credor levado para o mês seguinte. Valores do XML quando houver; senão, das alíquotas do contrato. O pagamento da guia é lançado manualmente no Financeiro (conta avulsa, categoria Impostos). Validar as regras com o contador.</p>
+  return `<h1>Impostos</h1><details class="mut" style="margin:4px 0 10px"><summary style="cursor:pointer">Como é calculada a apuração</summary><p class="mut">Apuração mensal (Lucro Real): o que entrou de crédito (compras e frete) contra o que saiu de débito (vendas), com saldo credor levado para o mês seguinte. Valores do XML quando houver; senão, das alíquotas do contrato. O pagamento da guia é lançado manualmente no Financeiro (conta avulsa, categoria Impostos). Validar as regras com o contador.</p></details>
   <section class="panel" style="padding:14px;margin-bottom:14px"><div class="grid">${fld('Mês',`<input type="month" id="impM" value="${impM}">`)}${fld('Filial',filSel('id="impF"',impF,'Todas (ICMS somado — apuração é por estabelecimento)'))}</div></section>
   <div class="kpis">${['icms','cbs'].map(card).join('')}<div class="kpi"><span>Funrural retido</span><b class="${R.fun.ret?'neg':''}">${brl(R.fun.ret)}</b><span>a recolher (compras de produtor)</span></div><div class="kpi"><span>Total a recolher no mês</span><b class="${tot?'neg':''}">${brl(tot)}</b><span>vira despesa</span></div></div>
   ${tb(['s'],'Saídas (débitos) · NFs de venda')}${tb(['e','f'],'Entradas (créditos) · NFs de compra e frete')}
@@ -2230,7 +2289,8 @@ document.addEventListener('click',e=>{
       const removed=S.locais.filter(l=>l.parc===x.id&&!x._locs.some(y=>y.id===l.id));if(removed.some(l=>S.contratos.some(c=>c.local===l.id)))return aviso('Um local removido está em uso em contratos.');
       S.locais=[...S.locais.filter(l=>l.parc!==x.id),...x._locs.map(l=>({...l,parc:x.id}))]}
     const rec={...x};delete rec._locs;const arr=S[d.k],i=arr.findIndex(y=>y.id===x.id);if(i>=0)arr[i]=rec;else arr.push(rec);logA(d.k==='usuarios'?'acesso':'cad',(i>=0?'Alterou ':'Cadastrou ')+String(d.t||d.k).toLowerCase().replace(/s$/,''),rec.nome||rec.placa||'',d.k==='usuarios'?`${rec.papel||''} · filiais ${(rec.filiais||[]).map(filSig).join(', ')}`:'',rec.id);save();ui.cadEdit=null;render();break}
-  case 'limpar':if(FB)return aviso('No sistema em uso não existe "apagar exemplos": ele já começou zerado.');ask('Apagar todos os dados de exemplo? Ficam: filiais, usuários, acessos, produtos, tabelas de desconto e configurações. Parceiros, contratos, negócios, cargas, financeiro, contas bancárias e histórico ficam vazios.',()=>{S={usuarios:S.usuarios,filiais:S.filiais,filial:S.filial,acessos:S.acessos,cfg:S.cfg,produtos:S.produtos,tabDesc:S.tabDesc,parceiros:[],locais:[],motoristas:[],corretores:[],contratos:[],negocios:[],simulacoes:[],titulos:[],contas:[],confs:[],comPg:{},impAj:[],log:[],saldoIni:0,exemplo:false,user:S.user};save();location.reload()});break;
+  case 'tvSair':go('painel');break;
+    case 'limpar':if(FB)return aviso('No sistema em uso não existe "apagar exemplos": ele já começou zerado.');ask('Apagar todos os dados de exemplo? Ficam: filiais, usuários, acessos, produtos, tabelas de desconto e configurações. Parceiros, contratos, negócios, cargas, financeiro, contas bancárias e histórico ficam vazios.',()=>{S={usuarios:S.usuarios,filiais:S.filiais,filial:S.filial,acessos:S.acessos,cfg:S.cfg,produtos:S.produtos,tabDesc:S.tabDesc,parceiros:[],locais:[],motoristas:[],corretores:[],contratos:[],negocios:[],simulacoes:[],titulos:[],contas:[],confs:[],comPg:{},impAj:[],log:[],saldoIni:0,exemplo:false,user:S.user};save();location.reload()});break;
   case 'copiar':{const v=document.getElementById('js').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('bkmsg').textContent='Copiado.',()=>document.getElementById('bkmsg').textContent='Não foi possível copiar; selecione o texto e copie manualmente.');break}
   case 'importar':{let dd;try{dd=JSON.parse(document.getElementById('js').value)}catch(err){return aviso('Texto inválido: não é uma cópia de segurança do sistema.')}
     if(!dd||!Array.isArray(dd.contratos)||!Array.isArray(dd.negocios))return aviso('Texto inválido: faltam contratos ou negócios.');
