@@ -1120,9 +1120,9 @@ function emUso(k,id){
 
 /* ---------- backup ---------- */
 function vBackup(){
-  return `<h1>Cópia de segurança</h1><p class="mut">Neste protótipo os dados ficam só neste navegador. Copie o texto abaixo para guardar ou levar para outro aparelho; para restaurar, cole e importe. Os arquivos anexados não entram no texto.</p>
+  return `<h1>Cópia de segurança</h1><p class="mut">${FB?'Os dados ficam no servidor (Firebase) e o computador servidor faz cópia de hora em hora e completa à noite, com cópia no HD externo. Abaixo, uma cópia em texto do que você enxerga agora, só para consulta ou guarda extra. A restauração não é feita por aqui, para não apagar os dados de todos por engano.':'Neste protótipo os dados ficam só neste navegador. Copie o texto abaixo para guardar ou levar para outro aparelho; para restaurar, cole e importe. Os arquivos anexados não entram no texto.'}</p>
   <div class="card"><textarea class="json" id="js">${h(JSON.stringify(S))}</textarea>
-  <div class="row" style="margin-top:10px"><button class="b" data-a="copiar">Copiar</button><span class="sp"></span><button class="b p" data-a="importar">Importar texto colado</button></div><div class="note" id="bkmsg"></div></div>`;
+  <div class="row" style="margin-top:10px"><button class="b" data-a="copiar">Copiar</button><span class="sp"></span>${FB?'':'<button class="b p" data-a="importar">Importar texto colado</button>'}</div><div class="note" id="bkmsg"></div></div>`;
 }
 
 /* ---------- histórico ---------- */
@@ -2218,7 +2218,7 @@ document.addEventListener('click',e=>{
     const rec={...x};delete rec._locs;const arr=S[d.k],i=arr.findIndex(y=>y.id===x.id);if(i>=0)arr[i]=rec;else arr.push(rec);logA(d.k==='usuarios'?'acesso':'cad',(i>=0?'Alterou ':'Cadastrou ')+String(d.t||d.k).toLowerCase().replace(/s$/,''),rec.nome||rec.placa||'',d.k==='usuarios'?`${rec.papel||''} · filiais ${(rec.filiais||[]).map(filSig).join(', ')}`:'',rec.id);save();ui.cadEdit=null;render();break}
   case 'limpar':if(FB)return aviso('No sistema em uso não existe "apagar exemplos": ele já começou zerado.');ask('Apagar todos os dados de exemplo? Ficam: filiais, usuários, acessos, produtos, tabelas de desconto e configurações. Parceiros, contratos, negócios, cargas, financeiro, contas bancárias e histórico ficam vazios.',()=>{S={usuarios:S.usuarios,filiais:S.filiais,filial:S.filial,acessos:S.acessos,cfg:S.cfg,produtos:S.produtos,tabDesc:S.tabDesc,parceiros:[],locais:[],motoristas:[],corretores:[],contratos:[],negocios:[],simulacoes:[],titulos:[],contas:[],confs:[],comPg:{},impAj:[],log:[],saldoIni:0,exemplo:false,user:S.user};save();location.reload()});break;
   case 'copiar':{const v=document.getElementById('js').value;navigator.clipboard?.writeText(v).then(()=>document.getElementById('bkmsg').textContent='Copiado.',()=>document.getElementById('bkmsg').textContent='Não foi possível copiar; selecione o texto e copie manualmente.');break}
-  case 'importar':{let dd;try{dd=JSON.parse(document.getElementById('js').value)}catch(err){return aviso('Texto inválido: não é uma cópia de segurança do sistema.')}
+  case 'importar':{if(FB)return aviso('No sistema em uso a restauração não é feita por texto colado: ela substituiria e apagaria os dados de todos. Para restaurar, use a cópia do computador servidor (ou fale com o suporte).');let dd;try{dd=JSON.parse(document.getElementById('js').value)}catch(err){return aviso('Texto inválido: não é uma cópia de segurança do sistema.')}
     if(!dd||!Array.isArray(dd.contratos)||!Array.isArray(dd.negocios))return aviso('Texto inválido: faltam contratos ou negócios.');
     ask('Substituir todos os dados atuais pelos dados colados?',()=>{S=dd;S.usuarios??=[{id:uid(),nome:'Gestão',papel:'Gestão'}];save();fillUsr();render();aviso('Dados importados.')});break}
   }

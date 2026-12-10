@@ -5,6 +5,8 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 ## Validado (automático)
 - Sintaxe JS de todas as páginas (ERP, Inteligência, Mapa, demo de preços, protótipo) e do programa Python do servidor: ok.
 - 12 cenários de cálculo (`tests/calculos.test.js`, rodam no CI): compra↔venda, venda sem compra, múltiplos fornecedores, entrega parcial, quebra de peso, desconto de qualidade, impostos pelo líquido, alocação, frete por rota, projetado × realizado, casos-limite e precisão: **12/12 passam**.
+- Teste de fumaça em Chrome sem tela (`tests/fumaca.py`, roda no CI): as 19 telas do menu abrem sem erro de JavaScript e sem tela vazia (protótipo com dados de exemplo).
+- Já existem e funcionam na tela: DRE, cobrança/crédito, cotação→negócio, mercado/preços, impostos, fluxo de caixa, Campo, aprovações, histórico, manuais, aplicativos Windows/Android e instalação como app (PWA).
 
 ## Corrigido nesta branch
 | # | Problema | Correção |
@@ -15,11 +17,12 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 | 4 | Conta avulsa já baixada podia ser excluída | Exclusão bloqueada: estornar a baixa antes |
 | 5 | Contrato com pagamentos lançados podia ser excluído | Exclusão bloqueada: estornar ou cancelar |
 | 6 | `__pycache__` versionado | Removido + `.gitignore` |
-| 7 | CI só conferia sintaxe | Agora também roda os testes e compila o programa do servidor |
+| 7 | CI só conferia sintaxe | Agora também roda os testes de cálculo, o teste de fumaça e compila o programa do servidor |
+| 8 | **Restauração por texto colado no sistema em uso** substituía e apagava os dados de todos (o sincronizador apaga no Firebase o que some da tela) | Bloqueada quando está no Firebase; a tela de cópia de segurança passa a explicar e só oferece copiar |
 
 ## Pendências (não corrigidas, exigem decisão ou ambiente)
 1. **Senha do keystore já está no histórico do Git.** Trocar a senha/keystore quebra a atualização do app Android já instalado; decidir entre manter (repositório privado) ou migrar o app. Confirmar que o repositório é privado.
-2. **Gravação concorrente:** o negócio guarda as cargas dentro do mesmo documento e a gravação sobrescreve o documento inteiro (última gravação vence). Com ~100 pessoas no campo e uso offline há risco de perder lançamento. Solução: mover cargas para subcoleção ou gravar por campo/transação.
+2. **Gravação concorrente (risco menor que o estimado):** cada carga, título e contrato é um documento próprio, então duas pessoas editando itens diferentes não se sobrescrevem. O risco que sobra é duas pessoas editarem o **mesmo** item ao mesmo tempo (última gravação vence), em especial as baixas de um mesmo contrato (lista `lanc` dentro do contrato). Mitigar com transação por documento.
 3. **Regras e cálculos só no navegador:** o plano Spark não tem Cloud Functions. Saldos, alocação e aprovações não são validados no servidor. Plano Blaze + Functions.
 4. **Regras do Firestore não testadas** (sem emulador neste ambiente). Testar com o emulador antes de publicar.
 5. Não implementados (diretrizes): motor tributário versionado e CBS/IBS, conferência automática contrato × NF × financeiro, alçadas de aprovação, posição comercial e marcação a mercado, aditivos/versões de contrato, CIOT/CT-e/MDF-e/piso ANTT, OFX, multi-CNPJ.
