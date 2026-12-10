@@ -89,17 +89,17 @@ main .wrap>h1::after,.head h1::after,.campo>h1::after{content:"";display:block;w
 .lgerr{background:#fbe9e7;color:#8b1d12;border-radius:8px;padding:8px 10px;font-size:14px}.lgmsg{color:#5f675b;font-size:14px}
 /* cabeçalho de tela, abas, barra de busca */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--muted);max-width:70ch}
-.tv{color:#eaf3ec;font-family:var(--body);height:100vh;display:grid;grid-template-rows:auto auto 1fr;gap:1.4vh;overflow:hidden}
-body.tv{background:#0f2418!important;overflow:hidden}body.tv header.top,body.tv nav.mods,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2.2vh 2vw 1.8vh}
-.tvh{display:flex;align-items:center;gap:2vw}.tvh img{height:6vh;width:auto}.tvd{flex:1;font-size:clamp(16px,1.6vw,34px);color:#9fb3a5}.tvc{display:flex;align-items:center;gap:1vw}.tvc #tvClock{font-family:var(--num);font-size:clamp(28px,3.2vw,68px);font-weight:600}.tvc .b{opacity:.35}.tvc .b:hover{opacity:1}
-.tvr1{display:grid;grid-template-columns:repeat(6,1fr);gap:.9vw}
-.tvk{background:#17382a;border-radius:14px;padding:1.2vh .9vw;border-left:.35vw solid #6cc68a;min-width:0}.tvk.bad{border-color:#e0705a;background:#3a2018}.tvk.warn{border-color:#e6b84a}
-.tvk span{font-size:clamp(12px,1.05vw,22px);color:#a9bfb0;display:block;white-space:nowrap}.tvk b{display:block;font-family:var(--num);font-weight:600;line-height:1.05;margin:.4vh 0;white-space:nowrap;font-size:clamp(24px,2.7vw,56px)}.tvk>small{font-size:clamp(11px,.95vw,20px);color:#b9cdbf;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tv3{display:grid;grid-template-columns:1.15fr 1.1fr .95fr;gap:.9vw;min-height:0}.tvcol{display:flex;flex-direction:column;gap:.9vw;min-height:0}
-.tvp{background:#17382a;border-radius:14px;padding:1.2vh .9vw;min-height:0;overflow:hidden;flex:1}
-.tvp h2{font-size:clamp(14px,1.2vw,26px);color:#cfe3d4;margin:0 0 .8vh;font-weight:600;display:flex;gap:.6vw;align-items:center}.tvp h2 i{font-style:normal;background:#ffffff1f;border-radius:99px;padding:0 .6vw;font-size:.85em}
-.tvp table{width:100%;font-size:clamp(12px,1.02vw,22px);border-collapse:collapse}.tvp td,.tvp th{padding:.55vh .3vw;border-bottom:1px solid #ffffff14;white-space:nowrap;text-align:left;font-weight:400}.tvp th{color:#9fb3a5;font-size:.85em}.tvp td.tx{overflow:hidden;text-overflow:ellipsis;max-width:8vw}.tvp td.n,.tvp th.n{text-align:right;font-family:var(--num);font-size:1.08em}.tvp tr.bad{color:#ff9a86}.tvp tr.tot td{border-top:2px solid #ffffff40}.tvp .neg{color:#ff9a86}.tvp .pos{color:#8fdca8}.tvp .warn{color:#f0c866}
-.tvg{width:100%;height:auto;max-height:70%;margin-top:.6vh}.tvv{color:#6f8a78;font-size:clamp(13px,1.05vw,22px);padding:1.5vh 0;text-align:center}.tvm{color:#9fb3a5;font-size:clamp(11px,.9vw,18px);padding-top:.4vh}
+.tv{color:#e9efe9;font-family:var(--body);height:calc(100vh - 5.5vh);display:grid;grid-template-rows:auto auto 1fr;gap:1.4vh;overflow:hidden}
+body.tv{background:#040504!important;overflow:hidden}body.tv header.top,body.tv nav.mods,body.tv .menub{display:none!important}body.tv main,body.tv header.top{margin-left:0!important}body.tv main{padding:0}body.tv .wrap{max-width:none;padding:2vh 1.8vw 3.5vh}
+.tvh{display:flex;align-items:center;gap:2vw;padding-bottom:1.2vh;border-bottom:1px solid #1f3a28}.tvh img{height:5.6vh;width:auto}.tvd{flex:1;font-size:clamp(15px,1.4vw,30px);color:#7fae8d;letter-spacing:.02em}.tvc{display:flex;align-items:center;gap:1vw}.tvc #tvClock{font-family:var(--num);font-size:clamp(26px,3vw,64px);font-weight:600;color:#3ddc84;text-shadow:0 0 18px #3ddc8450}.tvc .b{opacity:.3;background:none;color:#7fae8d;border:1px solid #1f3a28}.tvc .b:hover{opacity:1}
+.tvr1{display:grid;grid-template-columns:repeat(6,1fr);gap:.8vw}
+.tvk{background:linear-gradient(180deg,#0e1510,#080b09);border:1px solid #1f3a28;border-top:3px solid #3ddc84;border-radius:12px;padding:1.2vh .9vw;min-width:0;overflow:hidden}.tvk.bad{border-top-color:#ff5a45;background:linear-gradient(180deg,#1c0d0a,#0a0605)}.tvk.warn{border-top-color:#f0b43c}
+.tvk span{font-size:clamp(11px,.95vw,20px);color:#7fae8d;display:block;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}.tvk b{display:block;font-family:var(--num);font-weight:600;line-height:1.05;margin:.5vh 0;white-space:nowrap;font-size:clamp(20px,2.1vw,44px);color:#fff}.tvk.bad b{color:#ff8a78}.tvk>small{font-size:clamp(11px,.92vw,19px);color:#93a898;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv3{display:grid;grid-template-columns:1.15fr 1.1fr .95fr;gap:.8vw;min-height:0}.tvcol{display:flex;flex-direction:column;gap:.8vw;min-height:0}
+.tvp{background:#080b09;border:1px solid #1f3a28;border-radius:12px;padding:1.2vh .9vw;min-height:0;overflow:hidden;flex:1}
+.tvp h2{font-size:clamp(12px,1vw,22px);color:#3ddc84;margin:0 0 .8vh;font-weight:600;display:flex;gap:.6vw;align-items:center;text-transform:uppercase;letter-spacing:.08em}.tvp h2 i{font-style:normal;background:#3ddc84;color:#04120a;border-radius:99px;padding:0 .6vw;font-size:.9em;letter-spacing:0}
+.tvp table{width:100%;font-size:clamp(12px,1vw,21px);border-collapse:collapse}.tvp td,.tvp th{padding:.55vh .3vw;border-bottom:1px solid #16241b;white-space:nowrap;text-align:left;font-weight:400}.tvp th{color:#7fae8d;font-size:.78em;font-weight:400}.tvp td.tx{overflow:hidden;text-overflow:ellipsis;max-width:7vw}.tvp td.n,.tvp th.n{text-align:right;font-family:var(--num);font-size:1.06em}.tvp tr.bad{color:#ff8a78}.tvp tr.tot td{border-top:1px solid #3ddc84}.tvp .neg{color:#ff8a78}.tvp .pos{color:#3ddc84}.tvp .warn{color:#f0c866}
+.tvg{width:100%;height:11vh;margin-top:.6vh}.tvv{color:#4f6a58;font-size:clamp(13px,1vw,21px);padding:1.5vh 0;text-align:center}.tvm{color:#7fae8d;font-size:clamp(11px,.85vw,17px);padding-top:.4vh}
 nav.mods .ghd{display:flex;align-items:center;justify-content:space-between;color:#fff;opacity:.9;font-family:var(--display);font-weight:600;font-size:17px;padding:11px 22px;cursor:pointer;user-select:none}nav.mods .ghd:hover{background:rgba(255,255,255,.07)}nav.mods .ghd::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin-top:-3px}nav.mods .ghd.ab::after{transform:rotate(-135deg);margin-top:3px}nav.mods .ghd.cur{box-shadow:inset 4px 0 0 var(--brand2)}
 nav.mods a.gi{padding:8px 22px 8px 40px;font-size:15px;opacity:.72;border-left:1px solid rgba(255,255,255,.12);margin-left:26px;padding-left:16px}nav.mods a.gi.on{opacity:1;box-shadow:none;background:rgba(255,255,255,.12)}nav.mods a.gi.gcol{display:none}
 .subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
@@ -592,9 +592,9 @@ function vTv(){
   const fx=fluxo(fil).filter(x=>!x.est),ini=contasAt().filter(k=>!fil||k.filial===fil).reduce((a,k)=>a+saldoConta(k.id),0);
   const pg=t=>fx.filter(x=>x.tipo===t&&x.d<TODAY),pr=t=>fx.filter(x=>x.tipo===t&&x.d>=TODAY&&x.d<=addD(TODAY,7));
   const serie=[];let ac=ini;for(let i=0;i<=14;i++){const d=addD(TODAY,i);fx.filter(x=>(i?x.d===d:x.d<=d)).forEach(x=>ac+=x.tipo==='e'?x.v:-x.v);serie.push({d,v:ac})}
-  const mn=Math.min(...serie.map(s=>s.v),0),mxv=Math.max(...serie.map(s=>s.v),1),W=640,Hh=150,X=i=>20+i*(W-40)/(serie.length-1),Y=v=>8+(mxv-v)/((mn===mxv?1:mxv-mn))*(Hh-16);
-  const pts=serie.map((s,i)=>X(i)+','+Y(s.v)).join(' '),y0=Y(0),fim=serie.at(-1).v,cor=fim>=0?'#6cc68a':'#e0705a';
-  const graf=`<svg viewBox="0 0 ${W} ${Hh+20}" class="tvg"><line x1="20" x2="${W-20}" y1="${y0}" y2="${y0}" stroke="#ffffff40" stroke-dasharray="4 4"/><polygon points="${X(0)},${y0} ${pts} ${X(14)},${y0}" fill="${cor}" opacity=".18"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="4" stroke-linejoin="round"/>${[0,7,14].map(i=>`<text x="${X(i)}" y="${Hh+16}" text-anchor="middle" fill="#9fb3a5" font-size="15">${dt(serie[i].d).slice(0,5)}</text>`).join('')}</svg>`;
+  const mn=Math.min(...serie.map(s=>s.v),0),mxv=Math.max(...serie.map(s=>s.v),1),W=640,Hh=90,X=i=>20+i*(W-40)/(serie.length-1),Y=v=>8+(mxv-v)/((mn===mxv?1:mxv-mn))*(Hh-16);
+  const pts=serie.map((s,i)=>X(i)+','+Y(s.v)).join(' '),y0=Y(0),fim=serie.at(-1).v,cor=fim>=0?'#3ddc84':'#ff5a45';
+  const graf=`<svg viewBox="0 0 ${W} ${Hh}" class="tvg" preserveAspectRatio="none"><line x1="20" x2="${W-20}" y1="${y0}" y2="${y0}" stroke="#ffffff40" stroke-dasharray="4 4"/><polygon points="${X(0)},${y0} ${pts} ${X(14)},${y0}" fill="${cor}" opacity=".18"/><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="4" stroke-linejoin="round"/></svg>`;
   const pend=pendentes().length+tkLista().length;
   const k=(l,b,s,c='')=>`<div class="tvk ${c}"><span>${l}</span><b>${b}</b><small>${s||'&nbsp;'}</small></div>`;
   const ofs=[...(S.precos||[])].sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,4);
@@ -610,9 +610,9 @@ function vTv(){
   <div class="tvr1">
    ${k('Em trânsito',tr.length,atras.length?atras.length+' atrasado(s)':'todos no prazo',atras.length?'bad':'')}
    ${k('Recebimento hoje',hoje.length,t_(sum(hoje,g=>+g.pesoOrig||0)))}
-   ${k('Carregando / a carregar',car0.length,'carregado no mês '+t_(sum(carMes,g=>+g.pesoOrig||0)))}
+   ${k('A carregar',car0.length,'carregado no mês '+t_(sum(carMes,g=>+g.pesoOrig||0)))}
    ${k('Saldo em conta',M(ini),'15 dias: '+M(fim),ini<0?'bad':'')}
-   ${k('Resultado projetado',M(sum(ns,r=>r.res)),'realizado '+M(sum(ns,r=>r.rRes)))}
+   ${k('Resultado previsto',M(sum(ns,r=>r.res)),'realizado '+M(sum(ns,r=>r.rRes)))}
    ${k('Pendências',pend,pend?'aguardando aprovação':'tudo em dia',pend?'warn':'')}
   </div>
   <div class="tv3">
@@ -622,9 +622,12 @@ function vTv(){
    </div>
    <div class="tvcol">
     <div class="tvp"><h2>Em trânsito (próximas chegadas) <i>${trMais.length}</i></h2>${tbl('',trMais.slice(0,5).map(rowC),'Sem outros caminhões em trânsito')}</div>
-    <div class="tvp"><h2>Resumo dos contratos</h2><table class="tvct"><thead><tr><th></th><th class="n">Ativos</th><th class="n">Contratado</th><th class="n">A carregar</th><th class="n">Em trânsito</th><th class="n">Em aberto</th></tr></thead><tbody>
-     <tr><td><b>Compras</b></td><td class="n">${rc.n}</td><td class="n">${t_(rc.vol)}</td><td class="n">${t_(rc.rest)}</td><td class="n">${t_(rc.tran)}</td><td class="n">${M(rc.val)}</td></tr>
-     <tr><td><b>Vendas</b></td><td class="n">${rv.n}</td><td class="n">${t_(rv.vol)}</td><td class="n">${t_(rv.rest)}</td><td class="n">${t_(rv.tran)}</td><td class="n">${M(rv.val)}</td></tr></tbody></table></div>
+    <div class="tvp"><h2>Resumo dos contratos</h2><table class="tvct"><thead><tr><th></th><th class="n">Compras</th><th class="n">Vendas</th></tr></thead><tbody>
+     <tr><td>Contratos ativos</td><td class="n">${rc.n}</td><td class="n">${rv.n}</td></tr>
+     <tr><td>Contratado</td><td class="n">${t_(rc.vol)}</td><td class="n">${t_(rv.vol)}</td></tr>
+     <tr><td>A carregar</td><td class="n">${t_(rc.rest)}</td><td class="n">${t_(rv.rest)}</td></tr>
+     <tr><td>Em trânsito</td><td class="n">${t_(rc.tran)}</td><td class="n">${t_(rv.tran)}</td></tr>
+     <tr class="tot"><td><b>Valor em aberto</b></td><td class="n"><b>${M(rc.val)}</b></td><td class="n"><b>${M(rv.val)}</b></td></tr></tbody></table></div>
    </div>
    <div class="tvcol">
     <div class="tvp"><h2>Impostos do mês · ${mes.slice(5)}/${mes.slice(0,4)}</h2><table>${imp('ICMS',R.icms)}${imp('CBS',R.cbs)}<tr><td>Funrural retido</td><td class="n ${R.fun.ret?'neg':''}">${M(R.fun.ret)}</td></tr><tr class="tot"><td><b>Total a recolher</b></td><td class="n"><b>${M(tot)}</b></td></tr></table></div>
