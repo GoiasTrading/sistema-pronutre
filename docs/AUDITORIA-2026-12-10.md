@@ -21,6 +21,12 @@ Base: commit 72b1e21 (main). Escopo: `public/index.html` (ERP), regras do Firest
 | 9 | Havia cópia de segurança, mas **nenhuma forma de restaurar** | Novo `computador-servidor/restaurar.py` (simula por padrão, nunca apaga, recria o que falta). Testado contra um Firestore de mentira (`tests/test_restaurar.py`, no CI) |
 | 8 | **Restauração por texto colado no sistema em uso** substituía e apagava os dados de todos (o sincronizador apaga no Firebase o que some da tela) | Bloqueada quando está no Firebase; a tela de cópia de segurança passa a explicar e só oferece copiar |
 
+## Motor tributário e simulação de 30 dias
+- `public/motor-tributario.js`: regras de CBS versionadas (fonte, vigência, classe do produto por NCM), sugestão por contrato, validação pelo Gestão. PIS/COFINS removidos (extintos em 2027).
+- `tests/simulacao_30dias.py`: 150 cargas (5/dia, ~6 dias até a descarga), 2 negócios (farelo e milho), pagamentos, fretes, recebimentos e apuração mensal comparados com cálculo independente (42 comparações) + salvaguardas + todas as telas. Resultado: OK.
+- Defeito achado e corrigido: Funrural da apuração usava base líquida de desconto de qualidade; o negócio usava base bruta. Unificado em bruto (peso carregado).
+- Desempenho com 150 cargas: telas ≤ ~110 ms; estado 0,5 MB.
+
 ## Pendências (não corrigidas, exigem decisão ou ambiente)
 1. **Senha do keystore já está no histórico do Git.** Trocar a senha/keystore quebra a atualização do app Android já instalado; decidir entre manter (repositório privado) ou migrar o app. Confirmar que o repositório é privado.
 2. **Gravação concorrente (risco menor que o estimado):** cada carga, título e contrato é um documento próprio, então duas pessoas editando itens diferentes não se sobrescrevem. O risco que sobra é duas pessoas editarem o **mesmo** item ao mesmo tempo (última gravação vence), em especial as baixas de um mesmo contrato (lista `lanc` dentro do contrato). Mitigar com transação por documento.

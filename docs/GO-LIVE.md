@@ -12,8 +12,15 @@ Marque cada item. Os itens 1–6 são os únicos que dependem de você ou do com
 5. **Ensaio de restauração** (uma vez): rodar `python restaurar.py --dia <ontem>` (simulação) e conferir que mostra tudo "igual". Depois apagar um registro de teste no ERP e recriá-lo com `--aplicar --confirmo`.
 6. Deixar o PC ligado e sem suspensão; conferir o log em `logs\servidor.log` no primeiro dia.
 
+## Motor tributário (CBS) — validar com o contador ANTES de operar
+- 2027: só CBS (PIS/COFINS extintos, ignorados nos cálculos). Alíquota cheia assumida **11,2%** (premissa a confirmar).
+- Reduções: 60% farelo/torta e grãos in natura; 100% cesta básica (feijão); 60% óleos. Regras marcadas "validar".
+- Em Impostos → painel "Regras do motor": o Gestão clica em **Validar** por regra, só depois ela vale em produção.
+- PF produtor: sem crédito de CBS (crédito presumido não parametrizado) + Funrural 1,5%. Confirmar.
+- Valores são **estimativa**; a apuração efetiva vem do XML da NF (quando importado).
+
 ## Cadastros iniciais (Cadastros / Configurações)
-Filiais, usuários reais (cada um faz o "Primeiro acesso"), matriz de acessos, contas bancárias (1 ou 2), saldo inicial, tabelas de desconto por produto, alíquotas de PIS/COFINS, produtos e parceiros. O sistema já começa zerado (sem dados de exemplo).
+Filiais, usuários reais (cada um faz o "Primeiro acesso"), matriz de acessos, contas bancárias (1 ou 2), saldo inicial, tabelas de desconto por produto, alíquota de CBS do frete (padrão 11,2%), produtos e parceiros. O sistema já começa zerado (sem dados de exemplo).
 
 ## Piloto de 30 a 60 dias, em paralelo com o Excel
 - Todo dia: comparar o resultado de cada negócio no ERP com o Excel.
@@ -21,4 +28,4 @@ Filiais, usuários reais (cada um faz o "Primeiro acesso"), matriz de acessos, c
 - Treinar cada papel com os manuais em `/manuais` (PDF por módulo).
 
 ## Depois da entrada em operação (ondas)
-Motor tributário versionado e CBS/IBS; conferência automática contrato × NF × financeiro; alçadas de aprovação por valor e margem; posição comercial e marcação a mercado; aditivos e versões de contrato; CIOT/CT-e/MDF-e/piso ANTT; conciliação por OFX; mais de um CNPJ.
+IBS (0,1% em 2027-28, hoje não calculado); motor tributário no servidor (calculadoras oficiais da RTC); conferência automática contrato × NF × financeiro; alçadas de aprovação por valor e margem; posição comercial e marcação a mercado; aditivos e versões de contrato; CIOT/CT-e/MDF-e/piso ANTT; conciliação por OFX; mais de um CNPJ.

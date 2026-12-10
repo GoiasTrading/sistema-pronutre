@@ -101,3 +101,23 @@ test('12. precisão: 3 casas de preço × milhares de kg sem deriva relevante', 
   const r = ctx.calcNeg(neg({ compras: [{ cid: 'c1', kg: 1234567 }], vendas: [{ cid: 'v1', kg: 1234567 }] }));
   perto(r.res, 1234567 * (1.4219 - 1.337), 1e-4);
 });
+
+test('13. CBS: débito na venda, crédito na compra e no frete; só o líquido entra no resultado', () => {
+  const { S, ctx } = mundo(); S.cfg.cbsAl = 11.2; S.cfg.frCred = true;
+  const comp = ctr('c1', 'compra', 2.0, 10000, { impostos: [{ nome: 'CBS', modo: '%', valor: 4.48 }] });
+  const vend = ctr('v1', 'venda', 2.5, 10000, { impostos: [{ nome: 'CBS', modo: '%', valor: 4.48 }] });
+  const r = ctx.impLiq([[vend, 10000]], [[comp, 10000]], 1000);
+  perto(r.d.cbs.deb, 1120); perto(r.d.cbs.cred, 896 + 112); perto(r.d.cbs.liq, 112); perto(r.tot, 112);
+});
+test('14. PIS/COFINS lançados por engano são ignorados (extintos em 2027) e não viram custo', () => {
+  const { S, ctx } = mundo();
+  const c = ctr('v1', 'venda', 2.5, 10000, { impostos: [{ nome: 'PIS', modo: '%', valor: 1.65 }, { nome: 'COFINS', modo: '%', valor: 7.6 }, { nome: 'Funrural', modo: '%', valor: 1.5 }] });
+  perto(ctx.extraKg(c), 2.5 * 0.015);            // só o Funrural é custo
+  perto(ctx.impLiq([[c, 10000]], [], 0).tot, 0);
+});
+test('15. CBS maior no crédito que no débito: crédito não vira ganho (fica para o mês seguinte)', () => {
+  const { S, ctx } = mundo(); S.cfg.cbsAl = 0;
+  const comp = ctr('c1', 'compra', 3, 10000, { impostos: [{ nome: 'CBS', modo: '%', valor: 11.2 }] });
+  const vend = ctr('v1', 'venda', 2, 10000, { impostos: [{ nome: 'CBS', modo: '%', valor: 4.48 }] });
+  perto(ctx.impLiq([[vend, 10000]], [[comp, 10000]], 0).tot, 0);
+});
