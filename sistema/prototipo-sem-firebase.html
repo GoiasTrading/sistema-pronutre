@@ -101,6 +101,7 @@ body.tv{background:#040504!important;overflow:hidden}body.tv header.top,body.tv 
 .tvp table{width:100%;font-size:clamp(12px,1vw,21px);border-collapse:collapse}.tvp td,.tvp th{padding:.55vh .3vw;border-bottom:1px solid #16241b;white-space:nowrap;text-align:left;font-weight:400}.tvp th{color:#7fae8d;font-size:.78em;font-weight:400}.tvp td.tx{overflow:hidden;text-overflow:ellipsis;max-width:7vw}.tvp td.n,.tvp th.n{text-align:right;font-family:var(--num);font-size:1.06em}.tvp tr.bad{color:#ff8a78}.tvp tr.tot td{border-top:1px solid #3ddc84}.tvp .neg{color:#ff8a78}.tvp .pos{color:#3ddc84}.tvp .warn{color:#f0c866}
 .tvg{width:100%;height:11vh;margin-top:.6vh}.tvv{color:#4f6a58;font-size:clamp(13px,1vw,21px);padding:1.5vh 0;text-align:center}.tvm{color:#7fae8d;font-size:clamp(11px,.85vw,17px);padding-top:.4vh}
 @media (max-width:900px){.tv{height:auto;overflow:visible;display:block}.tv>*{margin-bottom:1.2vh}body.tv,body.tv main{overflow:auto}.tvr1{grid-template-columns:repeat(2,1fr)}.tv3{grid-template-columns:1fr}.tvk b{font-size:26px}.tvk span,.tvk>small{font-size:12px}.tvp h2{font-size:14px}.tvp table{font-size:14px}.tvp td.tx{max-width:30vw}.tvd{font-size:14px}.tvc #tvClock{font-size:24px}.tvh img{height:36px}}
+.tvc select{background:#080b09;color:#7fae8d;border:1px solid #1f3a28;border-radius:8px;padding:.5vh .8vw;font-size:clamp(12px,1vw,20px)}
 nav.mods .ghd{display:flex;align-items:center;justify-content:space-between;color:#fff;opacity:.9;font-family:var(--display);font-weight:600;font-size:17px;padding:11px 22px;cursor:pointer;user-select:none}nav.mods .ghd:hover{background:rgba(255,255,255,.07)}nav.mods .ghd::after{content:'';width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;margin-top:-3px}nav.mods .ghd.ab::after{transform:rotate(-135deg);margin-top:3px}nav.mods .ghd.cur{box-shadow:inset 4px 0 0 var(--brand2)}
 nav.mods a.gi{padding:8px 22px 8px 40px;font-size:15px;opacity:.72;border-left:1px solid rgba(255,255,255,.12);margin-left:26px;padding-left:16px}nav.mods a.gi.on{opacity:1;box-shadow:none;background:rgba(255,255,255,.12)}nav.mods a.gi.gcol{display:none}
 .subtabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;background:var(--bg,#fff);border-bottom:1px solid var(--line);margin:-4px 0 14px;padding:4px 0 0;overflow-x:auto}
@@ -498,6 +499,7 @@ function fluxo(fil){
 /* ---------- navegação ---------- */
 const app=document.getElementById('app');
 function go(v){const gg=grpDe(v);if(gg){ui.gx??={};ui.gx[gg]=true}try{history.replaceState(null,'','#'+v)}catch(e){}ui.v=v;ui.pickNeg=false;ui.draft=ui.neg=ui.carga=ui.cadEdit=null;saveUi();render();scrollTo(0,0)}
+document.getElementById('app').addEventListener('change',e=>{if(e.target.id==='tvFil'){const f=document.getElementById('fil');f.value=e.target.value;f.dispatchEvent(new Event('change'))}});
 document.getElementById('nav').addEventListener('click',e=>{const d=e.target.closest('.ghd');if(!d)return;const g=d.dataset.g,ab=ui.gx[g]!==undefined?ui.gx[g]:grpDe(ui.v)===g;ui.gx[g]=!ab;render()});
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('a[data-v]');if(!b)return;e.preventDefault();document.body.classList.remove('menu-aberto');document.getElementById('navScrim').hidden=true;go(b.dataset.v)});
 const abreMenu=on=>{document.body.classList.toggle('menu-aberto',on);document.getElementById('navScrim').hidden=!on};
@@ -607,7 +609,7 @@ function vTv(){
   const rc=res('compra'),rv=res('venda'),R=apurar(fil,mes),tot=R.icms.rec+R.cbs.rec+R.fun.ret;
   const imp=(n,o)=>`<tr><td>${n}</td><td class="n ${o.rec?'neg':'pos'}">${o.rec?M(o.rec)+' a recolher':M(o.transp)+' credor'}</td></tr>`;
   const dia0=new Date(TODAY+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),dia=dia0[0].toUpperCase()+dia0.slice(1);
-  return `<div class="tv"><div class="tvh"><img src="tema/logo-creme.png" alt="Pronutre"><div class="tvd">${dia}</div><div class="tvc"><span id="tvClock"></span><button class="b sm" data-a="tvSair">Sair</button></div></div>
+  return `<div class="tv"><div class="tvh"><img src="tema/logo-creme.png" alt="Pronutre"><div class="tvd">${dia}</div><div class="tvc">${minhasFiliais().length>1||gestao()?`<select id="tvFil" aria-label="Filial">${minhasFiliais().map(x=>`<option value="${x.id}" ${x.id===S.filial?'selected':''}>${h(x.nome)}</option>`).join('')}${gestao()?`<option value="todas" ${S.filial==='todas'?'selected':''}>Todas as filiais</option>`:''}</select>`:''}<span id="tvClock"></span><button class="b sm" data-a="tvSair">Sair</button></div></div>
   <div class="tvr1">
    ${k('Em trânsito',tr.length,atras.length?atras.length+' atrasado(s)':'todos no prazo',atras.length?'bad':'')}
    ${k('Recebimento hoje',hoje.length,t_(sum(hoje,g=>+g.pesoOrig||0)))}
