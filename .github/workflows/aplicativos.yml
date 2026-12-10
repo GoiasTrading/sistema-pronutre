@@ -25,8 +25,9 @@ jobs:
         run: |
           if [ -f gradlew ]; then chmod +x gradlew; ./gradlew assembleRelease --no-daemon; else gradle assembleRelease --no-daemon; fi
       - name: Assinar
-        env: { KS_PASS: "c_aFWrFhwJAOD8mve8ap4FPi89vhRyUh" }
+        env: { KS_PASS: "${{ secrets.KS_PASS }}" }
         run: |
+          [ -n "$KS_PASS" ] || { echo "::error::Falta o segredo KS_PASS (Settings > Secrets and variables > Actions)."; exit 1; }
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           IN=$(ls apps/android/twa/app/build/outputs/apk/release/*.apk | head -1); echo "apk: $IN"
           "$BT/zipalign" -f -p 4 "$IN" alinhado.apk

@@ -1409,7 +1409,9 @@ function baixaModal(x){const pg=x.tipo==='s';
     if(!d||!(v>0))return toast('Informe a data e o valor.');if(pg&&!f)return toast('Anexe o comprovante do pagamento.');if(f&&f.size>10485760)return toast('O comprovante passa de 10 MB.');
     let comp=null;if(f){const id=uid();try{await fPut(id,f)}catch(e){return aviso('Este navegador não permitiu guardar o arquivo.')}comp={id:uid(),cat:'Comprovante',nome:f.name,tam:f.size,tipo:f.type,data:TODAY,fileId:id}}
     M.innerHTML='';aplicaBaixa(x,{data:d,valor:v,forma:fo,comp,conta:kc})}}
-function aplicaBaixa(x,b){const q=new Date().toISOString(),txt=`${x.tipo==='s'?'Pagou':'Recebeu'} ${brl(b.valor)} em ${dt(b.data)}${b.forma?' · '+b.forma:''}${b.comp?' · comprovante':''}`;
+function aplicaBaixa(x,b){if(!(+b.valor>0))return toast('Informe um valor maior que zero.');
+  if(x.kind==='tit'){const t0=by(S.titulos,x.tid);if(t0?.baixa)return toast('Este título já foi baixado. Estorne a baixa antes de lançar outra.');if(t0&&b.valor>(+t0.valor||0)+0.005)return toast('O valor da baixa é maior que o valor do título.')}
+  const q=new Date().toISOString(),txt=`${x.tipo==='s'?'Pagou':'Recebeu'} ${brl(b.valor)} em ${dt(b.data)}${b.forma?' · '+b.forma:''}${b.comp?' · comprovante':''}`;
   if(x.kind==='ctr'){const c=by(S.contratos,x.ref);if(!c)return;c.lanc=[...(c.lanc||[]),{id:uid(),data:b.data,valor:b.valor,obs:'Baixa'+(b.forma?' · '+b.forma:''),comp:b.comp,por:S.user,conta:b.conta}];c.hist=[...(c.hist||[]),{q,u:S.user,m:[txt]}]}
   else if(x.kind==='tit'){const t=by(S.titulos,x.tid);if(!t)return;if(b.valor<(+t.valor||0)-0.005){S.titulos.push({...structuredClone(t),id:uid(),valor:+((+t.valor)-b.valor).toFixed(2),desc:t.desc+' (saldo)'});t.valor=b.valor}t.baixa={...b,por:S.user,em:q}}
   else{const n=by(S.negocios,x.neg),g=n?.cargas.find(y=>y.id===x.gid);if(!g)return;if(x.kind==='adF')Object.assign(g,{adPago:true,adPagoEm:b.data,adValor:b.valor,adComp:b.comp,adPor:S.user,adConta:b.conta});else Object.assign(g,{fretePago:true,fretePagoEm:b.data,salValor:b.valor,salComp:b.comp,salPor:S.user,salConta:b.conta});
@@ -2077,7 +2079,7 @@ document.addEventListener('click',e=>{
     document.getElementById('mNo').onclick=()=>M.innerHTML='';document.getElementById('mYes').onclick=()=>{const m=document.getElementById('mMot').value.trim();if(!m)return;M.innerHTML='';decTk(nid,gid,key,false,m)};return}
   if(ds.bx||ds.estorno||ds.titedit||ds.titdel){if(nivel('fin')<2)return toast('Seu perfil não permite baixas no financeiro.');
     if(ds.bx)return baixaModal(FINL[+ds.bx]);if(ds.estorno)return estorno(FINR[+ds.estorno]);if(ds.titedit)return titModal(by(S.titulos,ds.titedit));
-    const t0=by(S.titulos,ds.titdel);return ask(`Excluir a conta "${t0.desc}"?`,()=>{S.titulos=S.titulos.filter(x=>x.id!==t0.id);logA('exc','Excluiu conta avulsa',t0.desc,brl(+t0.valor||0),t0.id);save();render()})}
+    const t0=by(S.titulos,ds.titdel);if(t0?.baixa)return aviso('Esta conta já tem baixa registrada. Estorne a baixa antes de excluir.');return ask(`Excluir a conta "${t0.desc}"?`,()=>{S.titulos=S.titulos.filter(x=>x.id!==t0.id);logA('exc','Excluiu conta avulsa',t0.desc,brl(+t0.valor||0),t0.id);save();render()})}
   if(ds.comp){const r=FINR[+ds.comp];if(r?.comp)docModal(r.comp);return}
   if(ds.rdel){const ro=ui.neg.rotas[+ds.rdel];if(ui.neg.cargas.some(g=>g.rota===ro.id))return aviso('Esta rota tem cargas lançadas. Troque a rota das cargas antes de remover.');ui.neg.rotas.splice(+ds.rdel,1);render();return}
   if(ds.aprova){const[k,id]=ds.aprova.split('|');decidir(k,id,true);return}
@@ -2142,6 +2144,7 @@ document.addEventListener('click',e=>{
     {const cr=credCheck(c);if(cr&&!c.credLib){c.credBloq=S.cfg.credModo==='bloqueio';aviso('Crédito: '+cr.txt+(c.credBloq?'. O contrato foi salvo e só a Gestão aprova (liberação de crédito).':'. Contrato salvo com alerta.'))}else if(!cr)c.credBloq=false}
     commit(S.contratos,c);ui.draft=null;render();break}
   case 'excluir':{const c=ui.draft;if(S.negocios.some(n=>[...n.compras,...n.vendas].some(x=>x.cid===c.id)))return aviso('Este contrato está ligado a um negócio. Desligue-o do negócio ou mude o status para Cancelado.');
+    if((c.lanc||[]).length)return aviso('Este contrato tem pagamentos ou recebimentos lançados. Estorne as baixas ou mude o status para Cancelado.');
     ask(`Excluir o contrato ${c.cod}? Prefira mudar o status para Cancelado, que mantém o histórico.`,()=>{S.contratos=S.contratos.filter(x=>x.id!==c.id);logA('exc','Excluiu contrato',c.cod,pn(c.parte),c.id);save();ui.draft=null;render()});break}
   case 'simPrint':printSim();break;
   case 'confN':printConf(ui.neg);break;

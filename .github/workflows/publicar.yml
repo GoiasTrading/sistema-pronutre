@@ -25,6 +25,10 @@ jobs:
               if r.returncode: print(r.stderr); sys.exit(1)
           print("código ok")
           PY
+      - name: Testes de cálculo (cenários de contrato, carga, quebra, qualidade e impostos)
+        run: node --test tests/calculos.test.js
+      - name: Conferir o programa do computador servidor
+        run: python3 -m py_compile computador-servidor/servidor_pronutre.py
 
   teste:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
