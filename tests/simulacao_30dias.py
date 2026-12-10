@@ -190,7 +190,7 @@ def principal():
         def run(js, arg): return pg.evaluate('([c,a])=>window.__ev(c)(a)', [js, arg])
         # dia 0: começa do zero (apagar exemplos pela própria tela) e cadastra
         abrir(0); pg.evaluate("()=>{localStorage.clear()}"); pg.goto(url, wait_until='domcontentloaded'); espera(pg)
-        pg.click('[data-v="painel"]'); pg.click('[data-a="limpar"]'); pg.click('#mYes'); pg.wait_for_timeout(300)
+        pg.click('[data-v="painel"]'); pg.wait_for_timeout(700); pg.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Depois')?.click()"); pg.click('[data-a="limpar"]'); pg.click('#mYes'); pg.wait_for_timeout(300)
         ids = run(JS_SETUP, {k: {x: v for x, v in c.items()} for k, c in NEG.items()})
         print('contratos com linhas do motor tributário:', json.dumps(ids['mtLinhas'], ensure_ascii=False))
         mapa, erros = {}, []

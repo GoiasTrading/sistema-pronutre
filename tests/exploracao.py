@@ -84,7 +84,7 @@ def principal():
             pg.clock.set_fixed_time(dt.datetime.combine(SM.INICIO + dt.timedelta(days=d), dt.time(9, 0))); pg.goto(url, wait_until='domcontentloaded'); SM.espera(pg); pg.wait_for_timeout(250)
         run = lambda js, a: pg.evaluate('([c,a])=>window.__ev(c)(a)', [js, a])
         abrir(0); pg.evaluate("()=>localStorage.clear()"); pg.goto(url, wait_until='domcontentloaded'); SM.espera(pg)
-        pg.evaluate("document.querySelector('[data-a=limpar]')&&0"); pg.evaluate("document.querySelector('[data-v=painel]').click()"); pg.click('[data-a="limpar"]'); pg.click('#mYes'); pg.wait_for_timeout(300)
+        pg.evaluate("document.querySelector('[data-a=limpar]')&&0"); pg.evaluate("document.querySelector('[data-v=painel]').click()"); pg.wait_for_timeout(700); pg.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Depois')?.click()"); pg.click('[data-a="limpar"]'); pg.click('#mYes'); pg.wait_for_timeout(300)
         ids = run(SM.JS_SETUP, {k: dict(c) for k, c in SM.NEG.items()}); mapa = {}
         DIAS = 12
         for d in range(DIAS + 1):
